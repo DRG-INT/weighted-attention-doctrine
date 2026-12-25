@@ -1,0 +1,108 @@
+@page { size: 148mm 210mm; margin: 17mm 17mm 19mm; @bottom-center { content: counter(page); font: 8.5pt "Avenir Next", sans-serif; color: #444; } }
+@page full { margin: 0; @bottom-center { content: none; } }
+@page plain { @bottom-center { content: none; } }
+html { font-size: 10.2pt; line-height: 14.6pt; }
+body { hyphens: auto; -webkit-hyphens: auto; }
+p { margin: 0; text-indent: 1.3em; text-align: justify; widows: 2; orphans: 2; }
+a { text-decoration: none; }
+h3 { font-size: 13pt; line-height: 16pt; margin: 13pt 0 4pt; break-after: avoid; }
+ul { margin: 5pt 0; padding-left: 4.5mm; }
+li { margin: 3pt 0; }
+blockquote { margin: 13pt 0; font-size: 14pt; line-height: 19pt; break-inside: avoid; }
+figure { margin: 12pt 0; break-inside: avoid; }
+figcaption { font-size: 8pt; line-height: 11pt; margin-top: 6pt; }
+table { font-size: 8.2pt; line-height: 11pt; margin: 6pt 0; }
+tr { break-inside: avoid; }
+thead { display: table-header-group; }
+figure p, blockquote p { text-indent: 0; }
+figure + p, ul + p { text-indent: 0; }
+blockquote p { text-align: left; hyphens: none; }
+.f, .art, .eq, .hash, .big { text-indent: 0; }
+.full { page: full; break-before: page; width: 148mm; height: 210mm; overflow: hidden; }
+.plain { page: plain; break-before: page; height: 172mm; display: flow-root; }
+.toc { page: plain; break-before: page; font-family: "Avenir Next", sans-serif; font-size: 8.4pt; line-height: 11.6pt; }
+.part { page: plain; break-before: page; height: 172mm; display: flow-root; }
+.ch { break-before: page; }
+.art { margin: 6.5pt 0; padding-left: 10.5mm; position: relative; break-inside: avoid; }
+.eq { font-size: 9.2pt; margin: 9pt 0; padding: 7pt 0; border-top: .6pt solid #1b1f1c; border-bottom: .6pt solid #1b1f1c; }
+.small { font-size: 7.6pt; line-height: 10.2pt; }
+.cl { margin-top: 8mm; font-family: "Avenir Next", sans-serif; font-size: 9pt; }
+.dom { break-before: page; }
+.hash { font-size: 7.2pt; line-height: 10.5pt; margin: 5pt 0; }
+.form { break-inside: avoid; }
+.fl { margin-bottom: 3.5mm; }
+.back { background: #e9ece6; padding: 32mm 20mm 0; }
+.t2, .t3 { line-height: 14.1pt; }
+.t3 { font-size: 10pt; line-height: 13.7pt; }
+.t4 { font-size: 9.7pt; line-height: 13.2pt; }
+.full p, .plain p, .part p, .dom p, .cat p, .bib p, .ell p, .f + ul { text-indent: 0; }
+.full svg { width: 148mm; height: 210mm; }
+.cap p { margin-top: 132mm; font-style: italic; text-align: left; max-width: 82mm; hyphens: none; }
+.title h1 { font-size: 34pt; line-height: 37pt; margin: 44mm 0 6mm; }
+.imp p { font-size: 8.6pt; line-height: 12.2pt; text-align: left; margin-bottom: 7pt; max-width: 92mm; hyphens: none; }
+.toc h2 { font-family: "Iowan Old Style", serif; font-size: 20pt; line-height: 24pt; margin: 0 0 5mm; }
+.part svg { margin: 6mm 0 12mm; }
+.part h1 { font-size: 30pt; line-height: 34pt; margin: 0 0 5mm; }
+.part p { font-size: 12.5pt; line-height: 17.5pt; font-style: italic; text-align: left; hyphens: none; }
+.ch h2 { font-size: 21pt; line-height: 25pt; margin: 12mm 0 8mm; }
+.tb figcaption { margin: 0 0 5pt; }
+.w3 th { width: 33.3%; }
+.cat h2 { margin-bottom: 3mm; }
+.cl li { padding: 3pt 0; margin: 0; }
+.dom header { gap: 7mm; border-top: 2.4mm solid var(--c); padding: 5mm 0; }
+.dom h3 { font-size: 19pt; line-height: 22pt; }
+.dom dt { font-size: 9pt; margin-top: 13pt; margin-bottom: 1pt; }
+.dom dd { font-size: 11pt; line-height: 16pt; }
+.an h2 { margin: 0 0 6mm; }
+.form-l div { break-inside: avoid; padding: 4pt 0; border-bottom: .5pt solid #d5dad5; }
+.form-l dt { font-size: 10.4pt; line-height: 14pt; }
+.form-l dd { font-size: 8.8pt; line-height: 12pt; padding-left: 14.5mm; }
+.hash strong { font-size: 8pt; }
+.bib p { font-size: 9pt; line-height: 12.4pt; margin: 0 0 5.5pt; padding-left: 5mm; text-indent: -5mm; break-inside: avoid; }
+.ell div { break-inside: avoid; margin-bottom: 9pt; font-size: 9.3pt; line-height: 12.8pt; }
+.ell h3 { font-size: 11.5pt; line-height: 14pt; margin: 0 0 2pt; }
+.ell small { font: 600 8pt "Avenir Next", sans-serif; display: inline-block; width: 8mm; color: #565e59; }
+.ell p { padding-left: 8mm; }
+.form h3 { font-size: 18pt; line-height: 22pt; margin: 0 0 5mm; }
+.fl span { font-size: 8pt; line-height: 11pt; }
+.fl i { height: 7mm; }
+.form td { height: 13mm; }
+.back p { font-size: 11.5pt; line-height: 17pt; text-align: left; margin-bottom: 7mm; hyphens: none; }
+.t1 h2, .t2 h2, .t3 h2, .t4 h2 { margin: 2mm 0 5mm; }
+.t2 figure, .t3 figure, .t4 figure { margin: 7pt 0; }
+.t3 table, .t4 table { font-size: 7.4pt; line-height: 9.6pt; margin: 3pt 0; }
+.part h1 small { display: block; font: 600 9pt/14pt "Avenir Next", sans-serif; margin-bottom: 3mm; }
+.ch h2 small { display: block; font: 600 10pt/14pt "Avenir Next", sans-serif; color: #565e59; margin-bottom: 1mm; }
+.dom header p { font-size: 9pt; line-height: 13pt; text-align: left; margin-top: 3pt; }
+.full:first-child { break-before: auto; }
+.title .ta { font-family: "Avenir Next", sans-serif; }
+.title .ts { font-family: "Avenir Next", sans-serif; text-align: left; }
+.toc .tn { width: 7mm; color: #565e59; }
+.toc .tp { font-weight: 600; margin-top: 6pt; break-after: avoid; }
+.toc .tk { padding-left: 7mm; }
+.art .m { position: absolute; left: 0; top: 1pt; }
+.art .no { color: #565e59; }
+.cat .big { font-size: 26pt; line-height: 32pt; margin-bottom: 6mm; text-align: left; border-top: 2.4mm solid var(--c); padding-top: 3mm; }
+.dom .dd { width: 25mm; }
+.dom .q { font-size: 16.5pt; line-height: 22.5pt; margin: 3mm 0 7mm; text-align: left; hyphens: none; font-style: italic; }
+.dom .lv { font-size: 9pt; }
+.ell .r { font-weight: 700; }
+.form + .form { break-before: page; }
+.back .b1 { font-size: 23pt; line-height: 29pt; margin-bottom: 13mm; }
+.back .b2 { font: 600 10pt "Avenir Next", sans-serif; margin-top: 30mm; }
+.f-ezer .fw { width: 86mm; margin: 0 auto; }
+.t1 .art, .t2 .art, .t3 .art, .t4 .art { margin: 4.5pt 0; }
+.t2 .fw, .t3 .fw { width: 92%; }
+.t3 .fw { width: 82%; }
+.t4 .fw { width: 78%; }
+.f-terkep .fw { width: 88%; }
+.imp p:first-child { margin-top: 96mm; }
+.art + p:not(.art) { text-indent: 0; }
+.w2 th:first-child { width: 37%; }
+.wl th:first-child { width: 7%; }
+.wl th:last-child { width: 27%; }
+.form th:nth-child(1) { width: 12%; }
+.form th:nth-child(2) { width: 16%; }
+p + .form .fl { margin-bottom: 1.9mm; }
+p + .form .fl i { height: 5.4mm; }
+.cat .big .id { font-size: 9pt; margin-left: 2mm; }

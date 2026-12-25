@@ -1,0 +1,93 @@
+@ A bizonyíték|Mi történik a számmal, amikor végre megérkezik valami a világból?
+# Jel, bizonyíték, következtetés
+F: Az adat útja: jel, bizonyíték, következtetés (SIGNAL → EVIDENCE → INFERENCE). A rendszer filozófiája az elemzés elsőbbsége; az adatgyűjtés illesztőfelület, nem a mag.
+
+Három szó, és mindegyik közé egy-egy kapu kell.
+
+A **jel** minden, ami beérkezik: egy hír, egy mérés, egy telefonhívás, egy hiányzó hajó. Jelből végtelen sok van. A **bizonyíték** olyan jel, amelyet valaki egy kérdéshez kapcsolt, és megmondta róla, mennyit ér. A **következtetés** az, amit a bizonyítékból állítunk, és aminek vállaljuk a kockázatát.
+
+!lanc|Az adat útja és a két kapu. A visszacsatolás új kérdést visz a gyűjtéshez, nem parancsot.
+
+K: Az első kapunál a kérdés: melyik kérdésünkre felel ez a jel? Ha egyikre sem, a jel megmarad, de bizonyítékká nem válik.
+K: A második kapunál a kérdés: melyik két magyarázat között tesz különbséget? Ha mindegyik magyarázat egyformán megjósolta volna, a bizonyíték igaz lehet, de nem segít.
+
+A második kapu Heuer legfontosabb gondolata. Ő diagnosztikus értéknek nevezte, és a láz példájával magyarázta: a magas láz sokat ér, ha azt kérdezzük, beteg-e valaki, és keveset, ha azt, hogy melyik betegsége van. Az elemzői munkában a tények jó része ilyen láz. Pontos, ellenőrzött, és semmit sem dönt el.
+
+I: A visszacsatolási kör negyedik betűje, az R a forrásban nincs feloldva. A fájl csak annyit mond, hogy a kör a gyűjtés újrafeladatolásába torkollik. A matematikai audit válasznak olvassa, mi is: a következtetésből új kérdés lesz, és a kérdés megy vissza a gyűjtéshez.
+
+# Négy dimenzió, sosem egy
+F: A bizonyíték minősége vektor, nem egyetlen szám. Négy dimenziója van, mindegyik nulla és egy között: a forrás megbízhatósága (SR), az információ teljessége (IC), a megerősítettség sűrűsége (CD) és a manipulációval szembeni ellenállás (MR).
+F: A négy értéket tilos egyetlen számmá összevonni, és tilos velük rangsorolni.
+
+!tab_dim|A négy dimenzió: mit kérdez, és mi szokta elrontani.
+
+Miért tilos az összevonás? Mert az átlag eltünteti azt, amit tudni kell. Vegyünk két közlést. Az egyik megbízható forrásból jön, de hiányos és senki sem erősíti meg. A másik teljes és tízszer megerősített, csakhogy mind a tíz megerősítés ugyanabból a gyárból való. Átlagban a kettő egyforma. A valóságban az elsőt ki kell egészíteni, a másodikat pedig le kell nyomozni. Más a teendő, tehát más az információ.
+
+A NATO-országokban használt kétjegyű jelölés, az Admiralitás-kód, ugyanezért ír külön betűt a forrásra és külön számot a tartalomra, és ezért írja elő, hogy a kettőt egymástól függetlenül kell megítélni. A 289X két további dimenziót tesz hozzá, és ezek a mai világ dimenziói. A megerősítettség sűrűsége arra felel, hány valóban független szem látta ugyanazt. A manipulációval szembeni ellenállás arra, mennyibe kerülne ezt meghamisítani.
+
+I: A megerősítés függetlenséget jelent, nem darabszámot. Negyven átvétel egyetlen közlésből egy forrás.
+K: A négy értéket a kitöltő indokolja, dimenziónként egy mondattal. Indoklás nélküli szám nem kerülhet be.
+K: Az ismeretlen nem nulla. Ha egy dimenzió megítéléséhez nincs alap, a mezőbe „nem ítélhető meg” kerül, és ez a hiány a szövegben is megjelenik.
+
+!vektor|A következő két fejezet kitalált példájának öt bizonyítéka, négy-négy dimenzióval. Szintetikus adatok.
+
+# Frissítés négy sávon
+Itt a forrás magára hagyja az olvasót. Kimondja, hogy a priort csak a bizonyíték minősége mozdíthatja, és kimondja, hogy a minőség négy szám, amelyet nem szabad eggyé gyúrni. Azt nem mondja meg, hogyan lehet négy számmal frissíteni egyet.
+
+A válaszunk egyszerű: nem frissítjük eggyé. Négyszer frissítünk.
+
+K: Minden vizsgálatban a priorból négy párhuzamos sáv indul, dimenziónként egy. Mindegyik sáv ugyanazokat a bizonyítékokat kapja, de mindegyik csak a saját dimenziójának értékével súlyozza őket.
+K: Az eredmény nem egy szám, hanem egy tartomány: a négy sáv legkisebb és legnagyobb értéke. A tartomány közepét nem közöljük.
+
+A számítás a Bayes-statisztika egyik legrégibb eszköze, a Dirichlet-eloszlás. Képzeljük a priort úgy, mintha K darab korábbi megfigyelésünk volna, a priorok arányában szétosztva. Minden új bizonyíték M egységet ad a maga területéhez, megszorozva az adott dimenzió értékével. A végén osztunk az összeggel.
+
+%sáv(d, terület) = [ K · prior(terület) + M · Σ q(d, bizonyíték) ] / [ K + M · Σ q(d, összes bizonyíték) ]
+
+K: K és M értékét a vizsgálat előtt rögzíteni kell, és a jelentésben közölni. Utólag egyik sem változtatható meg.
+
+A nagy K makacs: sok bizonyíték kell, hogy megmozduljon. A kis K ingatag. Egyik sem helyes önmagában; az a helytelen, ha valaki akkor választ K-t, amikor már látta, melyik ad tetszetős eredményt.
+
+F: Súlyt eseményre hivatkozva módosítani tilos.
+I: A sávok frissítése nem sérti ezt a tilalmat, mert egyetlen vizsgálaton belül marad. A vizsgálat végén a százezer egység ott van, ahol volt. A súly az alkotmány, a sáv az ügyirat.
+
+# Az öt darab bizonyíték {lorn}
+Vegyünk egy kitalált országot, Lornt, amelynek egyetlen nagy kikötője van. Három hete torlódnak a konténerek. Az elemzőt arra kérik, mondja meg, merre érdemes nézni. Öt terület jön szóba, a priorjaik egymáshoz arányosítva: hibrid hadviselés 26,1, kibervédelem 23,2, világkereskedelem 18,8, éghajlat 18,8, ellátási lánc 13,0 százalék. K értéke 20, M értéke 4, mindkettőt előre rögzítették.
+
+!tab_lorn|Lorn öt bizonyítéka. Minden adat kitalált.
+
+A harmadik bizonyíték a leghangosabb: egy névtelen csatorna azt állítja, hogy egy idegen hatalom szabotálja a kikötőt. Aznap este minden portál átveszi. Az ötödik a leghalkabb: a vámstatisztika szerint a torlódás kilenc nappal a vihar előtt kezdődött.
+
+!savok|A kezdő figyelmi arány (pont) és a négy sáv által kijelölt tartomány öt bizonyíték után. Szintetikus példa.
+
+A hibrid hadviselés a legmagasabb helyről indult, és 17,6 és 19,8 közé csúszott, mert egyetlen gyenge bizonyíték támasztja alá. Az ellátási lánc 13,0-ról 17,8 és 18,4 közé emelkedett. Figyeld a tartományok szélességét is. Az ellátási láncé keskeny: a vámstatisztika mind a négy dimenzióban jó. A kibervédelemé a legszélesebb, 19,2 és 22,9 között. A kikötői közlemény megbízható forrásból jön, de alig erősíti meg valami, és a négy sáv ezt négyféleképpen értékeli.
+
+K: A széles tartomány nem hiba, hanem feladat. Azt jelzi, hogy a dimenziók nem értenek egyet, és meg kell nézni, melyik lóg ki.
+
+És mi lett volna, ha az elemző egyszerűen megszámolja a híreket? A névtelen állítást negyvenen vették át. Ha minden átvétel egy egész bizonyítéknak számít, a hibrid hadviselés a figyelem 84 százalékát viszi el, és a vámstatisztikát senki sem olvassa el.
+
+!negyven|Ugyanaz a nap kétféleképpen: balra a négy sáv tartománya, jobbra a puszta darabszám. Szintetikus példa.
+
+A példa végén nem tudjuk, miért torlódik a kikötő. Azt tudjuk, merre nézzünk holnap. A doktrína ennyit ígér.
+
+# Mennyire makacs legyél
+A K megválasztása ízlés dolgának látszik, ezért meg kell mutatni, mit csinál. Ugyanazt az öt bizonyítékot háromféle K-val is kiszámoltuk.
+
+!kappa|Az öt terület tartománya K = 5, 20 és 80 mellett. Szintetikus példa.
+
+Ha K 5, a hibrid hadviselés 10,3 és 14,4 közé zuhan. Ha 80, alig mozdul: 23,0 és 23,9 között marad. Ugyanaz a bizonyíték, három különböző jelentés. Aki csak az egyiket mutatja, az nem hazudik, de nem is mondja el az igazat.
+
+K: Minden jelentés mellé oda kell tenni a K felével és a kétszeresével számolt változatot. Ha a következtetés e kettő között megfordul, a jelentés első mondatában az áll, hogy a következtetés törékeny.
+K: Alapértelmezésben K a vizsgálat előtt várt bizonyítékok számának négyszerese. Aki eltér tőle, leírja, miért.
+
+A négyszeres szorzó kiindulópont, nem törvény. Onnan jön, hogy M értéke négy: így a várt bizonyíték, ha hibátlan volna, éppen annyit nyomna, mint a prior. Az első tíz lezárt vizsgálat után érdemes felülvizsgálni.
+
+# Amit a bizonyíték megtehet
+F: A bizonyíték három dolgot tehet: átformálja a bizonytalanságot, szűkíti vagy tágítja az értelmezés bizalmát, és növeli vagy csökkenti az ellentmondás feszültségét.
+F: Négy dolgot nem tehet: nem válthat ki cselekvést, nem léptethet át küszöböt, nem indíthat optimalizálást, és nem hozhat létre időhöz kötött előrejelzést.
+
+A tiltások közül a küszöbé a legszokatlanabb. A mai rendszerek nagy része küszöbökkel dolgozik: ha a pontszám átlépi a nyolcvanat, valami történik. A 289X ezt azért tiltja, mert a küszöb észrevétlenül dönt. Hetvenkilencnél senki sem felel azért, hogy nem történt semmi, nyolcvanegynél pedig senki sem felel azért, hogy történt. A felelősség elvész a két szám között.
+
+I: A tiltás a figyelem elosztására és az ítéletre vonatkozik. Nem tiltja, hogy egy gép műszaki határértéket figyeljen, például betelt lemezt. Azt tiltja, hogy ilyen határérték emberről vagy eseményről mondjon ítéletet.
+K: Ha egy szervezetnek riasztásra van szüksége, a riasztás annyit mondhat: „nézd meg”. Azt, hogy „tedd meg”, soha.
+
+Az Európai Unió mesterséges intelligenciáról szóló rendelete 2025 februárja óta tilt több olyan gyakorlatot, amely emberek pontozására vagy rejtett befolyásolására épül. A két szöveg eltérő műfajú és eltérő erejű. Az irányuk mégis közös: ahol a pontszám emberről dönt, ott meg kell állni.

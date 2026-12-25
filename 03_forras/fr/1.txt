@@ -1,0 +1,98 @@
+@ Le nombre|Combien d'attention mérite une chose avant qu'on en sache quoi que ce soit ?
+# Six virgule deux
+Imaginez un bureau de cent personnes qui doivent chaque jour répartir cent heures d'attention entre toutes les affaires du monde. Elles ne savent pas ce qui va arriver. Elles doivent pourtant décider, car ne pas décider, c'est encore répartir son attention, en laissant choisir le titre le plus bruyant.
+
+Le 289X décrit une telle répartition. Le métier d'analyste lui-même reçoit 6,2 pour cent, la plus grande part des trente-neuf domaines. La sécurité des grands modèles de langage reçoit 1,2 pour cent, les marchés de l'énergie autant. Aucun de ces nombres n'affirme que quelque chose va se produire.
+
+F: Le poids mesure l'attention analytique. La source appelle la valeur de départ qu'elle en tire un prior de pertinence analytique (analytical_relevance_prior) et précise qu'il est explicitement non prédictif.
+F: Le système tout entier a une vocation analytique. Il ne classe pas les menaces, ne fixe pas de priorités, ne recommande rien, ne s'intègre à aucun autre système et ne prévoit pas l'avenir.
+I: Le poids répond à la question de savoir combien d'attention revient à un domaine avant qu'on sache quoi que ce soit de l'affaire en cours. Il ne dit pas si la situation est grave.
+
+On peut y voir une subtilité, jusqu'au jour où quelqu'un confond les deux. Si la guerre hybride reçoit 3,6 pour cent et la santé publique 2,2, le lecteur pressé en conclut que la guerre hybride est une fois et demie plus dangereuse qu'une épidémie. Le fichier ne dit rien de tel. Il dit que, si nous ne savons rien, c'est dans cette proportion que nous ouvrons les yeux. La première vraie donnée peut changer cette proportion, et elle doit le faire.
+
+E: Qui cite un poids en cite aussi le sens. « Guerre hybride : 0,036 » est à lui seul un énoncé fautif. La forme correcte est « part d'attention initiale 0,036, avant toute donnée ».
+
+> Le nombre ne parle pas du monde. Il parle de nous, et de l'endroit où nous regardons quand nous ne savons pas encore où regarder.
+
+# Cent mille unités
+On a découpé l'attention en cent mille morceaux égaux. Pourquoi autant ? Le fichier ne le dit pas, mais les conséquences se voient bien. Avec cent mille unités, chaque domaine peut recevoir un nombre entier et rond, le plus petit poids vaut encore 1200, et l'on se passe de virgule. Tout le monde sait additionner des nombres entiers, au besoin sur une feuille, et le total tombe juste ou ne tombe pas juste.
+
+F: La somme des six catégories est de 100 000 unités. Le poids de chaque catégorie est égal à la somme des poids des domaines qu'elle contient.
+F: Deux domaines ont des feuilles, c'est-à-dire un niveau inférieur : le renseignement sur les cybermenaces (CTI) en a six, l'analyse de graphes quatre. Dans les deux cas, la somme des feuilles donne le poids du parent.
+
+Nous avons refait ces additions pour ce livre. Les six catégories et les deux groupes de feuilles tombent exactement juste. C'est la partie la plus solide du fichier : ce qu'il affirme de ses propres additions est vrai.
+
+!ezer|Mille points, cent unités d'attention par point. Ils sont groupés en anneaux par catégorie, dans l'ordre de la source, du centre vers le bord.
+
+I: La constance du total est le cœur du système. L'attention ne se crée pas, elle se déplace. Celui qui en demande davantage pour un domaine doit dire à quel autre il la prend.
+E: Une modification de poids ne peut être proposée que par paire : une hausse et une baisse ensemble, de même montant, avec une justification pour chacune.
+
+Cette règle est gênante, et c'est ce qui la rend utile. Dans n'importe quelle organisation, il est facile de voter que la cybersécurité doit compter davantage. Il est plus difficile de dire à voix haute que, par conséquent, on regardera désormais moins les épidémies. Si la seconde phrase n'est pas prononcée, la première n'était pas une décision.
+
+# Les six catégories
+Les trente-neuf domaines se rangent en six catégories. Nous suivons l'ordre de la source, et c'est à dessein que nous ne les avons pas triés par taille : un classement suggérerait ce que le système interdit.
+
+!tab_kat|Poids, nombre de domaines et poids moyen par domaine dans les six catégories.
+
+Trois choses sautent aux yeux. D'abord, la plus grande catégorie n'est pas celle des menaces mais celle des fondements et du contrôle de l'analyse, avec 22 000 unités. Le système consacre plus d'attention à notre façon de penser qu'à ceux que nous avons en face. Le contrôle et l'éthique totalisent ensemble 7200 unités, plus que les deux domaines cyber réunis.
+
+Ensuite, la catégorie qui traite de l'être humain et de sa pensée arrive au troisième rang par le poids. On y trouve la réduction des biais, la santé mentale et la résistance à la désinformation. L'auteur de la liste a vu dans l'être humain à la fois une cible et un instrument, et cet instrument peut se dérégler.
+
+Enfin, les catégories n'ont pas toutes la même finesse. La sécurité compte cinq grands domaines, de 3200 unités en moyenne, l'économie sept, de 2000. Comparer des poids de domaines d'une catégorie à l'autre est donc trompeur : la guerre hybride pèse lourd en partie parce qu'on l'a laissée d'un seul tenant.
+
+!terkep|La carte de l'attention. La surface de chaque rectangle est proportionnelle au poids, les couleurs indiquent les six catégories.
+
+F: Le total des catégories est fixe. Les poids peuvent être redistribués entre domaines d'une même catégorie ; selon le journal, la version 1.1 n'a pas touché non plus à l'équilibre entre catégories.
+I: D'une catégorie à l'autre, la comparaison des poids de domaines n'a de sens qu'à finesse égale. Si la finesse diffère, comparez les poids des catégories.
+
+# Du poids au prior
+On appelle prior ce que l'on pense avant de voir les données. Depuis Thomas Bayes, nous savons qu'on ne peut rien inférer de données sans prior ; on peut tout au plus ne pas avouer qu'on en a un. Le 289X l'avoue, et c'est son mérite.
+
+F: Le prior de chaque domaine est son poids divisé par cent mille. La somme des priors est égale à 1.
+F: Le seul motif admis pour mettre à jour un prior est la qualité des preuves (evidence_quality_only).
+
+Nous avons vérifié les trente-neuf valeurs : la formule s'applique sans une seule erreur. Le prior n'apporte donc aucune information que le poids ne contenait déjà. Il dit la même chose dans une autre unité.
+
+!priorok|La part d'attention initiale des trente-neuf domaines, dans l'ordre de la source. La longueur des barres donne le prior en millièmes.
+
+Il y a pourtant là une leçon, qui n'apparaît que si l'on ouvre aussi les versions antérieures. Dans le fichier 266X, l'analyse figure deux fois, avec le même poids de 6200, mais avec deux priors différents : 0,0193 dans un tableau, 0,062 dans l'autre. Dans le premier, le dénominateur est 321 100, parce que vingt-huit catégories, de la chimie à la cybersécurité, se partageaient l'attention ; dans le second, il est de 100 000. Or le 266X compte déjà vingt-neuf catégories, pour un total de 333 100 unités. Le tableau des priors a été repris d'une version antérieure, et son dénominateur est resté l'ancien. La somme du tableau n'en est pas moins exactement 1 : l'addition ne révèle donc pas l'erreur.
+
+!nevezo|Les mêmes 6200 unités avec deux dénominateurs. Le prior dépend aussi de tout ce qui figure sur la liste.
+
+I: Un prior est toujours le prior d'une liste. Changer la liste change tous les priors, même si l'on n'a touché à aucun poids.
+E: Un prior ne se cite qu'avec son dénominateur : quel tableau, quelle version, combien de domaines. À chaque nouvelle version, le dénominateur se recalcule à partir des poids.
+E: Si un même fichier donne deux priors au même domaine, celui qui cite doit dire lequel il emploie. La moyenne des deux n'a aucun sens.
+
+C'est donc une bonne nouvelle qu'il ne reste qu'un seul tableau dans le 289X. Cette sobriété a un prix : les mathématiques, les bases de données et la simulation sont sorties du champ de vision. Qui utilise cette version doit savoir qu'il regarde un monde plus étroit.
+
+# Ce que le prior ne dit pas
+Il y a quatre façons habituelles de se tromper, et chacune a un nom.
+
+## L'erreur de l'événement
+Quelqu'un lit le prior de 0,034 du contre-terrorisme comme 3,4 pour cent de chances d'un attentat. Le prior parle d'attention, pas d'événement. Il ne contient ni durée, ni lieu, ni auteur, et sans eux la probabilité d'un événement ne se laisse même pas énoncer.
+
+## L'erreur du classement
+Quelqu'un trie les domaines et présente les cinq premiers à son chef. La source interdit expressément tout classement, à juste titre : entre 0,026 et 0,024, il n'y a aucune différence sur laquelle fonder une décision.
+
+## L'erreur de précision
+0,031 a l'air d'une mesure. C'est en réalité la décision d'un rédacteur qui donne à la guerre cognitive cent unités de plus qu'à la sécurité cognitive. La décision est peut-être bonne, mais on l'a prise, on ne l'a pas mesurée.
+
+## L'erreur du taux de base
+C'est la plus sournoise. Heuer a consacré toute une section à la manière dont les analystes négligent les fréquences antérieures dès qu'on leur raconte une histoire singulière et colorée. Les priors du 289X n'y peuvent rien, car ce ne sont pas des taux de base. Qui estime un événement doit chercher le taux de base dans le monde, pas dans ce fichier.
+
+F: Parmi les effets interdits au modèle de preuve figurent le déclenchement d'une action, le seuil, l'optimisation et la prédiction datée.
+E: Si, dans un texte, une date, un lieu ou un acteur accompagne un prior, le texte est renvoyé à son auteur.
+
+# Une attention bien partagée ?
+Un seul nombre peut dire quelque chose de toute une répartition : à quel point elle est égale. Depuis Shannon, cela s'appelle l'entropie. Si les trente-neuf domaines recevaient tous la même chose, l'entropie serait de 5,29 bits. Si un seul prenait tout, elle serait nulle.
+
+E: L'entropie de la répartition du 289X est de 5,21 bits. C'est comme si l'attention se partageait entre 36,9 domaines égaux.
+
+!entropia|L'entropie du 289X entre ses deux extrêmes.
+
+Autrement dit, le système ne privilégie presque rien. Le poids le plus fort ne vaut que cinq fois le plus faible. On peut y voir de la lâcheté : à tout regarder, on ne voit rien. On peut aussi y voir de la modestie : le rédacteur ne savait pas d'avance d'où viendrait le malheur, et il ne l'a pas caché.
+
+I: Un prior presque uniforme est un choix assumé. Il signifie que l'essentiel du travail revient aux preuves, et non à l'opinion de départ.
+E: Toute nouvelle version publie son entropie à côté de l'ancienne. Si elle baisse de plus d'un demi-bit, le rédacteur doit expliquer à part pourquoi il est soudain si sûr de lui.
+
+Le demi-bit est une limite choisie, non une loi de la nature. Il en faut une, parce qu'une attention qui se rétrécit ne se voit jamais de l'intérieur. Ceux qui y sont pris remarquent seulement qu'on s'occupe enfin de l'essentiel.

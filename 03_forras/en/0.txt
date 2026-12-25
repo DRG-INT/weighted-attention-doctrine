@@ -1,0 +1,19 @@
+# How to read this book
+The source of this book is a file of 49,738 bytes. It is called UNICAGD_289X.json, it dates from 12 March 2026, and it holds almost nothing but numbers and rules: the weights of thirty-nine fields of analysis, a starting prior for each, four dimensions of quality, seven operating envelopes and a few dozen prohibitions. The file tells you how much. It does not tell you why, or what a person is supposed to do with it when they sit down at their desk in the morning.
+
+This book fills that gap. It is a doctrine in the old sense of the word: a teaching about how several people can think together in such a way that their mistakes come to light.
+
+## Three marks
+The most dangerous sentence in any doctrine is the one whose origin nobody can name. So every numbered article here begins with a letter.
+
+- **S for source.** The article says what the 289X file says. If you disagree, your quarrel is with the file.
+- **I for interpretation.** The source can be read in more than one way, or contradicts itself. The article says which reading this book follows, and why.
+- **E for extension.** The source is silent. This book adds the article, and anyone may reject it without bringing the system down.
+
+Unnumbered paragraphs explain. They bind nobody.
+
+## What this book is not
+It is not a publication of NATO, of any national service or of the European Union, and none of them has approved it. Several envelope names in the source file contain the letters NATO or DIANA; these are the file's internal identifiers, and that is all they are here. The book contains no classified information, no operational procedure and no analysis of real persons. The examples are invented, and say so wherever they appear.
+
+## Where to start
+If you have ten minutes, read the first chapter and Annex B. If you are an analyst, Parts Three and Four are yours. If you lead analysts, start with Part Five. If you build systems, start with Part Six, but read the chapter on where the source breaks as well (chapter [[tores]]). Annex F collects the formulas, each with its standing beside it.

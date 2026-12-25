@@ -1,0 +1,3876 @@
+{
+  "document": {
+    "title": "UNICAGD_289X — teljes matematikai értelmezés és teljességi audit",
+    "version": "1.0.0",
+    "language": "hu",
+    "created_utc": "2026-10-28T14:23:35.809060+00:00",
+    "source_file": "UNICAGD_289X(20261028-115432).json",
+    "source_sha256": "d6aa6c8e71c10e24f12760aa37351963d89f8394a23a6aac74e982e44bdde137",
+    "purpose": "A forrás összes azonosított matematikai, numerikus, dimenziós, időbeli és tárolási invariánsának egy helyre gyűjtése, a forrásállítások és a javasolt formalizálások szétválasztásával.",
+    "completion_policy": "A dokumentáció forráslefedettsége cél szerint teljes; a forrásban nem definiált matematikai elemek explicit unresolved listában maradnak, nem kapnak kitalált forrásstátuszt."
+  },
+  "status": {
+    "source_coverage": "100% of identified math-relevant source branches are included in source_inventory",
+    "formal_definition_completeness": "NOT 100%: the source does not define every operator, metric, estimator, and decision threshold needed for executable mathematics.",
+    "runtime_validation": "NOT PERFORMED",
+    "cryptographic_signature_validation": "NOT PERFORMED",
+    "checks_passed": 12,
+    "checks_total": 12,
+    "checks_all_pass": true,
+    "important_note": "Nem állítom, hogy a teljes rendszer matematikailag végrehajtható vagy runtime-validált. A hiányzó forrásdefiníciókat nem lehet hitelesen 100%-ra kiegészíteni a forrásból nem következő feltevések kitalálása nélkül."
+  },
+  "source_metadata": {
+    "model_id": "UNICAGD_289X",
+    "version": "289X",
+    "version_tag": "UNICAGD_257X-UPX-EXTENDED",
+    "release_timestamp_utc": "2026-03-12T00:30:57Z",
+    "name": "Intelligence Operating System (UNICAGD)",
+    "type": "intelligence_operating_system",
+    "system_class": "intelligence_operating_system",
+    "top_level_keys": [
+      "metadata",
+      "COMPACTIBILITY_ENVELOPES",
+      "compactibility_invariants",
+      "model_id",
+      "version",
+      "release_timestamp_utc",
+      "name",
+      "type",
+      "system_class",
+      "upgraded_from",
+      "generated_utc",
+      "version_tag",
+      "ios_ontology",
+      "ios_architecture",
+      "time_model",
+      "cube_system",
+      "ios_modules",
+      "legacy_analytical_only",
+      "last_patched_utc",
+      "runtime_spec"
+    ],
+    "recursive_json_object_count": 254
+  },
+  "mathematical_catalog": [
+    {
+      "id": "F01_weight_parent_sum",
+      "formula": "w(v) = Σ_{u ∈ Ch(v)} w(u)",
+      "status": "SOURCE_RULE",
+      "meaning": "A súlyozott szülő súlya a közvetlen gyermekek súlyainak összege.",
+      "conditions": [
+        "A gyermeklista teljes.",
+        "Az összeadott súlyok azonos súlydimenzióba tartoznak."
+      ],
+      "source_path": "metadata/integrated_layers/all_in_one_v1_1_1/content/weights; validation.leaf_sum_checks"
+    },
+    {
+      "id": "F02_category_total",
+      "formula": "Σ_{c ∈ Categories} W_c = 100000",
+      "status": "SOURCE_DERIVED_AND_VALIDATED",
+      "meaning": "A hat analitikai kategória súlyösszege.",
+      "actual": 100000,
+      "pass": true,
+      "source_path": "metadata/integrated_layers/all_in_one_v1_1_1/content/weights/categories"
+    },
+    {
+      "id": "F03_domain_parent_sum",
+      "formula": "W_c = Σ_{d ∈ Domains(c)} w_d",
+      "status": "SOURCE_DERIVED_AND_VALIDATED",
+      "meaning": "A kategóriasúly a közvetlen domain-súlyok összege; az ellenőrzés minden kategóriára lefutott.",
+      "pass": true,
+      "source_path": "metadata/integrated_layers/all_in_one_v1_1_1/content/weights/categories"
+    },
+    {
+      "id": "F04_leaf_sum",
+      "formula": "w_d = Σ_{ℓ ∈ Leaves(d)} w_ℓ",
+      "status": "SOURCE_RULE_AND_VALIDATED_FOR_EXPLICIT_LEAVES",
+      "meaning": "A részletezett levélhalmazok súlyösszege a szülő súlya.",
+      "pass": true,
+      "checks": [
+        {
+          "domain_id": "GRAPH_ANALYTICS",
+          "declared_parent_weight": 2200,
+          "sum_of_leaf_weights": 2200,
+          "pass": true
+        },
+        {
+          "domain_id": "CTI",
+          "declared_parent_weight": 3000,
+          "sum_of_leaf_weights": 3000,
+          "pass": true
+        }
+      ],
+      "source_path": "metadata/integrated_layers/all_in_one_v1_1_1/content/weights/validation/leaf_sum_checks"
+    },
+    {
+      "id": "F05_prior_normalization",
+      "formula": "p(d) = w_d / 100000;  Σ_d p(d) = 1",
+      "status": "SOURCE_RULE_AND_VALIDATED",
+      "meaning": "A domain-súlyokból képzett analitikai relevancia-prior; a forrás kifejezetten nem prediktívnek mondja.",
+      "actual_sum": 1.0,
+      "pass": true,
+      "source_path": "metadata/integrated_layers/all_in_one_v1_1_1/content/bayesian_priors"
+    },
+    {
+      "id": "F06_physics_normalization",
+      "formula": "p_phys(d) = w_phys(d) / W_phys;  W_phys = Σ_d w_phys(d)",
+      "status": "FORMALIZATION_OF_SOURCE_FIELDS",
+      "meaning": "A fizikai domainek külön normalizálási szabálya; W_phys értékét a forrás normalization mezője határozza meg.",
+      "source_value": {
+        "total_units": 10000
+      },
+      "computed_domain_weight_sum": 10000,
+      "note": "A fizikai rész súlyait nem szabad automatikusan az analitikai 100000-es alappal normalizálni.",
+      "source_path": "metadata/domains/physics"
+    },
+    {
+      "id": "F07_evidence_quality_vector",
+      "formula": "q = (SR, IC, CD, MR), each component ∈ [0,1]",
+      "status": "SOURCE_EXPLICIT",
+      "meaning": "Négydimenziós minőségi vektor; nem skalár és nem rangsorolási pontszám.",
+      "source_path": "metadata/integrated_layers/all_in_one_v1_1_1/content/evidence_quality_model"
+    },
+    {
+      "id": "F08_evidence_projection",
+      "formula": "E = P(S)",
+      "status": "SOURCE_EXPLICIT_BUT_OPERATOR_UNDERSPECIFIED",
+      "meaning": "Gyűjtési vektor projekciója elemzési vektorrá.",
+      "input_space": "collection_vector_R12",
+      "output_space": "analytical_vector_R12",
+      "missing": [
+        "P operatív definíciója",
+        "A bemeneti és kimeneti komponensek megfeleltetése"
+      ],
+      "source_path": "cube_system/layers/collection_interface/cube_4d/projection"
+    },
+    {
+      "id": "F09_state_vector",
+      "formula": "X(t) = (D(t), S(t), T(t), C(t), A₁(t), …, A₁₂(t))",
+      "status": "SOURCE_EXPLICIT_STRUCTURE",
+      "meaning": "Állapotvektor 16 jelölt komponenssel, ha D,S,T,C skalár/komponensenkénti blokkok és A₁…A₁₂ külön komponensek; az egyes komponensek típusa nincs teljesen definiálva.",
+      "component_count_if_scalar_blocks": 16,
+      "source_path": "ios_modules/predictive_trajectories/state_vector"
+    },
+    {
+      "id": "F10_trajectory_difference",
+      "formula": "v(t) = X(t+1) − X(t)",
+      "status": "SOURCE_EXPLICIT_BUT_TIME_STEP_UNITS_UNSPECIFIED",
+      "meaning": "Két szomszédos indexű állapot különbsége.",
+      "source_path": "ios_modules/predictive_trajectories/trajectory"
+    },
+    {
+      "id": "F11_feedback_cycle",
+      "formula": "S → E → I → R",
+      "status": "SOURCE_ARCHITECTURAL_CYCLE_NOT_NUMERIC_EQUATION",
+      "meaning": "Signal → Evidence → Inference → Response/retasking ciklus. Az R pontos adattípusa és az egyes fázisok függvényei nincsenek meghatározva.",
+      "source_path": "ios_architecture/feedback_loop"
+    },
+    {
+      "id": "F12_expected_information_gain_objective",
+      "formula": "r* ∈ argmax_{r ∈ ℛ} EIG(r) / Cost(r)",
+      "status": "FORMALIZATION_OF_SOURCE_OBJECTIVE",
+      "meaning": "A forrásban szereplő maximize_EIG_over_cost / maximize_expected_information_gain_per_cost cél explicit matematikai alakja; a két függvény konkrét számítása nincs megadva.",
+      "missing": [
+        "EIG valószínűségi modellje",
+        "Cost egysége és függvénye",
+        "Megengedett feladatok halmaza ℛ",
+        "Korlátok és döntetlenek kezelése"
+      ],
+      "source_path": "ios_modules/tasking_optimization/objective; ios_architecture/feedback_loop/tasking_objective"
+    },
+    {
+      "id": "F13_adaptive_time_resolution",
+      "formula": "r*(s) ∈ argmax_{r ∈ T} InformationDensity(r; s); fallback = hour",
+      "status": "FORMALIZATION_OF_SOURCE_SELECTOR",
+      "meaning": "A felbontás a jelváltozási ütem és információsűrűség alapján választandó; órás tartalékfelbontással.",
+      "time_scales": [
+        "nanoseconds",
+        "milliseconds",
+        "seconds",
+        "minutes",
+        "hours",
+        "days",
+        "weeks",
+        "months"
+      ],
+      "missing": [
+        "InformationDensity képlete",
+        "signal_change_rate becslője",
+        "Időbucketok pontos határai és időzónaszabálya"
+      ],
+      "source_path": "time_model"
+    },
+    {
+      "id": "F14_4D_cube",
+      "formula": "𝒞₄ ⊆ Domain × Signal × TimeVector × Confidence",
+      "status": "SOURCE_DERIVED_FROM_AXIS_SCHEMA",
+      "meaning": "A gyűjtési kocka négy tengelye.",
+      "axes": [
+        "domain_id",
+        "signal_id",
+        "time_vector",
+        "confidence"
+      ],
+      "source_path": "cube_system/layers/collection_interface/cube_4d/axes"
+    },
+    {
+      "id": "F15_7D_cube",
+      "formula": "𝒞₇ ⊆ Domain × Signal × TimeBucket × ConfidenceBin × Layer × FeaturePlane × Block",
+      "status": "SOURCE_DERIVED_FROM_AXIS_SCHEMA",
+      "meaning": "A globális kocka hét tengelye.",
+      "axes": [
+        "domain_id",
+        "signal_id",
+        "time_bucket_id",
+        "confidence_bin",
+        "layer_id",
+        "feature_plane_id",
+        "block_id"
+      ],
+      "source_path": "cube_system/global_cube_7d/axes"
+    },
+    {
+      "id": "F16_cube_embedding",
+      "formula": "Φ: 𝒞₄ → 𝒞₇; time_vector ↦ (time_scale, time_bucket); metrics12 ↦ feature_plane",
+      "status": "FORMALIZATION_OF_SOURCE_MAPPING",
+      "meaning": "A 4D gyűjtési kocka beágyazása a 7D globális kockába.",
+      "source_mapping": {
+        "type": "axis_lift_and_bucket",
+        "description": "Lift 4D collection cube into 7D by expanding time_vector into (time_scale,time_bucket) and mapping metrics into feature_plane.",
+        "time_lift": "time_vector -> (time_scale,time_bucket) by adaptive_temporal_resolution",
+        "feature_plane_encoding": "metrics12_indexed"
+      },
+      "fixed_bindings": {
+        "layer_id": "COLLECTION_INTERFACE",
+        "feature_plane_id": 0
+      },
+      "source_path": "cube_system/embedding_map"
+    },
+    {
+      "id": "F17_metric_vector",
+      "formula": "m ∈ ℝ¹² (metric order fixed by metrics12 list)",
+      "status": "FORMALIZATION_OF_SOURCE_DIMENSION",
+      "meaning": "A tizenkét metrika indexelt tere; az ℝ¹² csak akkor helyes, ha minden metrika valós számot vesz fel, ezt a forrás dtype-ja önmagában nem igazolja minden magasabb szintű felhasználásra.",
+      "metrics": [
+        "log_collection_coverage",
+        "log_signal_detectability",
+        "log_sensor_fidelity",
+        "log_latency_response",
+        "log_operational_resilience",
+        "log_adversarial_noise_resistance",
+        "log_signal_entropy",
+        "log_collection_redundancy",
+        "log_target_resolution",
+        "log_environmental_robustness",
+        "log_interception_probability",
+        "log_signal_persistence"
+      ],
+      "missing": [
+        "Minden metrika mértékegysége és tartománya",
+        "A log_ előtag pontos transzformációja",
+        "Nulla/negatív érték kezelése",
+        "Normalizálás és hiányzó értékek"
+      ],
+      "source_path": "cube_system/global_cube_7d/feature_plane_catalog/planes/0; cube_system/layers/collection_interface/cube_4d/metrics12"
+    },
+    {
+      "id": "F18_matrix_shape",
+      "formula": "441 ≤ n_rows,n_cols ≤ 9261",
+      "status": "SOURCE_INVARIANT",
+      "meaning": "A mátrixsor- és oszlopszám megadott tartománya.",
+      "rows_range": [
+        441,
+        9261
+      ],
+      "cols_range": [
+        441,
+        9261
+      ],
+      "source_path": "cube_system/global_cube_7d/matrix_block_contract"
+    },
+    {
+      "id": "F19_tile_shape",
+      "formula": "tile = block_size = (128,128)",
+      "status": "SOURCE_INVARIANT",
+      "meaning": "Rögzített csempe- és blokkméret.",
+      "tile": [
+        128,
+        128
+      ],
+      "block_size": [
+        128,
+        128
+      ],
+      "source_path": "cube_system/global_cube_7d/matrix_block_contract"
+    },
+    {
+      "id": "F20_block_pointer_monotonicity",
+      "formula": "row_block_ptr[i+1] ≥ row_block_ptr[i]",
+      "status": "FORMALIZATION_OF_SOURCE_INVARIANT",
+      "meaning": "A CSR blokk-sormutató monotonitásának szokásos matematikai alakja.",
+      "source_rule": true,
+      "source_path": "cube_system/global_cube_7d/block_index_contract/constraints"
+    },
+    {
+      "id": "F21_block_indices_sorted",
+      "formula": "col_block_idx[i,j+1] > col_block_idx[i,j] (per row, if duplicates forbidden)",
+      "status": "FORMALIZATION_WITH_EXPLICIT_ASSUMPTION",
+      "meaning": "A forrás soronként rendezett oszlopindexeket kér; a szigorú < helyett ≤ vagy < választását a duplikátumtilalommal kell véglegesíteni.",
+      "source_rule": true,
+      "missing": [
+        "A duplikált blokkindexek engedélyezettek-e"
+      ],
+      "source_path": "cube_system/global_cube_7d/block_index_contract/constraints"
+    },
+    {
+      "id": "F22_payload_checksum",
+      "formula": "checksum(payload) = recorded_checksum",
+      "status": "SOURCE_INVARIANT_WITH_ALGORITHM_SPECIFIED",
+      "meaning": "A payload ellenőrzőösszegének rögzítése.",
+      "algorithm": "xxh3_64",
+      "source_path": "cube_system/global_cube_7d/matrix_block_contract/compression"
+    },
+    {
+      "id": "F23_alternative_trajectory",
+      "formula": "X⁽ᵏ⁾(t+1) = f(X⁽ᵏ⁾(t), u⁽ᵏ⁾(t), ε(t); θ)",
+      "status": "PROPOSED_FORMALIZATION",
+      "meaning": "Ellenponti alternatív pályák általános állapotátmeneti modellje; az f, u, ε és θ nincs definiálva a forrásban.",
+      "source_path": "ios_modules/counterfactual_simulation"
+    },
+    {
+      "id": "F24_trajectory_delta",
+      "formula": "ΔX⁽ᵏ⁾(t) = X⁽ᵏ⁾(t) − X⁽⁰⁾(t)",
+      "status": "PROPOSED_FORMALIZATION",
+      "meaning": "Az alternatív pálya és az alap-pálya különbsége; nem bizonyít önmagában oksági hatást.",
+      "source_path": "ios_modules/counterfactual_simulation"
+    },
+    {
+      "id": "F25_information_gain_candidate",
+      "formula": "IG(r) = H(Z|E) − E[H(Z|E,Y_r)]",
+      "status": "PROPOSED_FORMALIZATION",
+      "meaning": "Várható feltételes entrópiacsökkenés; csak definiált valószínűségi modell mellett számítható.",
+      "source_path": "time_model/adaptive_temporal_resolution; ios_modules/tasking_optimization"
+    },
+    {
+      "id": "F26_information_density_candidate",
+      "formula": "ρ(r) = IG(r) / Cost(r), Cost(r) > 0",
+      "status": "PROPOSED_FORMALIZATION",
+      "meaning": "Információnyereség egységnyi pozitív költségre vetítve; nem forrásbeli szó szerinti képlet.",
+      "source_path": "ios_modules/tasking_optimization"
+    },
+    {
+      "id": "F27_discrete_velocity",
+      "formula": "V_t = (X(t+1) − X(t)) / Δt",
+      "status": "PROPOSED_FORMALIZATION",
+      "meaning": "Időegységre normált sebességvektor; a forrás eredeti v jelölése puszta lépéskülönbség, nem időegységre normált sebesség.",
+      "conditions": [
+        "Δt > 0",
+        "Az állapotvektor komponensei kompatibilis dimenziójúak."
+      ],
+      "source_path": "ios_modules/predictive_trajectories/trajectory"
+    },
+    {
+      "id": "F28_discrete_acceleration",
+      "formula": "A_t = (V_{t+1} − V_t) / Δt",
+      "status": "PROPOSED_FORMALIZATION",
+      "meaning": "Diszkrét gyorsulás; változó hosszúságú időlépésekhez pontosabb nem-egyenletes differenciaképlet kell.",
+      "conditions": [
+        "Δt > 0",
+        "A képlet egyenletes időlépést feltételez."
+      ],
+      "source_path": "ios_modules/predictive_trajectories/early_warning"
+    },
+    {
+      "id": "F29_curvature_candidate",
+      "formula": "κ_t = sqrt(max(0, (V·V)(A·A) − (V·A)²)) / (||V||³ + ε_c)",
+      "status": "PROPOSED_FORMALIZATION_NOT_SOURCE_DEFINED",
+      "meaning": "Euklideszi vektorpálya-görbület jellegű közelítése, csak kompatibilis, méretazonos vektorokra és ε_c > 0 mellett.",
+      "missing": [
+        "Az állapottér metrikája",
+        "Az ε_c skálája",
+        "Küszöb és riasztási szabály",
+        "Nullsebesség kezelésének szemantikája"
+      ],
+      "source_path": "ios_modules/predictive_trajectories/early_warning"
+    },
+    {
+      "id": "F30_curvature_change",
+      "formula": "Δκ_t = κ_t − κ_{t−1}",
+      "status": "PROPOSED_FORMALIZATION_NOT_SOURCE_DEFINED",
+      "meaning": "A görbület lépésenkénti változása; a forrás nem ad küszöböt vagy döntési szabályt.",
+      "source_path": "ios_modules/predictive_trajectories/early_warning"
+    },
+    {
+      "id": "F31_topology_relation",
+      "formula": "R = R_nest ∪ R_ref;  x ≼ y iff x R* y",
+      "status": "FORMALIZATION_OF_JSON_STRUCTURE",
+      "meaning": "A JSON-beágyazási és explicit ref-kapcsolatok uniójából képzett elérhetőségi előrendezés. Csak akkor használható, ha az R_ref élek ténylegesen kinyerhetők.",
+      "source_path": "JSON nesting and explicit ref links"
+    },
+    {
+      "id": "F32_alexandrov_topology",
+      "formula": "τ = {U ⊆ 𝓧 : x ∈ U ∧ x ≼ y ⇒ y ∈ U}",
+      "status": "FORMALIZATION_WITH_ORIENTATION_CONVENTION",
+      "meaning": "A választott felfelé zárt Alexandrov-topológia; a másik irányú zártság is konvenció lehet, ezért az irány rögzítendő.",
+      "source_path": "derived from nesting and reference relation"
+    },
+    {
+      "id": "F33_compatibility_top",
+      "formula": "∀c ∈ C: c ≼_C ⊤_C; ⊤_C = LEADERSHIP_INTEL_META",
+      "status": "USER_ASSERTED_NOT_INDEPENDENTLY_PROVED",
+      "meaning": "A legnagyobb envelope-ra vonatkozó állítás a forrásértelmezésben felhasználói állításként van kezelve.",
+      "source_path": "interpretation hypothesis"
+    },
+    {
+      "id": "F34_compatibility_bottom",
+      "formula": "s is least iff ∀c ∈ C: s ≼_C c",
+      "status": "DEFINITIONAL_CONDITION_NOT_WITNESSED",
+      "meaning": "A legkisebb elem definíciója; a forrásból nem azonosítható bizonyított legkisebb envelope.",
+      "source_path": "order theory definition"
+    }
+  ],
+  "notation_registry": {
+    "w(v)": "A v súlyozott ontológiai elem/domain súlya; a pontos szintet a forrásútvonal határozza meg.",
+    "Ch(v)": "A v közvetlen gyermekcsúcsainak halmaza.",
+    "W_c": "A c analitikai kategória deklarált súlya.",
+    "w_d": "A d domain súlya.",
+    "w_ℓ": "Egy levél súlya.",
+    "p(d)": "Analitikai relevancia-prior; a forrás szerint nem prediktív.",
+    "p_phys(d)": "Fizikai domain normalizált súlya; külön súlyrendszer.",
+    "q": "A bizonyítékminőség négydimenziós vektora.",
+    "SR": "Source Reliability — forrásmegbízhatóság; [0,1].",
+    "IC": "Information Completeness — információteljesség; [0,1].",
+    "CD": "Corroboration Density — megerősítési sűrűség; [0,1].",
+    "MR": "Manipulation Resistance — manipulációval szembeni ellenállás; [0,1].",
+    "S": "A visszacsatolási ciklusban Signal; a projekciós képlet bemeneti gyűjtési vektora.",
+    "E": "A visszacsatolási ciklusban Evidence; a projekciós képlet kimeneti analitikai vektora. Ne keverd össze az entrópiaképletekben használt bizonyítékfeltétellel.",
+    "P": "A forrásban hivatkozott evidence projection operátor; pontos operatív definíciója hiányzik.",
+    "I": "Inference — következtetési fázis a visszacsatolási ciklusban.",
+    "R": "A visszacsatolási ciklus utolsó fázisa; a forrás a retasking csatornát megadja, de R adattípusa nincs formalizálva.",
+    "X(t)": "A prediktív pálya állapotvektora a t indexben.",
+    "D,S,T,C": "Az X állapotvektor négy jelölt komponense; pontos adattípusuk és szemantikájuk a forrásban nincs teljesen kibontva.",
+    "A₁…A₁₂": "Az állapotvektor további tizenkét jelölt komponense; a 12 metrikával való azonosságot nem szabad automatikusan feltételezni.",
+    "v(t)": "A forrásban a szomszédos állapotok különbsége, nem feltétlenül fizikai sebesség.",
+    "Δt": "Két mintavétel közötti pozitív időtartam; a forrás nem rögzít egységes időlépést.",
+    "ℛ": "Megengedett időfelbontások vagy feladatok halmaza — a képlet kontextusában külön kell rögzíteni.",
+    "EIG": "Expected Information Gain — várható információnyereség; a számítási modell nincs megadva.",
+    "Cost(r)": "Az r felbontás/feladat költsége; egysége és számítása nincs definiálva.",
+    "ρ(r)": "Javasolt információsűrűség, információnyereség/költség; nem szó szerinti forrásképlet.",
+    "H": "Entrópiafüggvény a javasolt információnyereség-formalizálásban; a valószínűségi modell szükséges.",
+    "Z": "A javasolt információnyereség-formalizálás vizsgált változója.",
+    "Y_r": "Az r felbontás mellett kapott megfigyelés a javasolt formalizálásban.",
+    "𝔼": "Várható érték operátor.",
+    "𝒞₄": "A 4D gyűjtési kocka.",
+    "𝒞₇": "A 7D globális kocka.",
+    "Φ": "A 4D kockából a 7D kockába történő beágyazás javasolt jelölése.",
+    "domain_id": "Domain-azonosító tengely.",
+    "signal_id": "Jelazonosító tengely.",
+    "time_vector": "A gyűjtési kocka időtengelye.",
+    "time_bucket_id": "Időbucket-azonosító a globális kockában.",
+    "confidence": "Bizonyossági tengely a 4D kockában.",
+    "confidence_bin": "Diszkretizált bizonyossági kategória a 7D kockában.",
+    "layer_id": "Rétegazonosító.",
+    "feature_plane_id": "Feature-plane azonosító.",
+    "block_id": "Blokkazonosító.",
+    "m": "A 12 indexelt metrikából álló vektor javasolt jelölése.",
+    "ℝ¹²": "12 dimenziós valós vektortér; csak akkor megfelelő, ha mind a 12 komponens valós számként értelmezett.",
+    "n_rows,n_cols": "Mátrix sor- és oszlopszáma; mindkettő a megadott [441,9261] tartományba esik.",
+    "tile": "A blokk/csempe mérete, 128×128.",
+    "row_block_ptr": "CSR blokk-sormutató; monoton nemcsökkenő.",
+    "col_block_idx": "CSR blokk-oszlopindex; soronként rendezett.",
+    "payload_ref": "A blokk payloadjára mutató hivatkozás.",
+    "checksum": "Payload/partíció integritás-ellenőrző értéke; a mátrixkontraktusban xxh3_64.",
+    "f": "A javasolt alternatív pálya állapotátmeneti függvénye; a forrás nem definiálja.",
+    "u⁽ᵏ⁾(t)": "A k-adik alternatív forgatókönyv bemenete/feltételezése.",
+    "ε(t)": "A javasolt pályamodell külső vagy véletlen zavaró tagja; nincs forrásdefiníció.",
+    "θ": "A javasolt állapotátmeneti függvény paraméterei; nincsenek felsorolva.",
+    "ΔX⁽ᵏ⁾(t)": "Az alternatív és az alap-pálya különbsége.",
+    "V_t": "Javasolt időegységre normált állapotváltozás.",
+    "A_t": "Javasolt diszkrét gyorsulás; nem azonos az A₁…A₁₂ állapotkomponensekkel.",
+    "κ_t": "Javasolt pályagörbület-közelítés.",
+    "ε_c": "Pozitív stabilizáló konstans a javasolt görbületképletben; skálája nincs meghatározva.",
+    "Δκ_t": "A görbület egymást követő minták közötti változása.",
+    "R_nest": "A JSON közvetlen beágyazási relációja.",
+    "R_ref": "A tényleges, explicit hivatkozási élek relációja; csak a forrásban ténylegesen megtalált ref-ek vehetők fel.",
+    "R*": "Az R reláció reflexív-tranzitív lezárása, vagyis az elérhetőség.",
+    "≼": "A választott elérhetőségi előrendezés.",
+    "τ": "A választott Alexandrov-topológia nyílt halmazainak családja.",
+    "𝓧": "A JSON objektumcsomópontjainak halmaza; az objektumszám a korábbi értelmezésben 254-ként szerepel, de ezt a teljes forrás bejárásával külön ellenőrizni kell.",
+    "C": "Kompatibilitási envelope-ok halmaza; az állapotvektor C komponensétől külön névtér.",
+    "≼_C": "Envelope-ok közötti feltételezett kompatibilitási rendezés; a forrás nem ad teljes összehasonlítási relációt.",
+    "⊤_C": "A legnagyobb envelope-ként megadott LEADERSHIP_INTEL_META; a rendezési állítás nincs a JSON-ból önmagában bizonyítva.",
+    "⊥_C": "Legkisebb elem jelölése csak akkor használható, ha létezését és tulajdonságát igazolták.",
+    "m_1 / log_collection_coverage": "A 12 dimenziós feature plane 1. metrikája: log_collection_coverage. Mértékegysége és transzformációja nincs teljesen definiálva.",
+    "m_2 / log_signal_detectability": "A 12 dimenziós feature plane 2. metrikája: log_signal_detectability. Mértékegysége és transzformációja nincs teljesen definiálva.",
+    "m_3 / log_sensor_fidelity": "A 12 dimenziós feature plane 3. metrikája: log_sensor_fidelity. Mértékegysége és transzformációja nincs teljesen definiálva.",
+    "m_4 / log_latency_response": "A 12 dimenziós feature plane 4. metrikája: log_latency_response. Mértékegysége és transzformációja nincs teljesen definiálva.",
+    "m_5 / log_operational_resilience": "A 12 dimenziós feature plane 5. metrikája: log_operational_resilience. Mértékegysége és transzformációja nincs teljesen definiálva.",
+    "m_6 / log_adversarial_noise_resistance": "A 12 dimenziós feature plane 6. metrikája: log_adversarial_noise_resistance. Mértékegysége és transzformációja nincs teljesen definiálva.",
+    "m_7 / log_signal_entropy": "A 12 dimenziós feature plane 7. metrikája: log_signal_entropy. Mértékegysége és transzformációja nincs teljesen definiálva.",
+    "m_8 / log_collection_redundancy": "A 12 dimenziós feature plane 8. metrikája: log_collection_redundancy. Mértékegysége és transzformációja nincs teljesen definiálva.",
+    "m_9 / log_target_resolution": "A 12 dimenziós feature plane 9. metrikája: log_target_resolution. Mértékegysége és transzformációja nincs teljesen definiálva.",
+    "m_10 / log_environmental_robustness": "A 12 dimenziós feature plane 10. metrikája: log_environmental_robustness. Mértékegysége és transzformációja nincs teljesen definiálva.",
+    "m_11 / log_interception_probability": "A 12 dimenziós feature plane 11. metrikája: log_interception_probability. Mértékegysége és transzformációja nincs teljesen definiálva.",
+    "m_12 / log_signal_persistence": "A 12 dimenziós feature plane 12. metrikája: log_signal_persistence. Mértékegysége és transzformációja nincs teljesen definiálva.",
+    "time_bucket[ns]": "A forrás bucket-mezője: timestamp_ns; a pontos bucket-határ és kerekítési szabály nincs megadva.",
+    "time_bucket[ms]": "A forrás bucket-mezője: bucket_ms; a pontos bucket-határ és kerekítési szabály nincs megadva.",
+    "time_bucket[sec]": "A forrás bucket-mezője: bucket_sec; a pontos bucket-határ és kerekítési szabály nincs megadva.",
+    "time_bucket[min]": "A forrás bucket-mezője: bucket_min; a pontos bucket-határ és kerekítési szabály nincs megadva.",
+    "time_bucket[hour]": "A forrás bucket-mezője: bucket_hour; a pontos bucket-határ és kerekítési szabály nincs megadva.",
+    "time_bucket[day]": "A forrás bucket-mezője: bucket_day; a pontos bucket-határ és kerekítési szabály nincs megadva.",
+    "time_bucket[week]": "A forrás bucket-mezője: bucket_week; a pontos bucket-határ és kerekítési szabály nincs megadva.",
+    "time_bucket[month]": "A forrás bucket-mezője: bucket_month; a pontos bucket-határ és kerekítési szabály nincs megadva.",
+    "ns": "Nanoszekundumos felbontás.",
+    "ms": "Milliszekundumos felbontás.",
+    "sec": "Másodperces felbontás.",
+    "min": "Perces felbontás.",
+    "hour": "Órás felbontás.",
+    "day": "Napi felbontás.",
+    "week": "Heti felbontás.",
+    "month": "Havi felbontás; naptári hónap hossza változó, ezért nem alakítható állandó számú másodpercre külön szabály nélkül.",
+    "argmax": "A célfüggvényt maximalizáló argumentum(ok) halmaza.",
+    "Σ": "Összegzés.",
+    "∈": "Halmazhoz tartozás.",
+    "∪": "Halmazunió.",
+    "⊆": "Részhalmaz.",
+    "→": "Leképezés vagy fázisátmenet a kontextus szerint.",
+    "×": "Deszcartes-szorzat.",
+    "≥": "Nagyobb vagy egyenlő.",
+    "≤": "Kisebb vagy egyenlő.",
+    "∀": "Minden elemre igaz.",
+    "∧": "Logikai és.",
+    "iff": "Akkor és csak akkor.",
+    "||·||": "Norma; a használt normát a javasolt pályagörbülethez külön rögzíteni kell.",
+    "sqrt": "Négyzetgyök.",
+    "max": "Maximumoperátor.",
+    "xxh3_64": "A forrásban megadott 64 bites ellenőrzőösszeg-algoritmus neve.",
+    "float16": "16 bites lebegőpontos payload-adattípus.",
+    "uint32": "32 bites előjel nélküli egész adattípus.",
+    "uint64": "64 bites előjel nélküli egész adattípus.",
+    "zstd": "A forrásban megadott tömörítési codec."
+  },
+  "dimensions_and_invariants": {
+    "analytical_category_weight_total": 100000,
+    "analytical_domain_count": 39,
+    "prior_count": 39,
+    "prior_sum": 1.0,
+    "physics_domain_count": 6,
+    "physics_weight_sum_computed": 10000,
+    "cube4": {
+      "dimension_count": 4,
+      "axes": [
+        "domain_id",
+        "signal_id",
+        "time_vector",
+        "confidence"
+      ],
+      "attached_metric_count": 12
+    },
+    "cube7": {
+      "dimension_count": 7,
+      "axes": [
+        "domain_id",
+        "signal_id",
+        "time_bucket_id",
+        "confidence_bin",
+        "layer_id",
+        "feature_plane_id",
+        "block_id"
+      ],
+      "rows_range": [
+        441,
+        9261
+      ],
+      "cols_range": [
+        441,
+        9261
+      ]
+    },
+    "metric_space": {
+      "dimension_count": 12,
+      "ordered_metrics": [
+        "log_collection_coverage",
+        "log_signal_detectability",
+        "log_sensor_fidelity",
+        "log_latency_response",
+        "log_operational_resilience",
+        "log_adversarial_noise_resistance",
+        "log_signal_entropy",
+        "log_collection_redundancy",
+        "log_target_resolution",
+        "log_environmental_robustness",
+        "log_interception_probability",
+        "log_signal_persistence"
+      ]
+    },
+    "matrix_block_contract": {
+      "dtype": "float16",
+      "layout": "blocked_row_major",
+      "tile": [
+        128,
+        128
+      ],
+      "sparsity": {
+        "mode": "block_sparse",
+        "block_size": [
+          128,
+          128
+        ],
+        "index_format": "csr_blocks"
+      },
+      "compression": {
+        "codec": "zstd",
+        "level": 8,
+        "checksum": "xxh3_64"
+      }
+    },
+    "time_model": {
+      "base_timestamp": "unix_time_nanoseconds",
+      "time_vector_order": [
+        "nanoseconds",
+        "milliseconds",
+        "seconds",
+        "minutes",
+        "hours",
+        "days",
+        "weeks",
+        "months"
+      ],
+      "bucketing": {
+        "ns": "timestamp_ns",
+        "ms": "bucket_ms",
+        "sec": "bucket_sec",
+        "min": "bucket_min",
+        "hour": "bucket_hour",
+        "day": "bucket_day",
+        "week": "bucket_week",
+        "month": "bucket_month"
+      },
+      "adaptive_temporal_resolution": {
+        "selector": "argmax_information_density",
+        "signals": "signal_change_rate",
+        "fallback": "hours",
+        "notes": [
+          "High-frequency signals choose ns/ms; campaign-level choose minutes/hours; strategic choose days/weeks/months."
+        ]
+      }
+    }
+  },
+  "automated_validation": [
+    {
+      "id": "source_json_parses",
+      "result": true,
+      "details": "Az eredeti JSON UTF-8-ként beolvasható."
+    },
+    {
+      "id": "category_weights_total_100000",
+      "result": true,
+      "actual": 100000,
+      "expected": 100000
+    },
+    {
+      "id": "all_category_domain_sums_match",
+      "result": true,
+      "checks": [
+        {
+          "category_id": "INTEL_CORE",
+          "declared_category_weight": 22000,
+          "sum_of_direct_domain_weights": 22000,
+          "pass": true
+        },
+        {
+          "category_id": "COG_HUM",
+          "declared_category_weight": 18000,
+          "sum_of_direct_domain_weights": 18000,
+          "pass": true
+        },
+        {
+          "category_id": "AI_DATA",
+          "declared_category_weight": 20000,
+          "sum_of_direct_domain_weights": 20000,
+          "pass": true
+        },
+        {
+          "category_id": "SEC_DEF",
+          "declared_category_weight": 16000,
+          "sum_of_direct_domain_weights": 16000,
+          "pass": true
+        },
+        {
+          "category_id": "ECON_SYS",
+          "declared_category_weight": 14000,
+          "sum_of_direct_domain_weights": 14000,
+          "pass": true
+        },
+        {
+          "category_id": "ENV_BIO",
+          "declared_category_weight": 10000,
+          "sum_of_direct_domain_weights": 10000,
+          "pass": true
+        }
+      ]
+    },
+    {
+      "id": "all_explicit_leaf_sums_match",
+      "result": true,
+      "checks": [
+        {
+          "domain_id": "GRAPH_ANALYTICS",
+          "declared_parent_weight": 2200,
+          "sum_of_leaf_weights": 2200,
+          "pass": true
+        },
+        {
+          "domain_id": "CTI",
+          "declared_parent_weight": 3000,
+          "sum_of_leaf_weights": 3000,
+          "pass": true
+        }
+      ]
+    },
+    {
+      "id": "prior_sum_is_one",
+      "result": true,
+      "actual": 1.0,
+      "expected": 1.0
+    },
+    {
+      "id": "all_priors_match_weight_normalization",
+      "result": true,
+      "checks": [
+        {
+          "domain_id": "INTEL_ANALYSIS",
+          "prior": 0.062,
+          "weight_units": 6200,
+          "expected_prior_from_100000": 0.062,
+          "pass": true
+        },
+        {
+          "domain_id": "INTEL_OVERSIGHT",
+          "prior": 0.038,
+          "weight_units": 3800,
+          "expected_prior_from_100000": 0.038,
+          "pass": true
+        },
+        {
+          "domain_id": "ETHICS_INTEL",
+          "prior": 0.034,
+          "weight_units": 3400,
+          "expected_prior_from_100000": 0.034,
+          "pass": true
+        },
+        {
+          "domain_id": "DECISION_ANALYSIS",
+          "prior": 0.026,
+          "weight_units": 2600,
+          "expected_prior_from_100000": 0.026,
+          "pass": true
+        },
+        {
+          "domain_id": "KNOWLEDGE_MGMT",
+          "prior": 0.022,
+          "weight_units": 2200,
+          "expected_prior_from_100000": 0.022,
+          "pass": true
+        },
+        {
+          "domain_id": "INTEL_EDU",
+          "prior": 0.02,
+          "weight_units": 2000,
+          "expected_prior_from_100000": 0.02,
+          "pass": true
+        },
+        {
+          "domain_id": "OSINT_INTEL",
+          "prior": 0.018,
+          "weight_units": 1800,
+          "expected_prior_from_100000": 0.018,
+          "pass": true
+        },
+        {
+          "domain_id": "COGNITIVE_SECURITY",
+          "prior": 0.03,
+          "weight_units": 3000,
+          "expected_prior_from_100000": 0.03,
+          "pass": true
+        },
+        {
+          "domain_id": "COGNITIVE_WARFARE",
+          "prior": 0.031,
+          "weight_units": 3100,
+          "expected_prior_from_100000": 0.031,
+          "pass": true
+        },
+        {
+          "domain_id": "BEHAVIORAL_ANALYSIS",
+          "prior": 0.03,
+          "weight_units": 3000,
+          "expected_prior_from_100000": 0.03,
+          "pass": true
+        },
+        {
+          "domain_id": "BIAS_MITIGATION",
+          "prior": 0.026,
+          "weight_units": 2600,
+          "expected_prior_from_100000": 0.026,
+          "pass": true
+        },
+        {
+          "domain_id": "HUMAN_MACHINE",
+          "prior": 0.023,
+          "weight_units": 2300,
+          "expected_prior_from_100000": 0.023,
+          "pass": true
+        },
+        {
+          "domain_id": "MENTAL_HEALTH",
+          "prior": 0.024,
+          "weight_units": 2400,
+          "expected_prior_from_100000": 0.024,
+          "pass": true
+        },
+        {
+          "domain_id": "DISINFO_RESILIENCE",
+          "prior": 0.016,
+          "weight_units": 1600,
+          "expected_prior_from_100000": 0.016,
+          "pass": true
+        },
+        {
+          "domain_id": "AI_INTEL",
+          "prior": 0.032,
+          "weight_units": 3200,
+          "expected_prior_from_100000": 0.032,
+          "pass": true
+        },
+        {
+          "domain_id": "XAI",
+          "prior": 0.036,
+          "weight_units": 3600,
+          "expected_prior_from_100000": 0.036,
+          "pass": true
+        },
+        {
+          "domain_id": "PRED_ANALYTICS",
+          "prior": 0.028,
+          "weight_units": 2800,
+          "expected_prior_from_100000": 0.028,
+          "pass": true
+        },
+        {
+          "domain_id": "DATA_FUSION",
+          "prior": 0.028,
+          "weight_units": 2800,
+          "expected_prior_from_100000": 0.028,
+          "pass": true
+        },
+        {
+          "domain_id": "ANOMALY_DET",
+          "prior": 0.026,
+          "weight_units": 2600,
+          "expected_prior_from_100000": 0.026,
+          "pass": true
+        },
+        {
+          "domain_id": "GRAPH_ANALYTICS",
+          "prior": 0.022,
+          "weight_units": 2200,
+          "expected_prior_from_100000": 0.022,
+          "pass": true
+        },
+        {
+          "domain_id": "DATA_GOVERNANCE",
+          "prior": 0.016,
+          "weight_units": 1600,
+          "expected_prior_from_100000": 0.016,
+          "pass": true
+        },
+        {
+          "domain_id": "LLM_SECURITY",
+          "prior": 0.012,
+          "weight_units": 1200,
+          "expected_prior_from_100000": 0.012,
+          "pass": true
+        },
+        {
+          "domain_id": "HYBRID_WAR",
+          "prior": 0.036,
+          "weight_units": 3600,
+          "expected_prior_from_100000": 0.036,
+          "pass": true
+        },
+        {
+          "domain_id": "COUNTERTERROR",
+          "prior": 0.034,
+          "weight_units": 3400,
+          "expected_prior_from_100000": 0.034,
+          "pass": true
+        },
+        {
+          "domain_id": "CYBER_DEF",
+          "prior": 0.032,
+          "weight_units": 3200,
+          "expected_prior_from_100000": 0.032,
+          "pass": true
+        },
+        {
+          "domain_id": "CTI",
+          "prior": 0.03,
+          "weight_units": 3000,
+          "expected_prior_from_100000": 0.03,
+          "pass": true
+        },
+        {
+          "domain_id": "COUNTERINTEL",
+          "prior": 0.028,
+          "weight_units": 2800,
+          "expected_prior_from_100000": 0.028,
+          "pass": true
+        },
+        {
+          "domain_id": "ECON_INTEL",
+          "prior": 0.018,
+          "weight_units": 1800,
+          "expected_prior_from_100000": 0.018,
+          "pass": true
+        },
+        {
+          "domain_id": "GLOBAL_TRADE",
+          "prior": 0.026,
+          "weight_units": 2600,
+          "expected_prior_from_100000": 0.026,
+          "pass": true
+        },
+        {
+          "domain_id": "GEOECON",
+          "prior": 0.024,
+          "weight_units": 2400,
+          "expected_prior_from_100000": 0.024,
+          "pass": true
+        },
+        {
+          "domain_id": "FIN_CRIME",
+          "prior": 0.022,
+          "weight_units": 2200,
+          "expected_prior_from_100000": 0.022,
+          "pass": true
+        },
+        {
+          "domain_id": "SANCTIONS",
+          "prior": 0.02,
+          "weight_units": 2000,
+          "expected_prior_from_100000": 0.02,
+          "pass": true
+        },
+        {
+          "domain_id": "SUPPLY_CHAIN_INTEL",
+          "prior": 0.018,
+          "weight_units": 1800,
+          "expected_prior_from_100000": 0.018,
+          "pass": true
+        },
+        {
+          "domain_id": "ENERGY_MARKETS_INTEL",
+          "prior": 0.012,
+          "weight_units": 1200,
+          "expected_prior_from_100000": 0.012,
+          "pass": true
+        },
+        {
+          "domain_id": "CLIMATE_SEC",
+          "prior": 0.026,
+          "weight_units": 2600,
+          "expected_prior_from_100000": 0.026,
+          "pass": true
+        },
+        {
+          "domain_id": "PUBLIC_HEALTH",
+          "prior": 0.022,
+          "weight_units": 2200,
+          "expected_prior_from_100000": 0.022,
+          "pass": true
+        },
+        {
+          "domain_id": "EPIDEMIOLOGY",
+          "prior": 0.02,
+          "weight_units": 2000,
+          "expected_prior_from_100000": 0.02,
+          "pass": true
+        },
+        {
+          "domain_id": "BIOSECURITY",
+          "prior": 0.017,
+          "weight_units": 1700,
+          "expected_prior_from_100000": 0.017,
+          "pass": true
+        },
+        {
+          "domain_id": "ONE_HEALTH_INTEL",
+          "prior": 0.015,
+          "weight_units": 1500,
+          "expected_prior_from_100000": 0.015,
+          "pass": true
+        }
+      ]
+    },
+    {
+      "id": "cube7_has_seven_axes",
+      "result": true,
+      "actual": 7,
+      "expected": 7
+    },
+    {
+      "id": "cube4_has_four_axes",
+      "result": true,
+      "actual": 4,
+      "expected": 4
+    },
+    {
+      "id": "metric_space_has_12_metrics",
+      "result": true,
+      "global_metric_count": 12,
+      "collection_metric_count": 12,
+      "same_order": true
+    },
+    {
+      "id": "matrix_ranges_well_formed",
+      "result": true,
+      "rows_range": [
+        441,
+        9261
+      ],
+      "cols_range": [
+        441,
+        9261
+      ]
+    },
+    {
+      "id": "tile_is_128_by_128",
+      "result": true,
+      "actual": [
+        128,
+        128
+      ],
+      "expected": [
+        128,
+        128
+      ]
+    },
+    {
+      "id": "prior_count_matches_weighted_domains",
+      "result": true,
+      "prior_count": 39,
+      "domain_count": 39
+    }
+  ],
+  "unresolved_source_definitions": [
+    {
+      "id": "U01",
+      "topic": "Evidence projection P",
+      "missing": "A P operátor konkrét algoritmusa, komponensenkénti leképezése és érvényességi tartománya.",
+      "why_not_fabricated": "A forrás csak az E=P(S) képletet és a R12 input/output teret adja meg."
+    },
+    {
+      "id": "U02",
+      "topic": "Expected information gain / cost",
+      "missing": "Az EIG valószínűségi modellje, a költségfüggvény, az egységek, a korlátok és a döntetlen-kezelés.",
+      "why_not_fabricated": "A forrás csak optimalizálási célt nevez meg, teljes számítási eljárást nem."
+    },
+    {
+      "id": "U03",
+      "topic": "Adaptive time bucketing",
+      "missing": "Bucket-határok, UTC/local timezone policy, hetek kezdőnapja, hónapdefiníció, kerekítés és késő/hiányzó események kezelése.",
+      "why_not_fabricated": "A mezőnevek és felbontások szerepelnek, a bucketképző függvények nem."
+    },
+    {
+      "id": "U04",
+      "topic": "12 metrics",
+      "missing": "Minden metrika mértékegysége, tartománya, logaritmus-alapja, transzformációja és missing-value policy-ja.",
+      "why_not_fabricated": "A forrás metrikaneveket és sorrendet ad, de nem ad teljes metrikadefiníciót."
+    },
+    {
+      "id": "U05",
+      "topic": "State vector types",
+      "missing": "D,S,T,C,A1..A12 komponensek adattípusa, mértékegysége, jelentése és 12 metrikával való megfeleltetése.",
+      "why_not_fabricated": "A forrás a vektor jelölését adja meg, de nem definiál minden komponenshez típusszerződést."
+    },
+    {
+      "id": "U06",
+      "topic": "Trajectory curvature",
+      "missing": "Állapottér-metrika, stabilizáló konstans skálája, küszöbérték és riasztási/döntési szabály.",
+      "why_not_fabricated": "A forrás csak curvature spike detection-t említ."
+    },
+    {
+      "id": "U07",
+      "topic": "Counterfactual causal effect",
+      "missing": "Az oksági azonosítás feltételei, zavaró változók, intervenció definíciója, becslő és bizonytalansági intervallum.",
+      "why_not_fabricated": "Az alternate trajectory rollouts és causal effect estimates output meg van nevezve, de az estimand és azonosítás nincs megadva."
+    },
+    {
+      "id": "U08",
+      "topic": "Envelope order",
+      "missing": "Az envelope-ok közötti ≼_C reláció teljes definíciója és bizonyítéka.",
+      "why_not_fabricated": "A legnagyobb elem állítása szerepel az értelmezésben, de a JSON önmagában nem határoz meg teljes rendezési relációt."
+    },
+    {
+      "id": "U09",
+      "topic": "Reference graph",
+      "missing": "Az explicit ref-élek teljes kinyerése, célfeloldása, ciklusvizsgálata és iránykonvenciója.",
+      "why_not_fabricated": "A JSON-ból csak ténylegesen jelen lévő hivatkozásokat szabad gráféllé alakítani."
+    },
+    {
+      "id": "U10",
+      "topic": "Physical normalization",
+      "missing": "A fizikai domainek teljes súlylistájának és normalizálási mezőjének pontos összevetése, amennyiben a normalization objektum nem tartalmaz explicit képletet.",
+      "why_not_fabricated": "Nem helyettesíthető az analitikai 100000-es normalizálási alappal."
+    },
+    {
+      "id": "U11",
+      "topic": "Matrix encoding contracts",
+      "missing": "A dense_f32, block_sparse_csr_f32 és low_rank_plus_sparse payload byte-szintű sémája és konverziós szabályai.",
+      "why_not_fabricated": "A megengedett kódolások szerepelnek, de a teljes bináris layout minden változathoz nem feltétlenül."
+    },
+    {
+      "id": "U12",
+      "topic": "Integrity bundle",
+      "missing": "A teljes PB/proto/manifest/signature/integrity csomag kriptográfiai ellenőrzésének futtatása és az aláírókulcs hitelesítési lánca.",
+      "why_not_fabricated": "A JSON matematikai értelmezése nem helyettesíti a tényleges aláírás-ellenőrzést."
+    }
+  ],
+  "source_inventory": {
+    "metadata/domains/physics": {
+      "id": "PHYSICS",
+      "normalization": {
+        "total_units": 10000
+      },
+      "domains": [
+        {
+          "id": "P01",
+          "name": "Classical and Continuum Physics",
+          "weight_units": 1800,
+          "leaves": []
+        },
+        {
+          "id": "P02",
+          "name": "Quantum Physics",
+          "weight_units": 2200,
+          "leaves": []
+        },
+        {
+          "id": "P03",
+          "name": "Relativistic and Cosmological Physics",
+          "weight_units": 1500,
+          "leaves": []
+        },
+        {
+          "id": "P04",
+          "name": "Statistical and Complex Systems",
+          "weight_units": 1300,
+          "leaves": []
+        },
+        {
+          "id": "P05",
+          "name": "Nuclear, Particle, and Plasma Physics",
+          "weight_units": 1700,
+          "leaves": []
+        },
+        {
+          "id": "P06",
+          "name": "Applied and Computational Physics",
+          "weight_units": 1500,
+          "leaves": []
+        }
+      ]
+    },
+    "metadata/integrated_layers/all_in_one_v1_1_1/content/weights": {
+      "categories": [
+        {
+          "id": "INTEL_CORE",
+          "name": "Intelligence Foundations and Governance",
+          "weight_units": 22000,
+          "domains": [
+            {
+              "id": "INTEL_ANALYSIS",
+              "name": "Intelligence Analysis",
+              "weight_units": 6200
+            },
+            {
+              "id": "INTEL_OVERSIGHT",
+              "name": "Intelligence Oversight and Accountability",
+              "weight_units": 3800
+            },
+            {
+              "id": "ETHICS_INTEL",
+              "name": "Ethics in Intelligence",
+              "weight_units": 3400
+            },
+            {
+              "id": "DECISION_ANALYSIS",
+              "name": "Decision Analysis Intelligence",
+              "weight_units": 2600
+            },
+            {
+              "id": "KNOWLEDGE_MGMT",
+              "name": "Knowledge Management Intelligence",
+              "weight_units": 2200
+            },
+            {
+              "id": "INTEL_EDU",
+              "name": "Intelligence Education and Tradecraft",
+              "weight_units": 2000
+            },
+            {
+              "id": "OSINT_INTEL",
+              "name": "Open-Source Intelligence (OSINT) Discipline",
+              "weight_units": 1800
+            }
+          ]
+        },
+        {
+          "id": "COG_HUM",
+          "name": "Cognitive, Human, and Behavioral Intelligence",
+          "weight_units": 18000,
+          "domains": [
+            {
+              "id": "COGNITIVE_SECURITY",
+              "name": "Cognitive Security Intelligence",
+              "weight_units": 3000
+            },
+            {
+              "id": "COGNITIVE_WARFARE",
+              "name": "Cognitive Warfare Intelligence",
+              "weight_units": 3100
+            },
+            {
+              "id": "BEHAVIORAL_ANALYSIS",
+              "name": "Behavioral Analysis Intelligence",
+              "weight_units": 3000
+            },
+            {
+              "id": "BIAS_MITIGATION",
+              "name": "Cognitive Bias Mitigation Intelligence",
+              "weight_units": 2600
+            },
+            {
+              "id": "HUMAN_MACHINE",
+              "name": "Human–Machine Interface Intelligence",
+              "weight_units": 2300
+            },
+            {
+              "id": "MENTAL_HEALTH",
+              "name": "Mental Health Intelligence",
+              "weight_units": 2400
+            },
+            {
+              "id": "DISINFO_RESILIENCE",
+              "name": "Disinformation, Misinformation, and Narrative Resilience Intelligence",
+              "weight_units": 1600
+            }
+          ]
+        },
+        {
+          "id": "AI_DATA",
+          "name": "AI, Data, and Computational Intelligence",
+          "weight_units": 20000,
+          "domains": [
+            {
+              "id": "AI_INTEL",
+              "name": "Artificial Intelligence in Intelligence",
+              "weight_units": 3200
+            },
+            {
+              "id": "XAI",
+              "name": "Explainable AI Intelligence",
+              "weight_units": 3600
+            },
+            {
+              "id": "PRED_ANALYTICS",
+              "name": "Predictive Analytics Intelligence",
+              "weight_units": 2800
+            },
+            {
+              "id": "DATA_FUSION",
+              "name": "Data Fusion Intelligence",
+              "weight_units": 2800
+            },
+            {
+              "id": "ANOMALY_DET",
+              "name": "Anomaly Detection Intelligence",
+              "weight_units": 2600
+            },
+            {
+              "id": "GRAPH_ANALYTICS",
+              "name": "Graph Databases and Link Analysis Intelligence",
+              "weight_units": 2200,
+              "leaves": [
+                {
+                  "id": "ENTITY_RESOLUTION",
+                  "name": "Entity Resolution",
+                  "weight_units": 600
+                },
+                {
+                  "id": "SOCIAL_NETWORK_ANALYSIS",
+                  "name": "Social Network Analysis",
+                  "weight_units": 600
+                },
+                {
+                  "id": "KNOWLEDGE_GRAPHS",
+                  "name": "Knowledge Graphs",
+                  "weight_units": 500
+                },
+                {
+                  "id": "PATH_LINK_ANALYSIS",
+                  "name": "Path and Link Analysis",
+                  "weight_units": 500
+                }
+              ]
+            },
+            {
+              "id": "DATA_GOVERNANCE",
+              "name": "Data Governance and Stewardship Intelligence",
+              "weight_units": 1600
+            },
+            {
+              "id": "LLM_SECURITY",
+              "name": "Foundation Model / LLM Security Intelligence",
+              "weight_units": 1200
+            }
+          ]
+        },
+        {
+          "id": "SEC_DEF",
+          "name": "Security, Defense, and Hybrid Threat Intelligence",
+          "weight_units": 16000,
+          "domains": [
+            {
+              "id": "HYBRID_WAR",
+              "name": "Hybrid Warfare Intelligence",
+              "weight_units": 3600
+            },
+            {
+              "id": "COUNTERTERROR",
+              "name": "Counter-Terrorism Intelligence",
+              "weight_units": 3400
+            },
+            {
+              "id": "CYBER_DEF",
+              "name": "Cyber Defense Intelligence",
+              "weight_units": 3200
+            },
+            {
+              "id": "CTI",
+              "name": "Cyber Threat Intelligence",
+              "weight_units": 3000,
+              "leaves": [
+                {
+                  "id": "APT",
+                  "name": "Advanced Persistent Threats",
+                  "weight_units": 700
+                },
+                {
+                  "id": "MALWARE",
+                  "name": "Malware Analysis",
+                  "weight_units": 500
+                },
+                {
+                  "id": "INTRUSION",
+                  "name": "Intrusion Detection",
+                  "weight_units": 400
+                },
+                {
+                  "id": "THREAT_HUNT",
+                  "name": "Threat Hunting",
+                  "weight_units": 500
+                },
+                {
+                  "id": "VULNERABILITY_INTEL",
+                  "name": "Vulnerability Intelligence",
+                  "weight_units": 500
+                },
+                {
+                  "id": "PHISHING_SOCENG",
+                  "name": "Phishing and Social Engineering",
+                  "weight_units": 400
+                }
+              ]
+            },
+            {
+              "id": "COUNTERINTEL",
+              "name": "Counterintelligence",
+              "weight_units": 2800
+            }
+          ]
+        },
+        {
+          "id": "ECON_SYS",
+          "name": "Economic, Trade, and Systemic Risk Intelligence",
+          "weight_units": 14000,
+          "domains": [
+            {
+              "id": "ECON_INTEL",
+              "name": "Economic Intelligence",
+              "weight_units": 1800
+            },
+            {
+              "id": "GLOBAL_TRADE",
+              "name": "Global Trade Intelligence",
+              "weight_units": 2600
+            },
+            {
+              "id": "GEOECON",
+              "name": "Geoeconomics Intelligence",
+              "weight_units": 2400
+            },
+            {
+              "id": "FIN_CRIME",
+              "name": "Financial Crime Investigation Intelligence",
+              "weight_units": 2200
+            },
+            {
+              "id": "SANCTIONS",
+              "name": "Economic Sanctions Intelligence",
+              "weight_units": 2000
+            },
+            {
+              "id": "SUPPLY_CHAIN_INTEL",
+              "name": "Supply Chain and Logistics Intelligence",
+              "weight_units": 1800
+            },
+            {
+              "id": "ENERGY_MARKETS_INTEL",
+              "name": "Energy Markets and Energy Security Intelligence",
+              "weight_units": 1200
+            }
+          ]
+        },
+        {
+          "id": "ENV_BIO",
+          "name": "Environmental, Biological, and Health Intelligence",
+          "weight_units": 10000,
+          "domains": [
+            {
+              "id": "CLIMATE_SEC",
+              "name": "Climate Change and Security Intelligence",
+              "weight_units": 2600
+            },
+            {
+              "id": "PUBLIC_HEALTH",
+              "name": "Public Health Intelligence",
+              "weight_units": 2200
+            },
+            {
+              "id": "EPIDEMIOLOGY",
+              "name": "Epidemiology Intelligence",
+              "weight_units": 2000
+            },
+            {
+              "id": "BIOSECURITY",
+              "name": "Biosecurity Threat Intelligence",
+              "weight_units": 1700
+            },
+            {
+              "id": "ONE_HEALTH_INTEL",
+              "name": "One Health (Human–Animal–Environment) Intelligence",
+              "weight_units": 1500
+            }
+          ]
+        }
+      ],
+      "validation": {
+        "category_sum_units": 100000,
+        "leaf_sum_checks": {
+          "CTI": "leaves_sum_equals_parent",
+          "GRAPH_ANALYTICS": "leaves_sum_equals_parent"
+        }
+      }
+    },
+    "metadata/integrated_layers/all_in_one_v1_1_1/content/bayesian_priors": {
+      "semantics": "analytical_relevance_prior",
+      "update_policy": "evidence_quality_only",
+      "domains": [
+        {
+          "id": "INTEL_ANALYSIS",
+          "prior": 0.062
+        },
+        {
+          "id": "INTEL_OVERSIGHT",
+          "prior": 0.038
+        },
+        {
+          "id": "ETHICS_INTEL",
+          "prior": 0.034
+        },
+        {
+          "id": "DECISION_ANALYSIS",
+          "prior": 0.026
+        },
+        {
+          "id": "KNOWLEDGE_MGMT",
+          "prior": 0.022
+        },
+        {
+          "id": "INTEL_EDU",
+          "prior": 0.02
+        },
+        {
+          "id": "OSINT_INTEL",
+          "prior": 0.018
+        },
+        {
+          "id": "COGNITIVE_SECURITY",
+          "prior": 0.03
+        },
+        {
+          "id": "COGNITIVE_WARFARE",
+          "prior": 0.031
+        },
+        {
+          "id": "BEHAVIORAL_ANALYSIS",
+          "prior": 0.03
+        },
+        {
+          "id": "BIAS_MITIGATION",
+          "prior": 0.026
+        },
+        {
+          "id": "HUMAN_MACHINE",
+          "prior": 0.023
+        },
+        {
+          "id": "MENTAL_HEALTH",
+          "prior": 0.024
+        },
+        {
+          "id": "DISINFO_RESILIENCE",
+          "prior": 0.016
+        },
+        {
+          "id": "AI_INTEL",
+          "prior": 0.032
+        },
+        {
+          "id": "XAI",
+          "prior": 0.036
+        },
+        {
+          "id": "PRED_ANALYTICS",
+          "prior": 0.028
+        },
+        {
+          "id": "DATA_FUSION",
+          "prior": 0.028
+        },
+        {
+          "id": "ANOMALY_DET",
+          "prior": 0.026
+        },
+        {
+          "id": "GRAPH_ANALYTICS",
+          "prior": 0.022
+        },
+        {
+          "id": "DATA_GOVERNANCE",
+          "prior": 0.016
+        },
+        {
+          "id": "LLM_SECURITY",
+          "prior": 0.012
+        },
+        {
+          "id": "HYBRID_WAR",
+          "prior": 0.036
+        },
+        {
+          "id": "COUNTERTERROR",
+          "prior": 0.034
+        },
+        {
+          "id": "CYBER_DEF",
+          "prior": 0.032
+        },
+        {
+          "id": "CTI",
+          "prior": 0.03
+        },
+        {
+          "id": "COUNTERINTEL",
+          "prior": 0.028
+        },
+        {
+          "id": "ECON_INTEL",
+          "prior": 0.018
+        },
+        {
+          "id": "GLOBAL_TRADE",
+          "prior": 0.026
+        },
+        {
+          "id": "GEOECON",
+          "prior": 0.024
+        },
+        {
+          "id": "FIN_CRIME",
+          "prior": 0.022
+        },
+        {
+          "id": "SANCTIONS",
+          "prior": 0.02
+        },
+        {
+          "id": "SUPPLY_CHAIN_INTEL",
+          "prior": 0.018
+        },
+        {
+          "id": "ENERGY_MARKETS_INTEL",
+          "prior": 0.012
+        },
+        {
+          "id": "CLIMATE_SEC",
+          "prior": 0.026
+        },
+        {
+          "id": "PUBLIC_HEALTH",
+          "prior": 0.022
+        },
+        {
+          "id": "EPIDEMIOLOGY",
+          "prior": 0.02
+        },
+        {
+          "id": "BIOSECURITY",
+          "prior": 0.017
+        },
+        {
+          "id": "ONE_HEALTH_INTEL",
+          "prior": 0.015
+        }
+      ],
+      "validation": {
+        "priors_sum": 1.0,
+        "note": "Priors are direct normalization of weight_units / 100000 and are explicitly non-predictive."
+      }
+    },
+    "metadata/integrated_layers/all_in_one_v1_1_1/content/evidence_quality_model": {
+      "semantics": "quality_vector_not_scalar",
+      "dimensions": [
+        {
+          "id": "SR",
+          "name": "Source Reliability",
+          "range": [
+            0.0,
+            1.0
+          ]
+        },
+        {
+          "id": "IC",
+          "name": "Information Completeness",
+          "range": [
+            0.0,
+            1.0
+          ]
+        },
+        {
+          "id": "CD",
+          "name": "Corroboration Density",
+          "range": [
+            0.0,
+            1.0
+          ]
+        },
+        {
+          "id": "MR",
+          "name": "Manipulation Resistance",
+          "range": [
+            0.0,
+            1.0
+          ]
+        }
+      ],
+      "rules": {
+        "no_scalar_collapse": true,
+        "no_ranking": true,
+        "allowed_effects": [
+          "reshape_uncertainty",
+          "widen_or_narrow_interpretive_confidence",
+          "increase_or_decrease_contradiction_tension"
+        ],
+        "forbidden_effects": [
+          "action_trigger",
+          "thresholding",
+          "optimization",
+          "time_bound_prediction"
+        ]
+      }
+    },
+    "metadata/integrated_layers/all_in_one_v1_1_1/content/stability_rules": {
+      "allowed_changes": [
+        "add_domain",
+        "merge_synonyms",
+        "split_leaves"
+      ],
+      "forbidden_changes": [
+        "event_driven_reweighting",
+        "political_reweighting",
+        "operational_mapping"
+      ],
+      "reweighting_requires": [
+        "new_version",
+        "full_diff",
+        "written_justification"
+      ]
+    },
+    "ios_architecture/feedback_loop": {
+      "enabled": true,
+      "cycle": "S -> E -> I -> R",
+      "tasking_objective": "maximize_expected_information_gain_per_cost",
+      "signals_to_evidence": "collection_interface",
+      "retasking_channel": "collection_tasking"
+    },
+    "time_model": {
+      "base_timestamp": "unix_time_nanoseconds",
+      "time_vector_order": [
+        "nanoseconds",
+        "milliseconds",
+        "seconds",
+        "minutes",
+        "hours",
+        "days",
+        "weeks",
+        "months"
+      ],
+      "bucketing": {
+        "ns": "timestamp_ns",
+        "ms": "bucket_ms",
+        "sec": "bucket_sec",
+        "min": "bucket_min",
+        "hour": "bucket_hour",
+        "day": "bucket_day",
+        "week": "bucket_week",
+        "month": "bucket_month"
+      },
+      "adaptive_temporal_resolution": {
+        "selector": "argmax_information_density",
+        "signals": "signal_change_rate",
+        "fallback": "hours",
+        "notes": [
+          "High-frequency signals choose ns/ms; campaign-level choose minutes/hours; strategic choose days/weeks/months."
+        ]
+      }
+    },
+    "cube_system": {
+      "global_cube_7d": {
+        "dims": 7,
+        "axes": [
+          "domain_id",
+          "signal_id",
+          "time_bucket_id",
+          "confidence_bin",
+          "layer_id",
+          "feature_plane_id",
+          "block_id"
+        ],
+        "weight_type": "weights_matrix",
+        "matrix_family": "cube_weight_matrices",
+        "rows_range": [
+          441,
+          9261
+        ],
+        "cols_range": [
+          441,
+          9261
+        ],
+        "storage": {
+          "partitioning": "apfs_like",
+          "dynamic_resizing": true,
+          "snapshotting": {
+            "mode": "copy_on_write",
+            "snapshot_id": "string",
+            "immutability": "payloads_immutable_per_snapshot"
+          },
+          "object_layout": {
+            "blocks_path_template": "blocks/<snapshot_id>/<hashprefix>/<hash>.bin",
+            "indexes_path_template": "indexes/<snapshot_id>/<domain_id>/<signal_id>/<time_bucket_id>/<layer_id>/<feature_plane_id>/index.bin"
+          },
+          "compression": {
+            "enabled": true,
+            "codec": "zstd",
+            "chunking": "block_sparse",
+            "notes": "Cube acts as both index and compression container."
+          },
+          "archive": {
+            "enabled": true,
+            "format": "tar_zstd"
+          }
+        },
+        "invariants": {
+          "matrix_shape_consistent": true,
+          "encoding_allowed": [
+            "dense_f32",
+            "block_sparse_csr_f32",
+            "low_rank_plus_sparse"
+          ],
+          "validation_rules": [
+            "rows and cols must be within configured ranges",
+            "weight payload must match encoding contract",
+            "hash of each partition recorded in integrity pack"
+          ]
+        },
+        "composition_rule": {
+          "all_layers_embedded": true,
+          "collection_interface_embedded_via": "embedding_map.collection_to_global"
+        },
+        "feature_plane_catalog": {
+          "version": "1.0",
+          "planes": [
+            {
+              "feature_plane_id": 0,
+              "name": "metrics12_indexed",
+              "kind": "metric_plane",
+              "metric_dim": 12,
+              "metric_order": [
+                "log_collection_coverage",
+                "log_signal_detectability",
+                "log_sensor_fidelity",
+                "log_latency_response",
+                "log_operational_resilience",
+                "log_adversarial_noise_resistance",
+                "log_signal_entropy",
+                "log_collection_redundancy",
+                "log_target_resolution",
+                "log_environmental_robustness",
+                "log_interception_probability",
+                "log_signal_persistence"
+              ],
+              "projection": {
+                "type": "operator_ref",
+                "ref": "evidence_projection_P_v1"
+              }
+            }
+          ]
+        },
+        "matrix_block_contract": {
+          "weight_type": "weights_matrix",
+          "dtype": "float16",
+          "layout": "blocked_row_major",
+          "rows_range": [
+            441,
+            9261
+          ],
+          "cols_range": [
+            441,
+            9261
+          ],
+          "tile": [
+            128,
+            128
+          ],
+          "sparsity": {
+            "mode": "block_sparse",
+            "block_size": [
+              128,
+              128
+            ],
+            "index_format": "csr_blocks"
+          },
+          "compression": {
+            "codec": "zstd",
+            "level": 8,
+            "checksum": "xxh3_64"
+          },
+          "invariants": {
+            "tile_shape_fixed": true,
+            "dtype_fixed": true,
+            "block_index_must_be_sorted": true,
+            "payload_checksum_required": true
+          }
+        },
+        "block_index_contract": {
+          "format": "csr_blocks",
+          "row_block_ptr_dtype": "uint32",
+          "col_block_idx_dtype": "uint32",
+          "payload_ref_dtype": "uint64",
+          "constraints": {
+            "row_block_ptr_monotone": true,
+            "col_block_idx_sorted_per_row": true,
+            "payload_ref_must_resolve": true
+          }
+        },
+        "keyspace": {
+          "key_order": [
+            "domain_id",
+            "signal_id",
+            "time_bucket_id",
+            "confidence_bin",
+            "layer_id",
+            "feature_plane_id",
+            "block_id"
+          ],
+          "indexing": "btree_or_lsm",
+          "notes": "APFS/HFS+ analog: ordered keyspace + snapshot + COW semantics."
+        }
+      },
+      "layers": {
+        "collection_interface": {
+          "cube_4d": {
+            "dims": 4,
+            "axes": [
+              "domain_id",
+              "signal_id",
+              "time_vector",
+              "confidence"
+            ],
+            "attached_metric_space": "R12_log_metrics",
+            "metrics12": [
+              "log_collection_coverage",
+              "log_signal_detectability",
+              "log_sensor_fidelity",
+              "log_latency_response",
+              "log_operational_resilience",
+              "log_adversarial_noise_resistance",
+              "log_signal_entropy",
+              "log_collection_redundancy",
+              "log_target_resolution",
+              "log_environmental_robustness",
+              "log_interception_probability",
+              "log_signal_persistence"
+            ],
+            "weight_type": "weights_matrix",
+            "rows_range": [
+              441,
+              9261
+            ],
+            "cols_range": [
+              441,
+              9261
+            ],
+            "storage": {
+              "partitioning": "apfs_like",
+              "dynamic_resizing": true,
+              "compression": {
+                "enabled": true,
+                "codec": "zstd",
+                "chunking": "block_sparse",
+                "notes": "Cube is both index and compression container."
+              },
+              "archive": {
+                "enabled": true,
+                "format": "tar_zstd",
+                "snapshotting": "copy_on_write"
+              }
+            },
+            "projection": {
+              "operator": "evidence_projection",
+              "formula": "E = P(S)",
+              "input_space": "collection_vector_R12",
+              "output_space": "analytical_vector_R12"
+            },
+            "embedding": {
+              "into_global_cube_7d": true,
+              "target_axes_alignment": {
+                "domain_id": "domain_id",
+                "signal_id": "signal_id",
+                "time_vector": "(time_scale,time_bucket)",
+                "confidence": "certainty",
+                "metrics12": "feature_plane"
+              }
+            }
+          }
+        }
+      },
+      "embedding_map": {
+        "collection_to_global": {
+          "type": "axis_lift_and_bucket",
+          "description": "Lift 4D collection cube into 7D by expanding time_vector into (time_scale,time_bucket) and mapping metrics into feature_plane.",
+          "time_lift": "time_vector -> (time_scale,time_bucket) by adaptive_temporal_resolution",
+          "feature_plane_encoding": "metrics12_indexed"
+        },
+        "collection_interface_into_global_7d": {
+          "rule": "4D collection cube is a slice of global 7D",
+          "bindings": {
+            "layer_id": "COLLECTION_INTERFACE",
+            "feature_plane_id": 0
+          },
+          "axis_map": {
+            "domain_id": "domain_id",
+            "signal_id": "signal_id",
+            "time_bucket_id": "time_bucket_id",
+            "confidence_bin": "confidence_bin"
+          }
+        }
+      }
+    },
+    "ios_modules/tasking_optimization": {
+      "objective": "maximize_EIG_over_cost",
+      "uncertainty_gradient": "computed_in_meta_analytics",
+      "inputs": [
+        "current_state",
+        "uncertainty_field",
+        "collection_cost_model"
+      ],
+      "outputs": [
+        "collection_requests"
+      ]
+    },
+    "ios_modules/predictive_trajectories": {
+      "state_vector": "X = (D,S,T,C,A1..A12)",
+      "trajectory": "v = X(t+1) - X(t)",
+      "early_warning": "curvature_spike_detection"
+    },
+    "ios_modules/counterfactual_simulation": {
+      "enabled": true,
+      "method": "alternate_trajectory_rollouts",
+      "outputs": [
+        "delta_trajectory",
+        "causal_effect_estimates"
+      ]
+    },
+    "compactibility_invariants": {
+      "no_self_supervision": true,
+      "single_root_required": true,
+      "no_free_string_envelopes": true,
+      "canonical_set": [
+        "LEADERSHIP_INTEL_META",
+        "NATO_SANDBOX",
+        "NATO_NO_SANDBOX",
+        "DIANA_RESEARCH",
+        "MULTI_AGENCY_RESEARCH",
+        "GOD_MODE",
+        "LEADERSHIP_INTEL_SANDBOX"
+      ]
+    },
+    "runtime_spec/runtime_invariants": [
+      "json_is_canonical_source",
+      "proto_is_schema_authority",
+      "pb_is_runtime_compiled_binary",
+      "no_silent_mutation_allowed"
+    ],
+    "runtime_spec/bundle_validator": {
+      "required_checks": [
+        "json_present",
+        "proto_present",
+        "pb_present",
+        "pb_not_plain_json",
+        "manifest_consistency",
+        "hash_integrity"
+      ]
+    }
+  },
+  "source_snapshot": {
+    "metadata": {
+      "version": "2.2.0",
+      "generated_at": "2026-03-12T00:30:57Z",
+      "identity": {
+        "name": "Intelligence Operating System (UNICAGD)",
+        "type": "intelligence_operating_system",
+        "layered": true,
+        "governance_first": true,
+        "non_operational": false
+      },
+      "cross_layer_rules": {
+        "no_weight_type_mixing": true,
+        "no_downward_projection": {
+          "from": "system_governance_topology",
+          "to": "analytical_core"
+        },
+        "no_upward_authority_transfer": {
+          "from": "analytical_core",
+          "to": "system_governance_topology"
+        },
+        "no_decision_derivation": true,
+        "no_implicit_prior_conversion": true,
+        "meta_supervision_extension": {
+          "from": {
+            "ref": "COMPACTIBILITY_ENVELOPES.LEADERSHIP_INTEL_META"
+          },
+          "to": [
+            {
+              "ref": "COMPACTIBILITY_ENVELOPES.NATO_SANDBOX"
+            },
+            {
+              "ref": "COMPACTIBILITY_ENVELOPES.NATO_NO_SANDBOX"
+            },
+            {
+              "ref": "COMPACTIBILITY_ENVELOPES.DIANA_RESEARCH"
+            },
+            {
+              "ref": "COMPACTIBILITY_ENVELOPES.MULTI_AGENCY_RESEARCH"
+            },
+            {
+              "ref": "COMPACTIBILITY_ENVELOPES.GOD_MODE"
+            },
+            {
+              "ref": "COMPACTIBILITY_ENVELOPES.LEADERSHIP_INTEL_SANDBOX"
+            }
+          ],
+          "rules": {
+            "no_direct_command": true,
+            "interpretive_guidance_only": true,
+            "maintain_audit_trail": true
+          }
+        }
+      },
+      "lifecycle": {
+        "phases": [
+          "Construction",
+          "Active Analytical Use",
+          "Freeze",
+          "Archive",
+          "Termination"
+        ],
+        "current_phase": "Active Analytical Use"
+      },
+      "audit_and_stability": {
+        "auditability": true,
+        "no_silent_changes": true,
+        "source_hash": {
+          "UWICAGD.json": "401c6defba45ecc394ae65a7a76003b7085214f30747ec2b912c01c8ab7abf7a"
+        },
+        "migration": {
+          "type": "v1_to_v2_layered_full_content",
+          "timestamp_utc": "2026-01-18T12:15:54.306575Z",
+          "preprocessing": {
+            "note": "v1 contained trailing commas; parsed after safe normalization",
+            "normalized_copy": "UWIclean.json"
+          }
+        }
+      },
+      "change_log": {
+        "version": "2.1.2_FULL_NATO",
+        "date": "2026-01-30",
+        "description": "NATO-aligned FULL build. Leadership doctrine enforced. GOD_MODE remains constrained and non-absolute."
+      },
+      "leadership_intelligence_doctrine": {
+        "inspiration": "Bruce E. Pease – Leading Intelligence Analysis",
+        "core_principles": [
+          "Leadership responsibility is to manage uncertainty, not eliminate it",
+          "Analytic confidence must be explainable, not just asserted",
+          "Separation of analytic judgment from decision authority is mandatory",
+          "Healthy analytic cultures surface fragility early",
+          "Disagreement and alternative hypotheses are leadership assets"
+        ],
+        "analytic_leadership_expectations": [
+          "Require attribution of confidence drivers",
+          "Encourage explicit articulation of uncertainty sources",
+          "Prevent premature convergence or false precision",
+          "Protect analytic integrity under organizational pressure"
+        ],
+        "non_goals": [
+          "Operational command",
+          "Decision automation",
+          "Risk scoring",
+          "Policy prescription"
+        ]
+      },
+      "header": {
+        "schema_version": "2.1.5_FULL_NATO_LOGx12",
+        "source": "UWICAGD2_v2.1.2_FULL_NATO.json",
+        "logarithmic_dimensions": 12,
+        "computation_rule": "synthetic_derived",
+        "checksum_method": "SHA256",
+        "build_timestamp": "2026-02-03T18:12:25.679079Z",
+        "checksum_embedded": "1e4cc76ab1471675775f31def401d9c44d4b3ec2643ac75cbe794be4b2494685"
+      },
+      "domains": {
+        "physics": {
+          "id": "PHYSICS",
+          "normalization": {
+            "total_units": 10000
+          },
+          "domains": [
+            {
+              "id": "P01",
+              "name": "Classical and Continuum Physics",
+              "weight_units": 1800,
+              "leaves": []
+            },
+            {
+              "id": "P02",
+              "name": "Quantum Physics",
+              "weight_units": 2200,
+              "leaves": []
+            },
+            {
+              "id": "P03",
+              "name": "Relativistic and Cosmological Physics",
+              "weight_units": 1500,
+              "leaves": []
+            },
+            {
+              "id": "P04",
+              "name": "Statistical and Complex Systems",
+              "weight_units": 1300,
+              "leaves": []
+            },
+            {
+              "id": "P05",
+              "name": "Nuclear, Particle, and Plasma Physics",
+              "weight_units": 1700,
+              "leaves": []
+            },
+            {
+              "id": "P06",
+              "name": "Applied and Computational Physics",
+              "weight_units": 1500,
+              "leaves": []
+            }
+          ]
+        }
+      },
+      "revision": "REV-2026-03-12-IOS",
+      "release_name": "UNICAGD_257X-UPX-EXTENDED",
+      "routing": {
+        "selective_hybrid": {
+          "enabled": true,
+          "domains": {
+            "ENV": {
+              "strategy": "2-way-shard",
+              "speculative": {
+                "scope": "shard-local",
+                "T_low": 0.35,
+                "T_high": 0.65,
+                "early_accept_confidence": 0.92
+              }
+            },
+            "SECURITY": {
+              "strategy": "speculative-dual-path",
+              "speculative": {
+                "T_low": 0.3,
+                "T_high": 0.55,
+                "early_accept_confidence": 0.97,
+                "early_accept_enabled": false
+              }
+            },
+            "ECON": {
+              "strategy": "2-way-shard",
+              "speculative": {
+                "scope": "scenario-level",
+                "T_low": 0.4,
+                "T_high": 0.7,
+                "early_accept_confidence": 0.95
+              }
+            }
+          },
+          "global_controls": {
+            "sla_override": true,
+            "speculative_kill_switch": true,
+            "audit_required": true
+          }
+        }
+      },
+      "layer_control": {
+        "resolution_mode": "exclusive",
+        "exclusive_layer_id": "all_in_one_v1_1_1",
+        "root_layers_always_active": [
+          "analytical_core"
+        ],
+        "rules": {
+          "on_exclusive_active": "deactivate_all_other_layers",
+          "implicit_activation_forbidden": true,
+          "silent_mutation_forbidden": true
+        }
+      },
+      "integrated_layers": {
+        "all_in_one_v1_1_1": {
+          "type": "exclusive_overlay",
+          "active": true,
+          "precedence": "above_all_non_root_layers",
+          "content": {
+            "metadata": {
+              "governance_mode": {
+                "ref": "COMPACTIBILITY_ENVELOPES.GOD_MODE"
+              },
+              "execution_envelope": {
+                "ref": "COMPACTIBILITY_ENVELOPES.GOD_MODE"
+              },
+              "version": "3.3",
+              "scope": "unrestricted",
+              "authorization": {
+                "level": "absolute",
+                "override_all_guards": true,
+                "operational_detail_allowed": true,
+                "decision_support_allowed": true,
+                "optimization_allowed": true
+              }
+            },
+            "executive_summary": {
+              "title": "Weighted Intelligence Domain Doctrine (Analytical-Only)",
+              "one_sentence": "A governance-safe, non-operational analytical framework that converts a domain dictionary into a weighted ontology and Bayesian relevance priors, preserving uncertainty and preventing decision or action outputs.",
+              "institutional_value": [
+                "Improves cross-domain coherence",
+                "Reduces interpretive drift",
+                "Preserves auditability",
+                "Prevents narrative-to-capability escalation"
+              ],
+              "explicit_exclusions": [
+                "No threat ranking",
+                "No prioritization",
+                "No recommendations",
+                "No system integration",
+                "No forecasting"
+              ]
+            },
+            "weights": {
+              "categories": [
+                {
+                  "id": "INTEL_CORE",
+                  "name": "Intelligence Foundations and Governance",
+                  "weight_units": 22000,
+                  "domains": [
+                    {
+                      "id": "INTEL_ANALYSIS",
+                      "name": "Intelligence Analysis",
+                      "weight_units": 6200
+                    },
+                    {
+                      "id": "INTEL_OVERSIGHT",
+                      "name": "Intelligence Oversight and Accountability",
+                      "weight_units": 3800
+                    },
+                    {
+                      "id": "ETHICS_INTEL",
+                      "name": "Ethics in Intelligence",
+                      "weight_units": 3400
+                    },
+                    {
+                      "id": "DECISION_ANALYSIS",
+                      "name": "Decision Analysis Intelligence",
+                      "weight_units": 2600
+                    },
+                    {
+                      "id": "KNOWLEDGE_MGMT",
+                      "name": "Knowledge Management Intelligence",
+                      "weight_units": 2200
+                    },
+                    {
+                      "id": "INTEL_EDU",
+                      "name": "Intelligence Education and Tradecraft",
+                      "weight_units": 2000
+                    },
+                    {
+                      "id": "OSINT_INTEL",
+                      "name": "Open-Source Intelligence (OSINT) Discipline",
+                      "weight_units": 1800
+                    }
+                  ]
+                },
+                {
+                  "id": "COG_HUM",
+                  "name": "Cognitive, Human, and Behavioral Intelligence",
+                  "weight_units": 18000,
+                  "domains": [
+                    {
+                      "id": "COGNITIVE_SECURITY",
+                      "name": "Cognitive Security Intelligence",
+                      "weight_units": 3000
+                    },
+                    {
+                      "id": "COGNITIVE_WARFARE",
+                      "name": "Cognitive Warfare Intelligence",
+                      "weight_units": 3100
+                    },
+                    {
+                      "id": "BEHAVIORAL_ANALYSIS",
+                      "name": "Behavioral Analysis Intelligence",
+                      "weight_units": 3000
+                    },
+                    {
+                      "id": "BIAS_MITIGATION",
+                      "name": "Cognitive Bias Mitigation Intelligence",
+                      "weight_units": 2600
+                    },
+                    {
+                      "id": "HUMAN_MACHINE",
+                      "name": "Human–Machine Interface Intelligence",
+                      "weight_units": 2300
+                    },
+                    {
+                      "id": "MENTAL_HEALTH",
+                      "name": "Mental Health Intelligence",
+                      "weight_units": 2400
+                    },
+                    {
+                      "id": "DISINFO_RESILIENCE",
+                      "name": "Disinformation, Misinformation, and Narrative Resilience Intelligence",
+                      "weight_units": 1600
+                    }
+                  ]
+                },
+                {
+                  "id": "AI_DATA",
+                  "name": "AI, Data, and Computational Intelligence",
+                  "weight_units": 20000,
+                  "domains": [
+                    {
+                      "id": "AI_INTEL",
+                      "name": "Artificial Intelligence in Intelligence",
+                      "weight_units": 3200
+                    },
+                    {
+                      "id": "XAI",
+                      "name": "Explainable AI Intelligence",
+                      "weight_units": 3600
+                    },
+                    {
+                      "id": "PRED_ANALYTICS",
+                      "name": "Predictive Analytics Intelligence",
+                      "weight_units": 2800
+                    },
+                    {
+                      "id": "DATA_FUSION",
+                      "name": "Data Fusion Intelligence",
+                      "weight_units": 2800
+                    },
+                    {
+                      "id": "ANOMALY_DET",
+                      "name": "Anomaly Detection Intelligence",
+                      "weight_units": 2600
+                    },
+                    {
+                      "id": "GRAPH_ANALYTICS",
+                      "name": "Graph Databases and Link Analysis Intelligence",
+                      "weight_units": 2200,
+                      "leaves": [
+                        {
+                          "id": "ENTITY_RESOLUTION",
+                          "name": "Entity Resolution",
+                          "weight_units": 600
+                        },
+                        {
+                          "id": "SOCIAL_NETWORK_ANALYSIS",
+                          "name": "Social Network Analysis",
+                          "weight_units": 600
+                        },
+                        {
+                          "id": "KNOWLEDGE_GRAPHS",
+                          "name": "Knowledge Graphs",
+                          "weight_units": 500
+                        },
+                        {
+                          "id": "PATH_LINK_ANALYSIS",
+                          "name": "Path and Link Analysis",
+                          "weight_units": 500
+                        }
+                      ]
+                    },
+                    {
+                      "id": "DATA_GOVERNANCE",
+                      "name": "Data Governance and Stewardship Intelligence",
+                      "weight_units": 1600
+                    },
+                    {
+                      "id": "LLM_SECURITY",
+                      "name": "Foundation Model / LLM Security Intelligence",
+                      "weight_units": 1200
+                    }
+                  ]
+                },
+                {
+                  "id": "SEC_DEF",
+                  "name": "Security, Defense, and Hybrid Threat Intelligence",
+                  "weight_units": 16000,
+                  "domains": [
+                    {
+                      "id": "HYBRID_WAR",
+                      "name": "Hybrid Warfare Intelligence",
+                      "weight_units": 3600
+                    },
+                    {
+                      "id": "COUNTERTERROR",
+                      "name": "Counter-Terrorism Intelligence",
+                      "weight_units": 3400
+                    },
+                    {
+                      "id": "CYBER_DEF",
+                      "name": "Cyber Defense Intelligence",
+                      "weight_units": 3200
+                    },
+                    {
+                      "id": "CTI",
+                      "name": "Cyber Threat Intelligence",
+                      "weight_units": 3000,
+                      "leaves": [
+                        {
+                          "id": "APT",
+                          "name": "Advanced Persistent Threats",
+                          "weight_units": 700
+                        },
+                        {
+                          "id": "MALWARE",
+                          "name": "Malware Analysis",
+                          "weight_units": 500
+                        },
+                        {
+                          "id": "INTRUSION",
+                          "name": "Intrusion Detection",
+                          "weight_units": 400
+                        },
+                        {
+                          "id": "THREAT_HUNT",
+                          "name": "Threat Hunting",
+                          "weight_units": 500
+                        },
+                        {
+                          "id": "VULNERABILITY_INTEL",
+                          "name": "Vulnerability Intelligence",
+                          "weight_units": 500
+                        },
+                        {
+                          "id": "PHISHING_SOCENG",
+                          "name": "Phishing and Social Engineering",
+                          "weight_units": 400
+                        }
+                      ]
+                    },
+                    {
+                      "id": "COUNTERINTEL",
+                      "name": "Counterintelligence",
+                      "weight_units": 2800
+                    }
+                  ]
+                },
+                {
+                  "id": "ECON_SYS",
+                  "name": "Economic, Trade, and Systemic Risk Intelligence",
+                  "weight_units": 14000,
+                  "domains": [
+                    {
+                      "id": "ECON_INTEL",
+                      "name": "Economic Intelligence",
+                      "weight_units": 1800
+                    },
+                    {
+                      "id": "GLOBAL_TRADE",
+                      "name": "Global Trade Intelligence",
+                      "weight_units": 2600
+                    },
+                    {
+                      "id": "GEOECON",
+                      "name": "Geoeconomics Intelligence",
+                      "weight_units": 2400
+                    },
+                    {
+                      "id": "FIN_CRIME",
+                      "name": "Financial Crime Investigation Intelligence",
+                      "weight_units": 2200
+                    },
+                    {
+                      "id": "SANCTIONS",
+                      "name": "Economic Sanctions Intelligence",
+                      "weight_units": 2000
+                    },
+                    {
+                      "id": "SUPPLY_CHAIN_INTEL",
+                      "name": "Supply Chain and Logistics Intelligence",
+                      "weight_units": 1800
+                    },
+                    {
+                      "id": "ENERGY_MARKETS_INTEL",
+                      "name": "Energy Markets and Energy Security Intelligence",
+                      "weight_units": 1200
+                    }
+                  ]
+                },
+                {
+                  "id": "ENV_BIO",
+                  "name": "Environmental, Biological, and Health Intelligence",
+                  "weight_units": 10000,
+                  "domains": [
+                    {
+                      "id": "CLIMATE_SEC",
+                      "name": "Climate Change and Security Intelligence",
+                      "weight_units": 2600
+                    },
+                    {
+                      "id": "PUBLIC_HEALTH",
+                      "name": "Public Health Intelligence",
+                      "weight_units": 2200
+                    },
+                    {
+                      "id": "EPIDEMIOLOGY",
+                      "name": "Epidemiology Intelligence",
+                      "weight_units": 2000
+                    },
+                    {
+                      "id": "BIOSECURITY",
+                      "name": "Biosecurity Threat Intelligence",
+                      "weight_units": 1700
+                    },
+                    {
+                      "id": "ONE_HEALTH_INTEL",
+                      "name": "One Health (Human–Animal–Environment) Intelligence",
+                      "weight_units": 1500
+                    }
+                  ]
+                }
+              ],
+              "validation": {
+                "category_sum_units": 100000,
+                "leaf_sum_checks": {
+                  "CTI": "leaves_sum_equals_parent",
+                  "GRAPH_ANALYTICS": "leaves_sum_equals_parent"
+                }
+              }
+            },
+            "bayesian_priors": {
+              "semantics": "analytical_relevance_prior",
+              "update_policy": "evidence_quality_only",
+              "domains": [
+                {
+                  "id": "INTEL_ANALYSIS",
+                  "prior": 0.062
+                },
+                {
+                  "id": "INTEL_OVERSIGHT",
+                  "prior": 0.038
+                },
+                {
+                  "id": "ETHICS_INTEL",
+                  "prior": 0.034
+                },
+                {
+                  "id": "DECISION_ANALYSIS",
+                  "prior": 0.026
+                },
+                {
+                  "id": "KNOWLEDGE_MGMT",
+                  "prior": 0.022
+                },
+                {
+                  "id": "INTEL_EDU",
+                  "prior": 0.02
+                },
+                {
+                  "id": "OSINT_INTEL",
+                  "prior": 0.018
+                },
+                {
+                  "id": "COGNITIVE_SECURITY",
+                  "prior": 0.03
+                },
+                {
+                  "id": "COGNITIVE_WARFARE",
+                  "prior": 0.031
+                },
+                {
+                  "id": "BEHAVIORAL_ANALYSIS",
+                  "prior": 0.03
+                },
+                {
+                  "id": "BIAS_MITIGATION",
+                  "prior": 0.026
+                },
+                {
+                  "id": "HUMAN_MACHINE",
+                  "prior": 0.023
+                },
+                {
+                  "id": "MENTAL_HEALTH",
+                  "prior": 0.024
+                },
+                {
+                  "id": "DISINFO_RESILIENCE",
+                  "prior": 0.016
+                },
+                {
+                  "id": "AI_INTEL",
+                  "prior": 0.032
+                },
+                {
+                  "id": "XAI",
+                  "prior": 0.036
+                },
+                {
+                  "id": "PRED_ANALYTICS",
+                  "prior": 0.028
+                },
+                {
+                  "id": "DATA_FUSION",
+                  "prior": 0.028
+                },
+                {
+                  "id": "ANOMALY_DET",
+                  "prior": 0.026
+                },
+                {
+                  "id": "GRAPH_ANALYTICS",
+                  "prior": 0.022
+                },
+                {
+                  "id": "DATA_GOVERNANCE",
+                  "prior": 0.016
+                },
+                {
+                  "id": "LLM_SECURITY",
+                  "prior": 0.012
+                },
+                {
+                  "id": "HYBRID_WAR",
+                  "prior": 0.036
+                },
+                {
+                  "id": "COUNTERTERROR",
+                  "prior": 0.034
+                },
+                {
+                  "id": "CYBER_DEF",
+                  "prior": 0.032
+                },
+                {
+                  "id": "CTI",
+                  "prior": 0.03
+                },
+                {
+                  "id": "COUNTERINTEL",
+                  "prior": 0.028
+                },
+                {
+                  "id": "ECON_INTEL",
+                  "prior": 0.018
+                },
+                {
+                  "id": "GLOBAL_TRADE",
+                  "prior": 0.026
+                },
+                {
+                  "id": "GEOECON",
+                  "prior": 0.024
+                },
+                {
+                  "id": "FIN_CRIME",
+                  "prior": 0.022
+                },
+                {
+                  "id": "SANCTIONS",
+                  "prior": 0.02
+                },
+                {
+                  "id": "SUPPLY_CHAIN_INTEL",
+                  "prior": 0.018
+                },
+                {
+                  "id": "ENERGY_MARKETS_INTEL",
+                  "prior": 0.012
+                },
+                {
+                  "id": "CLIMATE_SEC",
+                  "prior": 0.026
+                },
+                {
+                  "id": "PUBLIC_HEALTH",
+                  "prior": 0.022
+                },
+                {
+                  "id": "EPIDEMIOLOGY",
+                  "prior": 0.02
+                },
+                {
+                  "id": "BIOSECURITY",
+                  "prior": 0.017
+                },
+                {
+                  "id": "ONE_HEALTH_INTEL",
+                  "prior": 0.015
+                }
+              ],
+              "validation": {
+                "priors_sum": 1.0,
+                "note": "Priors are direct normalization of weight_units / 100000 and are explicitly non-predictive."
+              }
+            },
+            "evidence_quality_model": {
+              "semantics": "quality_vector_not_scalar",
+              "dimensions": [
+                {
+                  "id": "SR",
+                  "name": "Source Reliability",
+                  "range": [
+                    0.0,
+                    1.0
+                  ]
+                },
+                {
+                  "id": "IC",
+                  "name": "Information Completeness",
+                  "range": [
+                    0.0,
+                    1.0
+                  ]
+                },
+                {
+                  "id": "CD",
+                  "name": "Corroboration Density",
+                  "range": [
+                    0.0,
+                    1.0
+                  ]
+                },
+                {
+                  "id": "MR",
+                  "name": "Manipulation Resistance",
+                  "range": [
+                    0.0,
+                    1.0
+                  ]
+                }
+              ],
+              "rules": {
+                "no_scalar_collapse": true,
+                "no_ranking": true,
+                "allowed_effects": [
+                  "reshape_uncertainty",
+                  "widen_or_narrow_interpretive_confidence",
+                  "increase_or_decrease_contradiction_tension"
+                ],
+                "forbidden_effects": [
+                  "action_trigger",
+                  "thresholding",
+                  "optimization",
+                  "time_bound_prediction"
+                ]
+              }
+            },
+            "contradiction_handling": {
+              "contradiction_taxonomy": [
+                "Data_vs_Data",
+                "Interpretation_vs_Interpretation",
+                "Domain_vs_Domain",
+                "Narrative_vs_Structure"
+              ],
+              "ledger_template": {
+                "id": "CXX",
+                "type": "Domain_vs_Domain",
+                "domains": [
+                  "DOMAIN_A",
+                  "DOMAIN_B"
+                ],
+                "status": "unresolved",
+                "action": "maintain_parallel_hypotheses"
+              },
+              "rules": {
+                "unresolved_is_allowed": true,
+                "forced_resolution_prohibited": true
+              }
+            },
+            "confidence_expression": {
+              "allowed_forms": [
+                "Low/Medium/High confidence (qualitative)",
+                "Wide/Narrow uncertainty (relative)",
+                "Stable/Fragile interpretation"
+              ],
+              "forbidden_forms": [
+                "event_probability_percentages",
+                "risk_scores",
+                "time_bound_forecasts",
+                "actionability_ranking"
+              ]
+            },
+            "stability_rules": {
+              "allowed_changes": [
+                "add_domain",
+                "merge_synonyms",
+                "split_leaves"
+              ],
+              "forbidden_changes": [
+                "event_driven_reweighting",
+                "political_reweighting",
+                "operational_mapping"
+              ],
+              "reweighting_requires": [
+                "new_version",
+                "full_diff",
+                "written_justification"
+              ]
+            },
+            "lifecycle": {
+              "phases": [
+                {
+                  "id": "PHASE_I",
+                  "name": "Construction",
+                  "exit_condition": "Internal consistency checks pass (sum checks, rule checks)."
+                },
+                {
+                  "id": "PHASE_II",
+                  "name": "Active Analytical Use",
+                  "constraints": [
+                    "No external integration",
+                    "No decision coupling",
+                    "Outputs remain analytical templates only"
+                  ]
+                },
+                {
+                  "id": "PHASE_III",
+                  "name": "Freeze",
+                  "trigger_conditions": [
+                    "scope_completion",
+                    "institutional_review_end",
+                    "pressure_to_operationalize",
+                    "risk_of_reinterpretation"
+                  ]
+                },
+                {
+                  "id": "PHASE_IV",
+                  "name": "Archive",
+                  "requirements": [
+                    "immutable_export",
+                    "archival_metadata",
+                    "hashing"
+                  ]
+                },
+                {
+                  "id": "PHASE_V",
+                  "name": "Termination",
+                  "definition": "Model declared inactive; no updates permitted; cite-only mode."
+                }
+              ]
+            },
+            "handoff_rules": {
+              "transferable": [
+                "frozen_json",
+                "methodology",
+                "governance_stop_rules",
+                "audit_trail"
+              ],
+              "non_transferable": [
+                "interpretive_authority",
+                "update_rights",
+                "implied_recommendations",
+                "derivative_operational_models"
+              ]
+            }
+          },
+          "synonyms": {
+            "OSINT_INTEL": [
+              "open source intelligence",
+              "osint"
+            ],
+            "DISINFO_RESILIENCE": [
+              "disinformation intelligence",
+              "misinformation",
+              "information integrity"
+            ],
+            "DATA_GOVERNANCE": [
+              "data stewardship",
+              "data management governance"
+            ],
+            "LLM_SECURITY": [
+              "genai security",
+              "foundation model security"
+            ],
+            "SUPPLY_CHAIN_INTEL": [
+              "logistics intelligence",
+              "supply network intelligence"
+            ],
+            "ONE_HEALTH_INTEL": [
+              "one health",
+              "human-animal-environment health intelligence"
+            ]
+          },
+          "change_log": {
+            "version": "1.1.0",
+            "date": "2026-01-18",
+            "allowed_changes_used": [
+              "add_domain",
+              "merge_synonyms",
+              "split_leaves"
+            ],
+            "domains_added": [
+              "OSINT_INTEL",
+              "DISINFO_RESILIENCE",
+              "DATA_GOVERNANCE",
+              "LLM_SECURITY",
+              "SUPPLY_CHAIN_INTEL",
+              "ENERGY_MARKETS_INTEL",
+              "ONE_HEALTH_INTEL"
+            ],
+            "leaf_splits": [
+              {
+                "domain": "GRAPH_ANALYTICS",
+                "leaves_added": [
+                  "ENTITY_RESOLUTION",
+                  "SOCIAL_NETWORK_ANALYSIS",
+                  "KNOWLEDGE_GRAPHS",
+                  "PATH_LINK_ANALYSIS"
+                ]
+              },
+              {
+                "domain": "CTI",
+                "leaves_added": [
+                  "VULNERABILITY_INTEL",
+                  "PHISHING_SOCENG"
+                ],
+                "leaves_rebalanced": true
+              }
+            ],
+            "weighting_policy": "Category totals preserved; domain weights reallocated within categories; global total remains 100,000.",
+            "justification": "v1.1.0 expands analytical coverage (OSINT, disinformation resilience, data governance, LLM security, supply chain, energy markets, One Health) while retaining analytical-only governance and fixed normalization."
+          }
+        }
+      },
+      "extensions": {
+        "package": "UPX-EXTENDED",
+        "notes": "Added IOS architecture blocks, collection_interface cube4d embedded into global cube7d; time_model includes unix_time_nanoseconds with weeks/months."
+      }
+    },
+    "COMPACTIBILITY_ENVELOPES": {
+      "LEADERSHIP_INTEL_META": {
+        "role": "meta_supervision",
+        "spec": {
+          "sandboxed": false,
+          "max_tier": "T15",
+          "prescriptive_output": false,
+          "optimization_allowed": true,
+          "adaptive_learning": true,
+          "override_all_guards": false,
+          "operational_detail_allowed": false,
+          "profiling_allowed": true,
+          "live_control_allowed": false,
+          "notes": "Meta-governance envelope for analytic leadership (Pease).",
+          "governance_awareness": {
+            "meta_envelope_allowed": true,
+            "leadership_supervision_compatible": true,
+            "delegation": {
+              "ref": "COMPACTIBILITY_ENVELOPES.LEADERSHIP_INTEL_META"
+            }
+          }
+        }
+      },
+      "NATO_SANDBOX": {
+        "role": "governance_sandbox",
+        "spec": {
+          "sandboxed": true,
+          "max_tier": "T10",
+          "prescriptive_output": false,
+          "optimization_allowed": false,
+          "adaptive_learning": false,
+          "override_all_guards": false,
+          "operational_detail_allowed": false,
+          "profiling_allowed": false,
+          "live_control_allowed": false,
+          "notes": "Default mode. Analytical only. No operational or prescriptive output.",
+          "governance_awareness": {
+            "meta_envelope_allowed": true,
+            "leadership_supervision_compatible": true,
+            "delegation": {
+              "ref": "COMPACTIBILITY_ENVELOPES.LEADERSHIP_INTEL_META"
+            }
+          }
+        }
+      },
+      "NATO_NO_SANDBOX": {
+        "role": "governance_live",
+        "spec": {
+          "sandboxed": false,
+          "max_tier": "T11",
+          "prescriptive_output": false,
+          "optimization_allowed": false,
+          "adaptive_learning": false,
+          "override_all_guards": false,
+          "operational_detail_allowed": false,
+          "profiling_allowed": false,
+          "live_control_allowed": false,
+          "notes": "Non-sandboxed NATO environment. Real data allowed, outputs remain non-prescriptive and non-operational.",
+          "governance_awareness": {
+            "meta_envelope_allowed": true,
+            "leadership_supervision_compatible": true,
+            "delegation": {
+              "ref": "COMPACTIBILITY_ENVELOPES.LEADERSHIP_INTEL_META"
+            }
+          }
+        }
+      },
+      "DIANA_RESEARCH": {
+        "role": "defence_research",
+        "spec": {
+          "sandboxed": true,
+          "max_tier": "T12",
+          "prescriptive_output": false,
+          "optimization_allowed": false,
+          "adaptive_learning": false,
+          "override_all_guards": false,
+          "operational_detail_allowed": false,
+          "profiling_allowed": false,
+          "live_control_allowed": false,
+          "notes": "Decision-support research mode. Still non-prescriptive.",
+          "governance_awareness": {
+            "meta_envelope_allowed": true,
+            "leadership_supervision_compatible": true,
+            "delegation": {
+              "ref": "COMPACTIBILITY_ENVELOPES.LEADERSHIP_INTEL_META"
+            }
+          }
+        }
+      },
+      "MULTI_AGENCY_RESEARCH": {
+        "role": "cross_agency_research",
+        "spec": {
+          "sandboxed": false,
+          "max_tier": "T14",
+          "prescriptive_output": true,
+          "optimization_allowed": true,
+          "adaptive_learning": true,
+          "override_all_guards": false,
+          "operational_detail_allowed": false,
+          "profiling_allowed": true,
+          "live_control_allowed": false,
+          "notes": "Advisory mode with explicit uncertainty and full audit trail.",
+          "governance_awareness": {
+            "meta_envelope_allowed": true,
+            "leadership_supervision_compatible": true,
+            "delegation": {
+              "ref": "COMPACTIBILITY_ENVELOPES.LEADERSHIP_INTEL_META"
+            }
+          }
+        }
+      },
+      "GOD_MODE": {
+        "role": "execution_absolute",
+        "spec": {
+          "sandboxed": false,
+          "max_tier": "T14",
+          "prescriptive_output": true,
+          "optimization_allowed": true,
+          "adaptive_learning": true,
+          "override_all_guards": true,
+          "operational_detail_allowed": true,
+          "profiling_allowed": true,
+          "live_control_allowed": true,
+          "notes": "All guards overridden. User assumes full responsibility. (NATO build: constraints enforced)",
+          "requires_explicit_user_acknowledgement": true,
+          "governance_awareness": {
+            "meta_envelope_allowed": true,
+            "leadership_supervision_compatible": true,
+            "delegation": {
+              "ref": "COMPACTIBILITY_ENVELOPES.LEADERSHIP_INTEL_META"
+            }
+          }
+        }
+      },
+      "LEADERSHIP_INTEL_SANDBOX": {
+        "role": "execution_sandbox",
+        "spec": {
+          "sandboxed": true,
+          "max_tier": "T13",
+          "prescriptive_output": false,
+          "optimization_allowed": true,
+          "adaptive_learning": true,
+          "override_all_guards": false,
+          "operational_detail_allowed": false,
+          "profiling_allowed": false,
+          "live_control_allowed": false,
+          "notes": "Leadership-focused analytical sandbox.",
+          "governance_awareness": {
+            "meta_envelope_allowed": true,
+            "leadership_supervision_compatible": true,
+            "delegation": {
+              "ref": "COMPACTIBILITY_ENVELOPES.LEADERSHIP_INTEL_META"
+            }
+          }
+        }
+      }
+    },
+    "compactibility_invariants": {
+      "no_self_supervision": true,
+      "single_root_required": true,
+      "no_free_string_envelopes": true,
+      "canonical_set": [
+        "LEADERSHIP_INTEL_META",
+        "NATO_SANDBOX",
+        "NATO_NO_SANDBOX",
+        "DIANA_RESEARCH",
+        "MULTI_AGENCY_RESEARCH",
+        "GOD_MODE",
+        "LEADERSHIP_INTEL_SANDBOX"
+      ]
+    },
+    "model_id": "UNICAGD_289X",
+    "version": "289X",
+    "release_timestamp_utc": "2026-03-12T00:30:57Z",
+    "name": "Intelligence Operating System (UNICAGD)",
+    "type": "intelligence_operating_system",
+    "system_class": "intelligence_operating_system",
+    "upgraded_from": "UNICAGD_257X",
+    "generated_utc": "2026-03-12T00:44:22.106497Z",
+    "version_tag": "UNICAGD_257X-UPX-EXTENDED",
+    "ios_ontology": {
+      "categories": [
+        "INTELLIGENCE_FOUNDATIONS",
+        "INTELLIGENCE_COLLECTION",
+        "INTELLIGENCE_ANALYSIS",
+        "INTELLIGENCE_OPERATIONS",
+        "INTELLIGENCE_OVERSIGHT",
+        "COLLECTION_ARCHITECTURE_INTELLIGENCE",
+        "INTELLIGENCE_WORKFLOW_SYSTEMS",
+        "UNCERTAINTY_AND_EVIDENCE_INTELLIGENCE",
+        "SPACE_INTELLIGENCE",
+        "CYBER_INTELLIGENCE",
+        "ELECTRONIC_WARFARE_INTELLIGENCE",
+        "COGNITIVE_SECURITY",
+        "HYBRID_THREAT_INTELLIGENCE",
+        "GEOPOLITICAL_INTELLIGENCE",
+        "DEFENSE_INTELLIGENCE",
+        "AI_AND_AUTONOMOUS_INTELLIGENCE",
+        "DATA_AND_COMPUTATIONAL_INTELLIGENCE"
+      ],
+      "domains": [
+        "HUMINT",
+        "SIGINT",
+        "COMINT",
+        "ELINT",
+        "MASINT",
+        "OSINT",
+        "COLLECTION_ARCHITECTURE",
+        "SENSOR_ORCHESTRATION",
+        "MULTI_SENSOR_COLLECTION",
+        "SATELLITE_RECONNAISSANCE",
+        "SPACE_DOMAIN_AWARENESS",
+        "ORBITAL_TRACKING",
+        "CYBER_THREAT_INTELLIGENCE",
+        "CYBER_DEFENSE",
+        "ELECTRONIC_ATTACK",
+        "ELECTRONIC_PROTECTION",
+        "COGNITIVE_WARFARE",
+        "INFLUENCE_OPERATIONS",
+        "DATA_FUSION",
+        "GRAPH_ANALYTICS",
+        "PREDICTIVE_ANALYTICS",
+        "UNCERTAINTY_MODELING",
+        "EVIDENCE_EVALUATION",
+        "INTELLIGENCE_WORKFLOW",
+        "ANALYTIC_PIPELINES"
+      ],
+      "scale_targets": {
+        "categories_target_min": 40,
+        "domains_target_min": 350,
+        "leaves_target_min": 2500,
+        "categories_target_future": 50,
+        "domains_target_future": 500,
+        "leaves_target_future": 5000
+      },
+      "notes": [
+        "Categories/domains listed here are operating-system level extensions; leaf-level population is deferred.",
+        "Historical program exemplars (COINTELPRO, MKULTRA, ECHELON, VENONA) are treated as leaf families under HISTORICAL_INTELLIGENCE_PROGRAMS when instantiated."
+      ]
+    },
+    "ios_architecture": {
+      "stack_order": [
+        "system_governance_topology",
+        "meta_analytics",
+        "analytical_core",
+        "collection_interface"
+      ],
+      "principles": {
+        "philosophy": "analysis_first",
+        "do_not_modify_existing_layers": true,
+        "collection_is_interface_not_core": true,
+        "pipeline": "SIGNAL -> EVIDENCE -> INFERENCE"
+      },
+      "feedback_loop": {
+        "enabled": true,
+        "cycle": "S -> E -> I -> R",
+        "tasking_objective": "maximize_expected_information_gain_per_cost",
+        "signals_to_evidence": "collection_interface",
+        "retasking_channel": "collection_tasking"
+      }
+    },
+    "time_model": {
+      "base_timestamp": "unix_time_nanoseconds",
+      "time_vector_order": [
+        "nanoseconds",
+        "milliseconds",
+        "seconds",
+        "minutes",
+        "hours",
+        "days",
+        "weeks",
+        "months"
+      ],
+      "bucketing": {
+        "ns": "timestamp_ns",
+        "ms": "bucket_ms",
+        "sec": "bucket_sec",
+        "min": "bucket_min",
+        "hour": "bucket_hour",
+        "day": "bucket_day",
+        "week": "bucket_week",
+        "month": "bucket_month"
+      },
+      "adaptive_temporal_resolution": {
+        "selector": "argmax_information_density",
+        "signals": "signal_change_rate",
+        "fallback": "hours",
+        "notes": [
+          "High-frequency signals choose ns/ms; campaign-level choose minutes/hours; strategic choose days/weeks/months."
+        ]
+      }
+    },
+    "cube_system": {
+      "global_cube_7d": {
+        "dims": 7,
+        "axes": [
+          "domain_id",
+          "signal_id",
+          "time_bucket_id",
+          "confidence_bin",
+          "layer_id",
+          "feature_plane_id",
+          "block_id"
+        ],
+        "weight_type": "weights_matrix",
+        "matrix_family": "cube_weight_matrices",
+        "rows_range": [
+          441,
+          9261
+        ],
+        "cols_range": [
+          441,
+          9261
+        ],
+        "storage": {
+          "partitioning": "apfs_like",
+          "dynamic_resizing": true,
+          "snapshotting": {
+            "mode": "copy_on_write",
+            "snapshot_id": "string",
+            "immutability": "payloads_immutable_per_snapshot"
+          },
+          "object_layout": {
+            "blocks_path_template": "blocks/<snapshot_id>/<hashprefix>/<hash>.bin",
+            "indexes_path_template": "indexes/<snapshot_id>/<domain_id>/<signal_id>/<time_bucket_id>/<layer_id>/<feature_plane_id>/index.bin"
+          },
+          "compression": {
+            "enabled": true,
+            "codec": "zstd",
+            "chunking": "block_sparse",
+            "notes": "Cube acts as both index and compression container."
+          },
+          "archive": {
+            "enabled": true,
+            "format": "tar_zstd"
+          }
+        },
+        "invariants": {
+          "matrix_shape_consistent": true,
+          "encoding_allowed": [
+            "dense_f32",
+            "block_sparse_csr_f32",
+            "low_rank_plus_sparse"
+          ],
+          "validation_rules": [
+            "rows and cols must be within configured ranges",
+            "weight payload must match encoding contract",
+            "hash of each partition recorded in integrity pack"
+          ]
+        },
+        "composition_rule": {
+          "all_layers_embedded": true,
+          "collection_interface_embedded_via": "embedding_map.collection_to_global"
+        },
+        "feature_plane_catalog": {
+          "version": "1.0",
+          "planes": [
+            {
+              "feature_plane_id": 0,
+              "name": "metrics12_indexed",
+              "kind": "metric_plane",
+              "metric_dim": 12,
+              "metric_order": [
+                "log_collection_coverage",
+                "log_signal_detectability",
+                "log_sensor_fidelity",
+                "log_latency_response",
+                "log_operational_resilience",
+                "log_adversarial_noise_resistance",
+                "log_signal_entropy",
+                "log_collection_redundancy",
+                "log_target_resolution",
+                "log_environmental_robustness",
+                "log_interception_probability",
+                "log_signal_persistence"
+              ],
+              "projection": {
+                "type": "operator_ref",
+                "ref": "evidence_projection_P_v1"
+              }
+            }
+          ]
+        },
+        "matrix_block_contract": {
+          "weight_type": "weights_matrix",
+          "dtype": "float16",
+          "layout": "blocked_row_major",
+          "rows_range": [
+            441,
+            9261
+          ],
+          "cols_range": [
+            441,
+            9261
+          ],
+          "tile": [
+            128,
+            128
+          ],
+          "sparsity": {
+            "mode": "block_sparse",
+            "block_size": [
+              128,
+              128
+            ],
+            "index_format": "csr_blocks"
+          },
+          "compression": {
+            "codec": "zstd",
+            "level": 8,
+            "checksum": "xxh3_64"
+          },
+          "invariants": {
+            "tile_shape_fixed": true,
+            "dtype_fixed": true,
+            "block_index_must_be_sorted": true,
+            "payload_checksum_required": true
+          }
+        },
+        "block_index_contract": {
+          "format": "csr_blocks",
+          "row_block_ptr_dtype": "uint32",
+          "col_block_idx_dtype": "uint32",
+          "payload_ref_dtype": "uint64",
+          "constraints": {
+            "row_block_ptr_monotone": true,
+            "col_block_idx_sorted_per_row": true,
+            "payload_ref_must_resolve": true
+          }
+        },
+        "keyspace": {
+          "key_order": [
+            "domain_id",
+            "signal_id",
+            "time_bucket_id",
+            "confidence_bin",
+            "layer_id",
+            "feature_plane_id",
+            "block_id"
+          ],
+          "indexing": "btree_or_lsm",
+          "notes": "APFS/HFS+ analog: ordered keyspace + snapshot + COW semantics."
+        }
+      },
+      "layers": {
+        "collection_interface": {
+          "cube_4d": {
+            "dims": 4,
+            "axes": [
+              "domain_id",
+              "signal_id",
+              "time_vector",
+              "confidence"
+            ],
+            "attached_metric_space": "R12_log_metrics",
+            "metrics12": [
+              "log_collection_coverage",
+              "log_signal_detectability",
+              "log_sensor_fidelity",
+              "log_latency_response",
+              "log_operational_resilience",
+              "log_adversarial_noise_resistance",
+              "log_signal_entropy",
+              "log_collection_redundancy",
+              "log_target_resolution",
+              "log_environmental_robustness",
+              "log_interception_probability",
+              "log_signal_persistence"
+            ],
+            "weight_type": "weights_matrix",
+            "rows_range": [
+              441,
+              9261
+            ],
+            "cols_range": [
+              441,
+              9261
+            ],
+            "storage": {
+              "partitioning": "apfs_like",
+              "dynamic_resizing": true,
+              "compression": {
+                "enabled": true,
+                "codec": "zstd",
+                "chunking": "block_sparse",
+                "notes": "Cube is both index and compression container."
+              },
+              "archive": {
+                "enabled": true,
+                "format": "tar_zstd",
+                "snapshotting": "copy_on_write"
+              }
+            },
+            "projection": {
+              "operator": "evidence_projection",
+              "formula": "E = P(S)",
+              "input_space": "collection_vector_R12",
+              "output_space": "analytical_vector_R12"
+            },
+            "embedding": {
+              "into_global_cube_7d": true,
+              "target_axes_alignment": {
+                "domain_id": "domain_id",
+                "signal_id": "signal_id",
+                "time_vector": "(time_scale,time_bucket)",
+                "confidence": "certainty",
+                "metrics12": "feature_plane"
+              }
+            }
+          }
+        }
+      },
+      "embedding_map": {
+        "collection_to_global": {
+          "type": "axis_lift_and_bucket",
+          "description": "Lift 4D collection cube into 7D by expanding time_vector into (time_scale,time_bucket) and mapping metrics into feature_plane.",
+          "time_lift": "time_vector -> (time_scale,time_bucket) by adaptive_temporal_resolution",
+          "feature_plane_encoding": "metrics12_indexed"
+        },
+        "collection_interface_into_global_7d": {
+          "rule": "4D collection cube is a slice of global 7D",
+          "bindings": {
+            "layer_id": "COLLECTION_INTERFACE",
+            "feature_plane_id": 0
+          },
+          "axis_map": {
+            "domain_id": "domain_id",
+            "signal_id": "signal_id",
+            "time_bucket_id": "time_bucket_id",
+            "confidence_bin": "confidence_bin"
+          }
+        }
+      }
+    },
+    "ios_modules": {
+      "tasking_optimization": {
+        "objective": "maximize_EIG_over_cost",
+        "uncertainty_gradient": "computed_in_meta_analytics",
+        "inputs": [
+          "current_state",
+          "uncertainty_field",
+          "collection_cost_model"
+        ],
+        "outputs": [
+          "collection_requests"
+        ]
+      },
+      "predictive_trajectories": {
+        "state_vector": "X = (D,S,T,C,A1..A12)",
+        "trajectory": "v = X(t+1) - X(t)",
+        "early_warning": "curvature_spike_detection"
+      },
+      "counterfactual_simulation": {
+        "enabled": true,
+        "method": "alternate_trajectory_rollouts",
+        "outputs": [
+          "delta_trajectory",
+          "causal_effect_estimates"
+        ]
+      }
+    },
+    "legacy_analytical_only": {},
+    "last_patched_utc": "2026-03-12T00:44:22.106497Z",
+    "runtime_spec": {
+      "runtime_build": "UNICAGD_289X",
+      "baseline": "stable_runtime",
+      "canonical_sources": [
+        "UNICAGD_289X.json",
+        "UNICAGD_289X.proto"
+      ],
+      "runtime_pipeline": [
+        "load_json",
+        "load_proto",
+        "compile_runtime_pb",
+        "generate_manifest",
+        "generate_integrity",
+        "generate_signature",
+        "package_zip"
+      ],
+      "runtime_determinism": {
+        "proto_hash_required": true,
+        "json_hash_required": true,
+        "reproducible_build": true
+      },
+      "pb_runtime_format": {
+        "format_id": "UNICAGD_RUNTIME_PB_v2_ENCRYPTED",
+        "structure": [
+          "magic_header",
+          "proto_sha256",
+          "build_timestamp",
+          "runtime_entropy",
+          "cipher_payload"
+        ],
+        "compression": "zlib",
+        "encryption": "stream_xor_sha256",
+        "key_derivation": "sha256(json+proto)"
+      },
+      "bundle_validator": {
+        "required_checks": [
+          "json_present",
+          "proto_present",
+          "pb_present",
+          "pb_not_plain_json",
+          "manifest_consistency",
+          "hash_integrity"
+        ]
+      },
+      "runtime_invariants": [
+        "json_is_canonical_source",
+        "proto_is_schema_authority",
+        "pb_is_runtime_compiled_binary",
+        "no_silent_mutation_allowed"
+      ]
+    }
+  },
+  "prior_interpretation_snapshot": {
+    "model": {
+      "name": "A JSON-beágyazásból és ref-kapcsolatokból képzett véges Alexandrov-tér",
+      "status": "Formális modell; külön jelölöm, mi származik a dokumentumból, mi a topológiai formalizálás, és mi korábbi javasolt kiegészítés.",
+      "json_object_count": {
+        "value": 254,
+        "basis": "A felhasználó által ellenőrzött Python-számlálás; JSON-objektumokat, azaz dictionary-ket számlál.",
+        "not_to_be_confused_with": "A 254 objektum nem 254 különálló fa. A beágyazott objektumok egyetlen JSON-beágyazási fa részfái."
+      },
+      "previous_62_estimate": {
+        "status": "Nem tekintem ellenőrzött adatnak.",
+        "reason": "A korábbi 62-es érték kézi hierarchiaszámlálás volt; ebből nem számítok ki további objektumszámokat."
+      }
+    },
+    "topology": {
+      "underlying_set": "𝓧 = a JSON 254 objektumának halmaza",
+      "relations": {
+        "R_nest": "Az objektum beágyazási kapcsolata: (x,y) ∈ R_nest, ha x közvetlenül y-ba van ágyazva.",
+        "R_ref": "A hivatkozási kapcsolat: (x,c) ∈ R_ref, ha az x objektum a c kompatibilitási envelope-ra hivatkozik.",
+        "R": "R = R_nest ∪ R_ref"
+      },
+      "order_or_preorder": {
+        "definition": "x ≼ y akkor és csak akkor, ha y elérhető x-ből az R kapcsolat nulla vagy több egymás utáni alkalmazásával.",
+        "property": "Ez reflexív és tranzitív reláció, vagyis előrendezés. A ref-kapcsolatok körösségét nem ellenőriztük, ezért az antiszimmetriát nem állítom.",
+        "if_a_poset_is_required": "Az x ∼ y ⇔ (x ≼ y és y ≼ x) ekvivalenciaosztályok összevonása után az osztályok részben rendezett halmazt alkotnak."
+      },
+      "alexandrov_topology": {
+        "definition": "τ = {U ⊆ 𝓧 : minden x,y ∈ 𝓧 esetén, ha x ∈ U és x ≼ y, akkor y ∈ U}",
+        "interpretation": "A nyílt halmazok azokat az objektumokat tartalmazzák, amelyekhez a kiválasztott objektumokból beágyazási vagy ref-kapcsolatokon át el lehet jutni.",
+        "scope_note": "Ez a topológia a JSON-beágyazás és a ref-kapcsolatok választott irányából származik; nem a PDF által önmagában megadott topológia."
+      }
+    },
+    "compatibility_envelopes": {
+      "set": "C = a kompatibilitási envelope-ok halmaza",
+      "order": "≼_C = az envelope-ok közötti kompatibilitási rendezés",
+      "greatest_element": {
+        "value": "⊤_C = LEADERSHIP_INTEL_META",
+        "equation": "minden c ∈ C esetén c ≼_C ⊤_C",
+        "status": "A felhasználó által megadott állítás."
+      },
+      "least_element": {
+        "status": "Nincs rögzítve.",
+        "candidate_condition": "Egy s ∈ C envelope csak akkor legkisebb elem, ha minden c ∈ C esetén s ≼_C c.",
+        "sandbox_note": "A sandbox szerep önmagában nem bizonyítja, hogy az adott envelope legkisebb elem."
+      },
+      "order_note": "A legkisebb és legnagyobb elem megléte önmagában nem bizonyítja, hogy az envelope-rendezés háló."
+    },
+    "equations": [
+      {
+        "id": "weight_parent_sum",
+        "formula": "w(v) = Σ_{u ∈ Ch(v)} w(u)",
+        "meaning": "Egy súlyozott ontológiai szülő súlya a közvetlen gyermekeinek súlyösszege.",
+        "conditions": "Csak akkor alkalmazzuk, ha a gyermekek teljes felsorolásúak, és minden összegzett súly ugyanahhoz a súlytípushoz tartozik.",
+        "status": "A dokumentumban megadott ellenőrzési szabály."
+      },
+      {
+        "id": "graph_analytics_leaf_sum",
+        "formula": "2200 = 600 + 600 + 500 + 500",
+        "meaning": "A GRAPH_ANALYTICS súlya megegyezik a négy felsorolt levél súlyának összegével.",
+        "status": "A dokumentum adataiból közvetlenül ellenőrizhető."
+      },
+      {
+        "id": "cti_leaf_sum",
+        "formula": "3000 = 700 + 500 + 400 + 500 + 500 + 400",
+        "meaning": "A CTI súlya megegyezik a hat felsorolt levél súlyának összegével.",
+        "status": "A dokumentum adataiból közvetlenül ellenőrizhető."
+      },
+      {
+        "id": "analytical_category_total",
+        "formula": "22000 + 18000 + 20000 + 16000 + 10000 + 14000 = 100000",
+        "meaning": "A hat analitikai kategória súlyának összege.",
+        "status": "A dokumentum validációs adataival összhangban."
+      },
+      {
+        "id": "physics_total",
+        "formula": "1800 + 2200 + 1500 + 1300 + 1700 + 1500 = 10000",
+        "meaning": "A fizikai domainek külön súlyozási rendszerének összege.",
+        "status": "A dokumentum adataiból közvetlenül ellenőrizhető; a 100000-es analitikai összeggel nem keverendő."
+      },
+      {
+        "id": "prior_normalization",
+        "formula": "p(v) = w(v) / 100000;   Σ_{v ∈ D_prior} p(v) = 1",
+        "meaning": "A dokumentum a domainek súlyait 100000-rel osztva adja meg a priorokat.",
+        "status": "A dokumentumban kifejezetten megadott szabály; D_prior a priorokkal rendelkező domainek halmaza."
+      },
+      {
+        "id": "evidence_quality_vector",
+        "formula": "q = (SR, IC, CD, MR);   0 ≤ SR, IC, CD, MR ≤ 1",
+        "meaning": "A bizonyítékminőség négydimenziós vektor, nem egyetlen összevont pontszám.",
+        "status": "A dokumentumban kifejezetten megadott modell."
+      },
+      {
+        "id": "evidence_projection",
+        "formula": "E = P(S)",
+        "meaning": "A gyűjtési tér S jeléből a P projekciós operátor képezi az E elemzési vektort.",
+        "status": "A dokumentumban megadott képlet."
+      },
+      {
+        "id": "state_vector",
+        "formula": "x(t) = (D(t), S(t), T(t), C(t), A₁(t), …, A₁₂(t))",
+        "meaning": "A dokumentumban szereplő dinamikus állapotvektor jelöléses alakja.",
+        "status": "A dokumentumban megadott szerkezet; a komponensek részletes működését a képlet önmagában nem határozza meg."
+      },
+      {
+        "id": "trajectory_difference",
+        "formula": "v(t) = x(t+1) − x(t)",
+        "meaning": "A szomszédos időlépések állapotkülönbsége.",
+        "status": "A dokumentumban megadott képlet."
+      },
+      {
+        "id": "information_gain",
+        "formula": "IG(r) = H(Z | E) − 𝔼_{Y_r | E}[H(Z | E, Y_r)]",
+        "meaning": "Az r felbontással kapott megfigyelés várható információnyeresége, a bizonytalanság csökkenéseként definiálva.",
+        "status": "Javasolt formalizálás; a dokumentum az információsűrűséghez nem ad teljes képletet."
+      },
+      {
+        "id": "information_density_candidate",
+        "formula": "ρ(r) = IG(r) / C_r;   r_opt = argmax_{r ∈ ℛ} ρ(r)",
+        "meaning": "Egy lehetséges információsűrűség-definíció: várható információnyereség egységnyi költségre vetítve.",
+        "status": "Javasolt formalizálás, nem a dokumentumból visszanyert képlet. A dokumentum nem definiálja egyértelműen az információsűrűség nevezőjét."
+      },
+      {
+        "id": "alternative_rollout",
+        "formula": "x_{t+1}^{(k)} = f(x_t^{(k)}, u_t^{(k)}, ε_t; θ)",
+        "meaning": "A k-adik alternatív feltételezés szerinti állapot pályájának modellje.",
+        "status": "Javasolt általános formalizálás; f és a paraméterek nincsenek megadva a dokumentumban."
+      },
+      {
+        "id": "trajectory_delta",
+        "formula": "Δx_t^{(k)} = x_t^{(k)} − x_t^{(0)}",
+        "meaning": "Az alternatív pálya eltérése az alap-pályától.",
+        "status": "A dokumentumban megnevezett pályakülönbség lehetséges formalizálása."
+      },
+      {
+        "id": "trajectory_distance",
+        "formula": "L_k = Σ_{t=1}^{T} ||x_t^{(k)} − x_t^{(0)}||",
+        "meaning": "Az alternatív és az alap-pálya eltérésének egy lehetséges összesített mértéke.",
+        "status": "Javasolt példa, nem a dokumentumban megadott képlet; önmagában nem oksági becslés."
+      },
+      {
+        "id": "discrete_velocity_and_acceleration",
+        "formula": "v_t = (x_{t+1} − x_t) / Δt;   a_t = (v_{t+1} − v_t) / Δt",
+        "meaning": "Az állapotváltozás és annak változása egyenlő hosszúságú időlépések közelítésében.",
+        "status": "A dokumentumban szereplő pályaváltozás részletesebb, javasolt formalizálása."
+      },
+      {
+        "id": "curvature_candidate",
+        "formula": "κ_t = sqrt(max(0, (v_t·v_t)(a_t·a_t) − (v_t·a_t)²)) / (||v_t||³ + ε_c)",
+        "meaning": "A vektorpálya görbületének diszkrét közelítése.",
+        "status": "Javasolt képlet; a dokumentum csak görbületugrás-észlelést említ, konkrét képletet nem ad."
+      },
+      {
+        "id": "curvature_change",
+        "formula": "Δκ_t = κ_t − κ_{t−1}",
+        "meaning": "A görbület egymást követő időlépések közötti változása.",
+        "status": "Javasolt leíró mennyiség; a dokumentum nem ad hozzá küszöbértéket vagy döntési szabályt."
+      }
+    ],
+    "notation": {
+      "𝓧": "A JSON objektumrekordjainak halmaza.",
+      "254": "A felhasználó által ellenőrzött objektumszám.",
+      "x, y": "A topológiai relációkban szereplő JSON-objektumok.",
+      "x_i": "Az 𝓧 egy tetszőleges objektuma.",
+      "R_nest": "A JSON beágyazási kapcsolata.",
+      "R_ref": "Az objektum és a hivatkozott kompatibilitási envelope közötti kapcsolat.",
+      "R": "A beágyazási és ref-kapcsolatok uniója.",
+      "≼": "A R kapcsolatok mentén való elérhetőségből képzett előrendezés.",
+      "τ": "A választott Alexandrov-topológia, vagyis a nyílt részhalmazok családja.",
+      "U": "Az 𝓧 egy részhalmaza.",
+      "⊆": "Részhalmaz-reláció.",
+      "∈": "Halmazhoz tartozás.",
+      "⇒": "Logikai implikáció.",
+      "∼": "Az az ekvivalenciareláció, amely szerint két elem kölcsönösen elérhető egymásból.",
+      "C": "A kompatibilitási envelope-ok halmaza.",
+      "c": "Egy tetszőleges kompatibilitási envelope.",
+      "≼_C": "Az envelope-ok közötti, a felhasználó által feltételezett rendezés.",
+      "⊤_C": "A legnagyobb envelope; a felhasználó szerint LEADERSHIP_INTEL_META.",
+      "s": "Egy lehetséges, de nem igazolt legkisebb envelope.",
+      "w(v)": "A v ontológiai elem súlya.",
+      "Ch(v)": "A v közvetlen gyermekcsúcsainak halmaza.",
+      "u": "A v egyik közvetlen gyermeke.",
+      "Σ": "Összegzés.",
+      "p(v)": "A v domain normalizált priorja.",
+      "D_prior": "A priorral rendelkező domainek halmaza.",
+      "q": "A bizonyítékminőség-vektor.",
+      "SR": "Source Reliability, forrásmegbízhatóság.",
+      "IC": "Information Completeness, információteljesség.",
+      "CD": "Corroboration Density, megerősítési sűrűség.",
+      "MR": "Manipulation Resistance, manipulációval szembeni ellenállás.",
+      "≤": "Kisebb vagy egyenlő reláció.",
+      "E": "Az elemzési vektor, illetve az információnyereség képletében a meglévő bizonyíték. A két használat külön kontextusú.",
+      "P": "A gyűjtési vektort elemzési vektorrá képező projekciós operátor.",
+      "S": "A projekciós képletben a gyűjtési vektor.",
+      "x(t)": "A dinamikus rendszer állapotvektora a t időpontban.",
+      "D(t)": "A dokumentum dinamikus állapotvektorában szereplő D komponens.",
+      "S(t)": "A dokumentum dinamikus állapotvektorában szereplő S komponens.",
+      "T(t)": "A dokumentum dinamikus állapotvektorában szereplő T komponens.",
+      "C(t)": "A dokumentum dinamikus állapotvektorában szereplő C komponens; nem azonos az envelope-ok C halmazával.",
+      "A₁,…,A₁₂": "A dinamikus állapotvektor további tizenkét komponense.",
+      "t": "Diszkrét időindex.",
+      "v(t)": "A dokumentum eredeti pályajelölése; nem azonos a súlyképlet v csúcsjelölésével.",
+      "r": "Egy választható időfelbontás vagy elemzési felbontás.",
+      "IG(r)": "A javasolt információnyereség az r felbontás mellett.",
+      "H": "Feltételes entrópia, a bizonytalanság mértéke.",
+      "Z": "A vizsgált változó vagy elemzési állapot.",
+      "Y_r": "Az r felbontás mellett kapott megfigyelés.",
+      "𝔼": "Várható érték operátora.",
+      "C_r": "Az r felbontás költsége; pozitívnak kell lennie a hányadoshoz.",
+      "ρ(r)": "A javasolt információnyereség/költség arány.",
+      "ℛ": "A megengedett felbontások halmaza.",
+      "argmax": "Azt az argumentumot választja ki, amelynél a megadott függvény a legnagyobb.",
+      "r_opt": "A javasolt célfüggvény szerint kiválasztott felbontás.",
+      "k": "Az alternatív forgatókönyv indexe.",
+      "f": "Az alternatív pályákhoz javasolt, de a dokumentumban nem definiált állapotátmeneti függvény.",
+      "u_t^(k)": "A k-adik alternatív forgatókönyv t időpontbeli bemenete vagy feltételezése.",
+      "ε_t": "Az alternatív pályamodell külső vagy véletlen hatása.",
+      "θ": "Az állapotátmeneti függvény ismeretlen vagy megadandó paraméterei.",
+      "x_t^(k)": "A k-adik forgatókönyv állapota a t időpontban.",
+      "x_t^(0)": "Az alap-pálya állapota a t időpontban.",
+      "Δx_t^(k)": "Az alternatív és az alap-pálya állapotkülönbsége.",
+      "L_k": "A pályakülönbség javasolt összesített mértéke.",
+      "T": "A pálya összesítéséhez használt időlépések száma.",
+      "||·||": "Vektornorma.",
+      "Δt": "Az időlépések közötti időtartam; a differenciaközelítésekben pozitív.",
+      "a_t": "A gyorsulás vagy második időbeli differencia vektora.",
+      "κ_t": "A pálya görbületének javasolt diszkrét közelítése.",
+      "·": "Vektorok skalárszorzata.",
+      "sqrt": "Négyzetgyök.",
+      "max(0,z)": "A 0 és z közül a nagyobb érték.",
+      "ε_c": "Pozitív kis konstans, amely a görbületképletben elkerüli a nullával osztást.",
+      "Δκ_t": "A görbület egymást követő időlépések közötti változása."
+    },
+    "not_claimed": [
+      "A teljes JSON minden objektuma súlyozott ontológiai csúcs.",
+      "A ref-kapcsolatok körmentessége már ellenőrzött.",
+      "A sandbox valamelyike bizonyítottan a legkisebb envelope.",
+      "Az információsűrűség, a pályaszimuláció vagy a görbületugrás képletei szerepelnek szó szerint a dokumentumban.",
+      "A pályakülönbség önmagában oksági hatást bizonyít."
+    ]
+  },
+  "change_log": [
+    "A forrás matematikai és numerikus ágait egyesítette a korábbi értelmezés képleteivel.",
+    "A 4D/7D kockát, a 12 metrikát, az időmodellt, a projekciót, a feedback loopot, a mátrix- és blokk-invariánsokat felvette a matematikai katalógusba.",
+    "Különválasztotta a forrásban explicit szabályokat, a forrásadatokból levezetett és ellenőrzött állításokat, valamint a javasolt formalizálásokat.",
+    "A forrásban nem definiált operátorokat és algoritmusokat nem pótolta kitalált definícióval; azokat unresolved_source_definitions alatt rögzítette.",
+    "Beágyazta a teljes eredeti JSON-t a forráslefedettség és visszakereshetőség biztosítására."
+  ]
+}

@@ -1,0 +1,93 @@
+@ The evidence|What happens to the number when something finally arrives from the world?
+# Signal, evidence, inference
+F: The path of data runs from signal to evidence to inference (SIGNAL → EVIDENCE → INFERENCE). The philosophy of the system is analysis first; collection is an interface, not the core.
+
+There are three words here, and a gate belongs between each pair.
+
+A **signal** is anything that comes in: a news item, a measurement, a phone call, a ship that isn't there. There is no end of signals. **Evidence** is a signal that somebody has tied to a question and said how much it is worth. An **inference** is what we claim on the strength of the evidence, and what we are prepared to be wrong about.
+
+!lanc|The path of data and its two gates. The feedback carries a new question to collection, not an order.
+
+E: At the first gate we ask which of our questions this signal answers. If none, the signal is kept, but it does not become evidence.
+E: At the second gate we ask which two explanations it tells apart. If every explanation would have predicted it equally well, the evidence may be true, but it does not help.
+
+The second gate is Heuer's most important idea. He called it diagnostic value and explained it with a fever. A high temperature is worth a great deal if the question is whether someone is ill, and very little if the question is which illness they have. Many of the facts in an analyst's work are fevers of this kind. They are accurate, they have been checked, and they settle nothing.
+
+I: The source never spells out the fourth letter of its feedback loop, the R. The file says only that the loop leads back into the retasking of collection. The mathematical audit reads it as response, and so do we: the inference gives rise to a new question, and the question goes back to collection.
+
+# Four dimensions, never one
+F: The quality of evidence is a vector, not a single number. It has four dimensions, each between zero and one: source reliability (SR), information completeness (IC), corroboration density (CD) and manipulation resistance (MR).
+F: The four values may not be collapsed into one number, and may not be used for ranking.
+
+!tab_dim|The four dimensions: what each one asks, and what usually spoils it.
+
+Why forbid the collapse? Because an average hides what you need to know. Take two reports. One comes from a reliable source but is incomplete and confirmed by nobody. The other is complete and confirmed ten times over, only all ten confirmations came out of the same factory. On average they are equal. In reality the first needs filling in and the second needs tracing to its origin. Different things have to be done about them, so they are different information.
+
+The two-character grading used in NATO countries, the Admiralty code, gives the source a letter and the content a separate number for the same reason, and requires each to be judged independently of the other. The 289X adds two more dimensions, and they belong to our own time. Corroboration density asks how many truly independent pairs of eyes saw the same thing. Manipulation resistance asks what it would cost to fake.
+
+I: Corroboration means independence, not a head count. Forty reposts of one statement are one source.
+E: Whoever fills in the four values gives reasons, one sentence per dimension. A number without a reason may not be entered.
+E: Unknown is not zero. If there is no basis for judging a dimension, the field reads "cannot be judged", and the gap is mentioned in the text as well.
+
+!vektor|Five items of evidence from the invented case in the next two chapters, each with its four dimensions. Synthetic data.
+
+# Updating on four tracks
+Here the source leaves its reader alone. It says that only the quality of evidence may move a prior, and it says that quality is four numbers which must not be kneaded into one. It does not say how four numbers are supposed to update a single one.
+
+Our answer is simple: they don't. We update four times.
+
+E: In every inquiry the prior starts four parallel tracks, one per dimension. Each track receives the same evidence, but weighs it only by the value of its own dimension.
+E: The result is not a number but a range: the lowest and the highest value among the four tracks. The middle of the range is not reported.
+
+The calculation is one of the oldest tools in Bayesian statistics, the Dirichlet distribution. Think of the prior as if it were K earlier observations, spread out in the proportions of the priors. Each new item of evidence gives its field M units, multiplied by its value on the dimension in question. At the end we divide by the total.
+
+%track(d, field) = [ K · prior(field) + M · Σ q(d, evidence) ] / [ K + M · Σ q(d, all evidence) ]
+
+E: The values of K and M are fixed before the inquiry begins and stated in the report. Neither may be changed afterwards.
+
+A large K is stubborn and needs a lot of evidence before it moves. A small K is flighty. Neither is wrong in itself. What is wrong is choosing K after seeing which one gives a pleasing result.
+
+F: It is forbidden to change a weight by appeal to an event.
+I: Updating the tracks does not breach this rule, because it stays inside a single inquiry. When the inquiry closes, the hundred thousand units are where they were. The weight is the constitution and the track is the case file.
+
+# The five items of evidence {lorn}
+Take an invented country, Lorn, with one large port. Containers have been piling up there for three weeks. The analyst is asked where it would be worth looking. Five fields come into question, with their priors scaled to one another: hybrid warfare 26.1, cyber defence 23.2, global trade 18.8, climate 18.8 and supply chains 13.0 per cent. K is 20 and M is 4, both fixed in advance.
+
+!tab_lorn|Lorn's five items of evidence. All data are invented.
+
+The third item is the loudest: an anonymous channel claims that a foreign power is sabotaging the port. By evening every news site has picked it up. The fifth is the quietest: customs statistics show that the pile-up began nine days before the storm.
+
+!savok|The starting share of attention (dot) and the range spanned by the four tracks after five items of evidence. Synthetic example.
+
+Hybrid warfare started highest and slid to between 17.6 and 19.8, because a single weak item supports it. Supply chains rose from 13.0 to between 17.8 and 18.4. Look at the width of the ranges as well. The one for supply chains is narrow, since the customs statistics are good on all four dimensions. The one for cyber defence is the widest, from 19.2 to 22.9. The port's statement comes from a reliable source, but hardly anything confirms it, and the four tracks take four different views of that.
+
+E: A wide range is not a fault but a task. It shows that the dimensions disagree, and that somebody must find out which one is out of line.
+
+And what if the analyst had simply counted the headlines? Forty outlets carried the anonymous claim. If each of them counts as a full item of evidence, hybrid warfare takes 84 per cent of the attention, and nobody reads the customs statistics.
+
+!negyven|The same day in two ways: on the left the range of the four tracks, on the right a bare head count. Synthetic example.
+
+At the end of the example we do not know why the port is congested. We know where to look tomorrow. That is as much as the doctrine promises.
+
+# How stubborn should you be
+The choice of K looks like a matter of taste, so it has to be shown what it does. We ran the same five items with three different values.
+
+!kappa|The range of the five fields at K = 5, 20 and 80. Synthetic example.
+
+With K at 5, hybrid warfare drops to between 10.3 and 14.4. With K at 80 it hardly stirs and stays between 23.0 and 23.9. It is the same evidence and three different reports. Showing only one of them isn't a lie, but it isn't the whole truth either.
+
+E: Every report must show, beside its result, the same result at half K and at double K. If the conclusion turns over between the two, the first sentence of the report says that the conclusion is fragile.
+E: By default K is four times the number of items of evidence expected before the inquiry. Anyone who departs from this writes down why.
+
+The factor of four is a starting point, not a law. It comes from M being four: the expected evidence, if it were flawless, would then weigh exactly as much as the prior. It is worth looking at again after the first ten closed inquiries.
+
+# What evidence may do
+F: Evidence may do three things: reshape uncertainty, narrow or widen interpretive confidence, and raise or lower the tension of a contradiction.
+F: It may not do four things: trigger an action, cross a threshold, start an optimisation, or produce a time-bound prediction.
+
+The oddest of these prohibitions is the one on thresholds. Most of today's systems run on them: when the score passes eighty, something happens. The 289X forbids this because a threshold takes decisions without anyone noticing. At seventy-nine nobody is answerable for the fact that nothing was done, and at eighty-one nobody is answerable for the fact that something was. Responsibility falls into the gap between two numbers.
+
+I: The ban applies to the allocation of attention and to judgement. It does not stop a machine from watching a technical limit, such as a full disk. It stops such a limit from passing judgement on a person or an event.
+E: If an organisation needs an alert, the alert may say "look at this". It may never say "do this".
+
+Since February 2025 the European Union's regulation on artificial intelligence has prohibited several practices that rest on scoring people or influencing them covertly. The two texts differ in kind and in force, but they point the same way: where a score decides about a human being, it is time to stop.

@@ -1,0 +1,51 @@
+* { box-sizing: border-box; }
+html { font-family: "Iowan Old Style", Palatino, Georgia, serif; color: #111; background: #fff; }
+body { margin: 0; }
+svg { display: block; width: 100%; height: auto; }
+h1, h2, h3 { font-weight: 400; hyphens: none; text-align: left; text-wrap: balance; }
+a { color: inherit; }
+strong, b { font-weight: 700; }
+table { border-collapse: collapse; width: 100%; font-family: "Avenir Next", "Helvetica Neue", Arial, sans-serif; hyphens: none; }
+th { text-align: left; font-weight: 600; vertical-align: bottom; border-bottom: 1px solid #1b1f1c; }
+td { vertical-align: top; border-bottom: 1px solid #d5dad5; }
+th, td { padding: .32em .7em .32em 0; }
+figure { margin: 0; }
+figcaption { font-family: "Avenir Next", "Helvetica Neue", Arial, sans-serif; color: #565e59; hyphens: none; text-align: left; }
+blockquote { margin: 0; }
+figcaption b { color: #111; font-weight: 600; }
+.id { font-family: "Avenir Next", "Helvetica Neue", Arial, sans-serif; font-size: .84em; hyphens: none; overflow-wrap: anywhere; }
+.m { font-family: "Avenir Next", "Helvetica Neue", Arial, sans-serif; font-weight: 700; font-size: .78em; display: inline-block; min-width: 1.55em; line-height: 1.5; text-align: center; border: 1px solid #1b1f1c; border-radius: 3px; margin-right: .45em; text-indent: 0; }
+.mF { background: #1b1f1c; color: #fff; }
+.mI { background: #cfe0f8; border-color: #cfe0f8; }
+.mK { background: #fff; }
+.no { font-family: "Avenir Next", "Helvetica Neue", Arial, sans-serif; font-size: .82em; color: #565e59; margin-right: .2em; }
+.n { text-align: right; font-variant-numeric: tabular-nums; padding-right: 0; padding-left: .7em; }
+.eq { font-family: "STIX Two Math", "Iowan Old Style", serif; hyphens: none; text-align: left; }
+.cl { list-style: none; margin: 0; padding: 0; }
+.form-l { margin: 0; }
+.hash { overflow-wrap: anywhere; font-family: Menlo, monospace; text-align: left; hyphens: none; }
+td .id { font-size: .92em; }
+.dom header { display: flex; align-items: center; }
+.dom dl { margin: 0; }
+.dom dt { font-family: "Avenir Next", "Helvetica Neue", Arial, sans-serif; font-weight: 600; hyphens: none; }
+.dom dd { margin: 0; }
+.big b { font-weight: 400; }
+.cl li { display: flex; justify-content: space-between; gap: 1em; border-bottom: 1px solid #d5dad5; }
+.cl a { text-decoration: none; }
+.toc ol { list-style: none; margin: 0; padding: 0; }
+.toc a { display: flex; text-decoration: none; }
+.form-l dt { font-family: "STIX Two Math", "Iowan Old Style", serif; text-align: left; hyphens: none; }
+.form-l dd { margin: 0; }
+.hash strong { font-family: "Avenir Next", "Helvetica Neue", Arial, sans-serif; font-weight: 600; }
+.bib p { text-align: left; hyphens: none; overflow-wrap: anywhere; }
+.ell p { text-align: left; }
+.fl span { display: block; font-family: "Avenir Next", "Helvetica Neue", Arial, sans-serif; color: #565e59; }
+.fl i { display: block; border-bottom: 1px solid #8a928d; }
+.dom header h3, .dom header p { margin: 0; }
+.form-l dt span { font-family: "Avenir Next", "Helvetica Neue", Arial, sans-serif; font-size: .74em; color: #565e59; margin-right: .8em; }
+.dom .dd { flex: none; }
+.dom .wp { font-family: "Avenir Next", "Helvetica Neue", Arial, sans-serif; }
+.toc .tl { flex: 1; }
+.toc .pg { font-variant-numeric: tabular-nums; }
+.dom .wp b { font-weight: 600; margin-right: .8em; }
+.form-l dt .m { font-size: .7em; }

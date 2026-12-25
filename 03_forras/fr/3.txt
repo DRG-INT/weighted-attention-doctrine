@@ -1,0 +1,93 @@
+@ La preuve|Qu'arrive-t-il au nombre quand enfin quelque chose nous parvient du monde ?
+# Signal, preuve, inférence
+F: Le chemin des données va du signal à la preuve, puis à l'inférence (SIGNAL → EVIDENCE → INFERENCE). La philosophie du système est la primauté de l'analyse ; la collecte est une interface, pas le noyau.
+
+Trois mots, et entre eux il faut chaque fois une porte.
+
+Le **signal**, c'est tout ce qui arrive : une nouvelle, une mesure, un appel, un navire manquant. Il y en a une infinité. La **preuve** est un signal que quelqu'un a relié à une question en disant ce qu'il vaut. L'**inférence** est ce que nous affirmons à partir des preuves, et dont nous acceptons le risque.
+
+!lanc|Le chemin des données et ses deux portes. La boucle de retour porte à la collecte une question nouvelle, pas un ordre.
+
+E: À la première porte, on demande à laquelle de nos questions ce signal répond. S'il ne répond à aucune, on le garde, mais il ne devient pas une preuve.
+E: À la seconde porte, on demande entre quelles explications il permet de trancher. Si toutes l'auraient prédit aussi bien, la preuve est peut-être vraie, mais elle n'aide pas.
+
+La seconde porte est l'idée la plus importante de Heuer. Il l'appelait valeur diagnostique et l'expliquait par la fièvre. Une forte température vaut beaucoup si l'on demande si quelqu'un est malade, et peu si l'on demande de quoi. Dans le travail de l'analyste, bon nombre de faits sont des fièvres de ce genre. Ils sont exacts, vérifiés, et ne tranchent rien.
+
+I: La source n'explicite pas la quatrième lettre de sa boucle, le R. Le fichier dit seulement que la boucle débouche sur une nouvelle orientation de la collecte. L'audit mathématique y lit une réponse, et nous aussi : l'inférence fait naître une nouvelle question, et la question retourne à la collecte.
+
+# Quatre dimensions, jamais une
+F: La qualité d'une preuve est un vecteur, non un nombre unique. Elle a quatre dimensions, comprises chacune entre zéro et un : fiabilité de la source (SR), complétude de l'information (IC), densité de corroboration (CD) et résistance à la manipulation (MR).
+F: Il est interdit de réduire les quatre valeurs à un seul nombre, et interdit de s'en servir pour classer.
+
+!tab_dim|Les quatre dimensions : ce que chacune demande, et ce qui la fausse d'ordinaire.
+
+Pourquoi interdire la réduction ? Parce que la moyenne efface ce qu'il faut savoir. Prenons deux informations. L'une vient d'une source fiable, mais elle est incomplète et personne ne la confirme. L'autre est complète et dix fois confirmée, seulement les dix confirmations sortent de la même usine. En moyenne, elles se valent. En réalité, il faut compléter la première et remonter à l'origine de la seconde. Ce qu'il y a à faire diffère, donc l'information diffère.
+
+La cotation à deux caractères des pays de l'OTAN, le code de l'Amirauté, attribue pour la même raison une lettre à la source et un chiffre distinct au contenu, et demande de les évaluer séparément. Le 289X y ajoute deux dimensions, qui sont celles de notre époque. La densité de corroboration demande combien de regards vraiment indépendants ont vu la même chose. La résistance à la manipulation demande combien coûterait un faux.
+
+I: Corroborer suppose l'indépendance, pas le nombre. Quarante reprises d'une même déclaration font une seule source.
+E: Celui qui remplit les quatre valeurs les justifie, une phrase par dimension. Un nombre sans justification n'est pas admis.
+E: Inconnu ne veut pas dire zéro. Si rien ne permet d'évaluer une dimension, on inscrit « impossible à évaluer », et cette lacune apparaît aussi dans le texte.
+
+!vektor|Les cinq preuves de l'exemple inventé des deux chapitres suivants, avec leurs quatre dimensions. Données synthétiques.
+
+# Mettre à jour sur quatre pistes
+Ici, la source abandonne son lecteur. Elle dit que seule la qualité des preuves peut faire bouger un prior, et que la qualité est faite de quatre nombres qu'on ne doit pas fondre en un seul. Elle ne dit pas comment quatre nombres peuvent en mettre à jour un.
+
+Notre réponse est simple : ils n'en mettent pas un à jour. Nous mettons à jour quatre fois.
+
+E: Dans chaque enquête, le prior ouvre quatre pistes parallèles, une par dimension. Chaque piste reçoit les mêmes preuves, mais ne les pondère que par la valeur de sa propre dimension.
+E: Le résultat n'est pas un nombre mais une plage : la plus petite et la plus grande valeur des quatre pistes. On ne communique pas le milieu de la plage.
+
+Le calcul est l'un des plus vieux outils de la statistique bayésienne, la loi de Dirichlet. Imaginons que le prior représente K observations antérieures, réparties selon les proportions des priors. Chaque nouvelle preuve apporte à son domaine M unités, multipliées par sa valeur dans la dimension considérée. À la fin, on divise par le total.
+
+%piste(d, domaine) = [ K · prior(domaine) + M · Σ q(d, preuve) ] / [ K + M · Σ q(d, toutes les preuves) ]
+
+E: Les valeurs de K et de M sont fixées avant l'enquête et indiquées dans le rapport. Aucune des deux ne peut être modifiée après coup.
+
+Un grand K est têtu : il lui faut beaucoup de preuves pour bouger. Un petit K est volage. Ni l'un ni l'autre n'est fautif en soi. La faute, c'est de choisir K après avoir vu lequel donne un résultat plaisant.
+
+F: Il est interdit de modifier un poids en invoquant un événement.
+I: La mise à jour des pistes ne viole pas cette règle, car elle reste à l'intérieur d'une seule enquête. À la fin, les cent mille unités sont là où elles étaient. Le poids est la constitution, la piste est le dossier.
+
+# Les cinq preuves {lorn}
+Prenons un pays inventé, Lorn, qui possède un seul grand port. Depuis trois semaines, les conteneurs s'y entassent. On demande à l'analyste où il vaudrait la peine de regarder. Cinq domaines entrent en ligne de compte, leurs priors étant ramenés à la même échelle : guerre hybride 26,1, cyberdéfense 23,2, commerce mondial 18,8, climat 18,8, chaînes d'approvisionnement 13,0 pour cent. K vaut 20 et M vaut 4, tous deux fixés d'avance.
+
+!tab_lorn|Les cinq preuves de Lorn. Toutes les données sont inventées.
+
+La troisième preuve est la plus bruyante : un canal anonyme affirme qu'une puissance étrangère sabote le port. Le soir même, tous les sites d'information la reprennent. La cinquième est la plus discrète : selon les statistiques douanières, l'engorgement a commencé neuf jours avant la tempête.
+
+!savok|La part d'attention initiale (point) et la plage couverte par les quatre pistes après cinq preuves. Exemple synthétique.
+
+La guerre hybride partait du plus haut et a glissé entre 17,6 et 19,8, parce qu'une seule preuve, faible, la soutient. Les chaînes d'approvisionnement sont montées de 13,0 à une valeur comprise entre 17,8 et 18,4. Regardez aussi la largeur des plages. Celle des chaînes d'approvisionnement est étroite : les statistiques douanières sont bonnes dans les quatre dimensions. Celle de la cyberdéfense est la plus large, de 19,2 à 22,9. Le communiqué du port vient d'une source fiable, mais presque rien ne le confirme, et les quatre pistes en jugent de quatre manières.
+
+E: Une plage large n'est pas une erreur, c'est une tâche. Elle montre que les dimensions ne s'accordent pas, et qu'il faut trouver laquelle s'écarte des autres.
+
+Et si l'analyste avait simplement compté les articles ? Quarante sites ont repris l'affirmation anonyme. Si chaque reprise vaut une preuve entière, la guerre hybride emporte 84 pour cent de l'attention, et personne ne lit les statistiques douanières.
+
+!negyven|La même journée de deux façons : à gauche la plage des quatre pistes, à droite le simple décompte. Exemple synthétique.
+
+À la fin de l'exemple, nous ne savons pas pourquoi le port est engorgé. Nous savons où regarder demain. La doctrine n'en promet pas plus.
+
+# Jusqu'où être têtu
+Le choix de K passe pour une affaire de goût ; il faut donc montrer ce qu'il produit. Nous avons refait le calcul des cinq mêmes preuves avec trois valeurs.
+
+!kappa|La plage des cinq domaines pour K = 5, 20 et 80. Exemple synthétique.
+
+Avec K égal à 5, la guerre hybride tombe entre 10,3 et 14,4. Avec 80, elle bouge à peine et reste entre 23,0 et 23,9. Mêmes preuves, trois rapports différents. N'en montrer qu'un, ce n'est pas mentir, mais ce n'est pas non plus dire toute la vérité.
+
+E: Tout rapport montre, à côté de son résultat, ce qu'il devient avec la moitié et avec le double de K. Si la conclusion se renverse entre les deux, la première phrase du rapport dit que la conclusion est fragile.
+E: Par défaut, K vaut quatre fois le nombre de preuves attendues avant l'enquête. Qui s'en écarte écrit pourquoi.
+
+Le facteur quatre est un point de départ, pas une loi. Il vient de ce que M vaut quatre : les preuves attendues, si elles étaient parfaites, pèseraient ainsi exactement autant que le prior. Il sera bon de le réexaminer après les dix premières enquêtes closes.
+
+# Ce que la preuve peut faire
+F: La preuve peut faire trois choses : remodeler l'incertitude, resserrer ou élargir la confiance dans l'interprétation, augmenter ou diminuer la tension d'une contradiction.
+F: Elle ne peut pas en faire quatre : déclencher une action, franchir un seuil, lancer une optimisation, produire une prédiction datée.
+
+De toutes ces interdictions, celle du seuil est la plus inhabituelle. La plupart des systèmes d'aujourd'hui fonctionnent par seuils : quand le score dépasse quatre-vingts, quelque chose se passe. Le 289X l'interdit parce que le seuil décide sans qu'on s'en aperçoive. À soixante-dix-neuf, personne ne répond de ce que rien n'a été fait ; à quatre-vingt-un, personne ne répond de ce qui l'a été. La responsabilité disparaît entre deux nombres.
+
+I: L'interdiction vise la répartition de l'attention et le jugement. Elle n'empêche pas une machine de surveiller une limite technique, un disque plein par exemple. Elle empêche cette limite de juger une personne ou un événement.
+E: Si une organisation a besoin d'une alerte, l'alerte peut dire « regardez ». Elle ne dit jamais « faites ».
+
+Depuis février 2025, le règlement de l'Union européenne sur l'intelligence artificielle interdit plusieurs pratiques fondées sur la notation des personnes ou sur leur manipulation cachée. Les deux textes n'ont ni la même nature ni la même force. Ils vont pourtant dans le même sens : là où un score décide d'un être humain, il faut s'arrêter.

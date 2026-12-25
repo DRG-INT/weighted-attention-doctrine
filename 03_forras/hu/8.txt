@@ -1,0 +1,78 @@
+@ Mellékletek|Táblázatok, űrlapok és minden, amit ellenőrizni lehet.
+# A melléklet: a súlyok teljes táblája
+A forrás sorrendjében. A prior a súly osztva százezerrel; mind a harminckilenc sort újraszámoltuk.
+!tab_sulyok
+A tíz levél közül hat a fenyegetéselemzésé, négy a gráfelemzésé. Priorjuk nincs, csak súlyuk.
+!tab_levelek
+A fizikai táblázat külön rendszer: tízezer egységre normált, és az előzővel nem vethető össze.
+!tab_fizika
+# B melléklet: a szabályok jegyzéke
+A forrás szabályai egy helyen, a mező nevével. Aki csak egy oldalt fénymásol ki ebből a könyvből, ezt másolja.
+T: Mező a forrásban|Mit mond
+T: explicit_exclusions|Nincs fenyegetésrangsor, nincs fontossági sorrend, nincs ajánlás, nincs rendszerintegráció, nincs előrejelzés.
+T: evidence_quality_model|A minőség vektor. Összevonni és rangsorolni tilos.
+T: allowed_effects|A bizonyíték átformálhatja a bizonytalanságot, szűkítheti vagy tágíthatja az értelmezés bizalmát, és mozgathatja az ellentmondás feszültségét.
+T: forbidden_effects|Nem válthat ki cselekvést, küszöböt, optimalizálást vagy időhöz kötött előrejelzést.
+T: contradiction_handling|Feloldatlan ellentmondás megengedett. Kényszeríteni a feloldását tilos.
+T: confidence_expression|Megengedett: alacsony, közepes, magas; széles, szűk; szilárd, törékeny.
+T: forbidden_forms|Tilos: eseményvalószínűség százalékban, kockázati pontszám, időhöz kötött előrejelzés, cselekvési rangsor.
+T: stability_rules|Szabad: terület hozzáadása, szinonimák összevonása, levelek felosztása. Tilos: eseményre vagy politikára hivatkozó átsúlyozás, műveleti hozzárendelés.
+T: reweighting_requires|Új változat, teljes különbségjegyzék, írásos indoklás.
+T: cross_layer_rules|Súlytípusok nem keverhetők. Nincs vetítés lefelé, nincs tekintély felfelé, nincs levezetett döntés, nincs hallgatólagos priorátalakítás.
+T: compactibility_invariants|Nincs önfelügyelet, egyetlen gyökér van, borítékot szabad szöveggel megadni tilos.
+T: meta_supervision_extension|A felügyelet értelmez, közvetlen parancsot nem ad, és nyomot hagy.
+T: freeze|Fagyasztás: kész feladat, lezárt felülvizsgálat, műveleti nyomás vagy az átértelmezés veszélye esetén.
+T: handoff_rules|Átadható: fagyasztott fájl, módszertan, leállítási szabályok, napló. Nem adható át: értelmezési és frissítési jog, beleértett ajánlás, műveleti származék.
+T: auditability|Minden változás naplózandó. Néma változtatás tilos.
+# C melléklet: a borítékok
+!tab_boritek
+A felügyelet mind a hét borítéknál a LEADERSHIP_INTEL_META-hoz fut be, annál is, amelyik maga a LEADERSHIP_INTEL_META. A fokozatot a forrás nem magyarázza.
+# D melléklet: a forrás ellentmondásai
+Tizenhat bejegyzés. Mindegyiknél megadjuk a két állítást és azt, hogyan kezeli a könyv. Állapotuk a forrásban feloldatlan.
+D: Futó réteg és tilalmak ~ A beépített réteg a GOD_MODE-ra hivatkozik, abszolút jogosultsággal. ~ Ugyanennek a rétegnek az összefoglalója csak elemzést enged. ~ A szigorúbb érvényes. A GOD_MODE nem használható.
+D: Előrejelzés ~ Az előrejelzés kizárva. ~ Van prediktív pályákat számoló modul, korai figyelmeztetéssel. ~ A pálya a saját állapotunké. Jövőbe nem hosszabbítható.
+D: Optimalizálás ~ A bizonyíték nem indíthat optimalizálást. ~ A feladatkiosztás az információnyereség és a költség hányadosát növeli. ~ Kérdést szabad rangsorolni, a világot nem.
+D: Ajánlás ~ Ajánlás kizárva. ~ Két boríték előíró kimenetet enged. ~ E doktrína alatt az ajánlás ott is tilos.
+D: Műveleti jelleg ~ A rendszer csak elemzési célú. ~ Az identity mezőben a non_operational értéke hamis. ~ Címkehibának tekintjük, javításra jelöljük.
+D: Önfelügyelet ~ Önfelügyelet tilos. ~ A LEADERSHIP_INTEL_META önmagát felügyeli. ~ Rendszeren kívüli, megnevezett felügyelő.
+D: Skalár a sémában ~ A minőség négy szám. ~ A séma bizonyítékrekordjában egyetlen megbízhatósági szám van. ~ Csak SR-ként értelmezhető, a többi a jellemzősíkra kerül.
+D: Bizalmi rekesz ~ Összevont pontszám tilos. ~ A tárban egyetlen bizalmi tengely van. ~ A rekesz szót tárol, nem számot.
+D: Időtengely ~ Az idő emelése két tengelyt ad: léptéket és vödröt. ~ A hétdimenziós tárban csak idővödör van. ~ A lépték a vödör azonosítójába kerül.
+D: Dimenziók száma ~ A kísérőirat 9D-t és HFT-t említ. ~ A fájl 7D-s, HFT nélkül. ~ A fájl a hiteles.
+D: Név ~ A fájl neve 289X. ~ A kiadási név 257X, a séma csomagneve 288X. ~ Javításra jelölve. A súlyok egyeznek.
+D: Célszámok ~ Legalább 40 kategória, 350 terület, 2500 levél. ~ A bővített névjegyzékben 17 és 25, a súlyozott táblában 6, 39 és 10. ~ A célszám terv, nem tény.
+D: Aláírás ~ A csomag Ed25519 aláírást ígér. ~ A mező 32 bájt, és a jegyzék lenyomatának lenyomata. ~ Eredetet nem igazol. Más csatorna kell.
+D: Feltörhetetlenség ~ A kísérőlap feltörhetetlen kulcsokat említ. ~ A szabvány szerint biztonságosnak tartják. ~ A szó nem használható.
+D: A vetítés ~ A fájl hivatkozik az evidence_projection_P_v1 leírásra. ~ Ilyen leírás nincs benne. ~ Kézi indoklás minden bizonyítékhoz.
+D: Számformátum ~ A tár float16 formátumú. ~ A 100 000-es összeg e formátumban túlcsordul. ~ Összegezni egész számokkal kell.
+# E melléklet: leszármazás és lenyomatok
+A 289X nem a semmiből lett. A kötetek vizsgálatakor hat korábbi változatot találtunk; itt egymás mellé tesszük a súlyaikat.
+!leszarmazas|A változatok és a figyelem nevezője. A 257X súlytáblája azonos a 289X-ével.
+T: Változat|Mit találtunk
+T: CAGD 3.3|156 súly. A fájl záró vesszői miatt szabályos JSON-ként nem olvasható be.
+T: UWICAGD2 2.1.2|28 kategória, 321 100 egység, 190 prior.
+T: 250X HU, 256X, 266X|29 kategória, 333 100 egység. Két külön priortábla, 190 és 39 sorral, mindkettő összege 1. A 266X-ben az első nevezője még a régi 321 100.
+T: 257X|39 terület. Mind a 39 súly azonos a 289X-ével.
+T: 289X|6 kategória, 39 terület, 10 levél, 100 000 egység.
+A 289X fájljainak SHA-256 lenyomatai, a könyv készítésekor újraszámolva:
+!lenyomatok
+# F melléklet: a képletek
+A matematikai audit képletei. A jogállás betűje a könyv jele: F, amit a forrás állít vagy ami belőle közvetlenül ellenőrizhető; É, ami a forrás mezőinek matematikai alakja; K, ami javaslat vagy feltevés. A sorszámok az auditéi.
+!kepletek
+# G melléklet: háromnyelvű szótár
+!szotar
+# H melléklet: űrlapok
+Fénymásolásra. Mindegyik elfér egy lapon, és egyik sem kér olyat, amit a doktrína tilt.
+!urlap1
+!urlap2
+!urlap3
+!urlap4
+# I melléklet: irodalom
+Minden tétel mellett áll, hogyan használtuk. *Megnyitva*: a könyv készítésekor elolvastuk a megadott helyen vagy archivált másolatban. *Helyi példány*: a szerző gépén lévő kiadásból. *Ismeretből*: nem nyitottuk meg, általánosan ismert munkaként hivatkozunk rá. Ez utóbbiakat idézés előtt ellenőrizd.
+!irodalom
+# J melléklet: hogyan készült
+A könyv alapja a 289X fájl, amelyet csak olvastunk, és nem változtattunk meg. Mellé a szerző archívumának korábbi változatait és a 2026. októberi matematikai auditot használtuk.
+Az internetes forrásokat az lwdbg nevű hibakereső eszközzel, LibreWolf böngészőben nyitottuk meg. Ez azért fontos, mert az eszköz naplózza, mi érkezett meg és mikor. Három oldal közvetlenül nem volt elérhető; ezeknek archivált másolatát olvastuk.
+Az ábrákat és a borítót Python-program rajzolta, külső könyvtár nélkül, a forrásfájl számaiból. Ahol az adat kitalált, azt az ábra maga is kiírja. A programok a könyv mappájában vannak, bárki újra lefuttathatja őket.
+A szöveget Claude, az Anthropic nyelvi modellje írta a szerző megbízásából és forrásaiból, magyarul, angolul és franciául. Anyanyelvi lektor és szakmai bíráló még nem látta. A saját szabályunk szerint tehát: közepes bizalom, széles bizonytalanság, és a K jelű cikkek törékenyek, amíg valaki ki nem próbálja őket.
+A csomag titkos kulcsokat tartalmazó mappáját nem nyitottuk meg.

@@ -1,0 +1,78 @@
+@ Annexes|Des tableaux, des formulaires, et tout ce qui peut se vérifier.
+# Annexe A : le tableau complet des poids
+Dans l'ordre de la source. Le prior est le poids divisé par cent mille ; nous avons recalculé les trente-neuf lignes.
+!tab_sulyok
+Des dix feuilles, six appartiennent au renseignement sur les cybermenaces et quatre à l'analyse de graphes. Elles ont un poids, mais pas de prior.
+!tab_levelek
+Le tableau de physique est un système à part, normalisé à dix mille unités, et ne se compare pas au précédent.
+!tab_fizika
+# Annexe B : le registre des règles
+Les règles de la source en un seul endroit, avec le nom du champ. Si vous ne photocopiez qu'une page de ce livre, prenez celle-ci.
+T: Champ dans la source|Ce qu'il dit
+T: explicit_exclusions|Pas de classement des menaces, pas de priorités, pas de recommandations, pas d'intégration de systèmes, pas de prévision.
+T: evidence_quality_model|La qualité est un vecteur. Interdit de la réduire ou de s'en servir pour classer.
+T: allowed_effects|La preuve peut remodeler l'incertitude, resserrer ou élargir la confiance dans l'interprétation, et faire varier la tension d'une contradiction.
+T: forbidden_effects|Elle ne peut déclencher ni action, ni seuil, ni optimisation, ni prédiction datée.
+T: contradiction_handling|Une contradiction non résolue est permise. Il est interdit d'en forcer la résolution.
+T: confidence_expression|Permis : faible, moyenne, élevée ; large, étroite ; stable, fragile.
+T: forbidden_forms|Interdits : probabilité d'un événement en pourcentage, score de risque, prévision datée, classement en vue de l'action.
+T: stability_rules|Permis : ajouter un domaine, fusionner des synonymes, diviser des feuilles. Interdits : repondération événementielle ou politique, affectation opérationnelle.
+T: reweighting_requires|Une nouvelle version, la liste complète des différences, une justification écrite.
+T: cross_layer_rules|Pas de mélange de types de poids, pas de projection vers le bas, pas d'autorité vers le haut, pas de décision dérivée, pas de conversion tacite des priors.
+T: compactibility_invariants|Pas d'autosupervision, une racine unique, pas d'enveloppe désignée en texte libre.
+T: meta_supervision_extension|La supervision interprète, ne donne pas d'ordre direct et laisse une trace.
+T: freeze|Gel en cas de tâche achevée, d'examen terminé, de pression opérationnelle ou de risque de réinterprétation.
+T: handoff_rules|Transmissibles : fichier gelé, méthodologie, règles d'arrêt, journal. Non transmissibles : droits d'interprétation et de mise à jour, recommandation sous-entendue, dérivé opérationnel.
+T: auditability|Tout changement est consigné. Les changements silencieux sont interdits.
+# Annexe C : les enveloppes
+!tab_boritek
+La supervision des sept enveloppes aboutit à LEADERSHIP_INTEL_META, y compris celle de LEADERSHIP_INTEL_META. La source n'explique pas les échelons.
+# Annexe D : les contradictions de la source
+Seize entrées. Pour chacune, nous donnons les deux énoncés et la façon dont ce livre les traite. Dans la source, leur état est « non résolue ».
+D: Couche active et interdictions ~ La couche intégrée renvoie à GOD_MODE, avec une autorisation absolue. ~ Le résumé de la même couche n'admet que l'analyse. ~ La règle la plus stricte s'applique. GOD_MODE ne peut pas être utilisé.
+D: Prévision ~ La prévision est exclue. ~ Un module calcule des trajectoires prédictives, avec alerte précoce. ~ La trajectoire est celle de notre propre état. Elle ne se prolonge pas dans l'avenir.
+D: Optimisation ~ La preuve ne peut pas lancer d'optimisation. ~ L'attribution des tâches maximise le rapport entre gain d'information et coût. ~ On peut classer les questions, pas le monde.
+D: Recommandation ~ La recommandation est exclue. ~ Deux enveloppes admettent une sortie prescriptive. ~ Sous cette doctrine, la recommandation y est interdite aussi.
+D: Caractère opérationnel ~ Le système est purement analytique. ~ Dans le champ identity, non_operational vaut faux. ~ Traité comme une erreur d'étiquette, à corriger.
+D: Autosupervision ~ L'autosupervision est interdite. ~ LEADERSHIP_INTEL_META se supervise elle-même. ~ Un superviseur désigné, hors du système.
+D: Un scalaire dans le schéma ~ La qualité tient en quatre nombres. ~ La fiche de preuve du schéma n'a qu'un nombre de fiabilité. ~ Il ne peut se lire que comme SR ; les autres vont sur le plan de caractéristiques.
+D: Case de confiance ~ Le score agrégé est interdit. ~ L'entrepôt n'a qu'un axe de confiance. ~ La case contient un mot, pas un nombre.
+D: Axe du temps ~ Le relèvement du temps donne deux axes, l'échelle et la tranche. ~ L'entrepôt à sept dimensions n'a que la tranche. ~ L'échelle entre dans l'identifiant de la tranche.
+D: Nombre de dimensions ~ La notice parle de 9D et de HFT. ~ Le fichier est en 7D, sans HFT. ~ C'est le fichier qui fait foi.
+D: Nom ~ Le fichier s'appelle 289X. ~ Le nom de publication est 257X, celui du paquet dans le schéma 288X. ~ À corriger. Les poids concordent.
+D: Objectifs chiffrés ~ Au moins 40 catégories, 350 domaines, 2500 feuilles. ~ Le registre étendu en compte 17 et 25, le tableau pondéré 6, 39 et 10. ~ L'objectif est un plan, pas un fait.
+D: Signature ~ Le paquet promet une signature Ed25519. ~ Le champ compte 32 octets, et c'est l'empreinte de l'empreinte du manifeste. ~ Elle ne prouve pas l'origine. Il faut un autre canal.
+D: Incassable ~ La notice parle de clés incassables. ~ Selon la norme, on les croit sûres. ~ Le mot ne peut pas être employé.
+D: La projection ~ Le fichier renvoie à une description nommée evidence_projection_P_v1. ~ Il ne contient aucune description de ce nom. ~ Une justification à la main pour chaque preuve.
+D: Format numérique ~ L'entrepôt est en float16. ~ Le total de 100 000 déborde dans ce format. ~ Additionner en nombres entiers.
+# Annexe E : filiation et empreintes
+Le 289X n'est pas né de rien. En examinant les volumes, nous avons trouvé six versions antérieures, dont voici les poids côte à côte.
+!leszarmazas|Les versions et le dénominateur de l'attention. Le tableau de poids du 257X est identique à celui du 289X.
+T: Version|Ce que nous avons trouvé
+T: CAGD 3.3|156 poids. À cause de virgules finales, le fichier ne se lit pas comme du JSON valide.
+T: UWICAGD2 2.1.2|28 catégories, 321 100 unités, 190 priors.
+T: 250X HU, 256X, 266X|29 catégories, 333 100 unités. Deux tableaux de priors distincts, de 190 et 39 lignes, de somme 1 l'un et l'autre. Dans le 266X, le premier garde l'ancien dénominateur de 321 100.
+T: 257X|39 domaines. Les 39 poids sont identiques à ceux du 289X.
+T: 289X|6 catégories, 39 domaines, 10 feuilles, 100 000 unités.
+Empreintes SHA-256 des fichiers du 289X, recalculées pendant la préparation de ce livre :
+!lenyomatok
+# Annexe F : les formules
+Les formules de l'audit mathématique. La lettre indique leur statut selon les signes de ce livre : S pour ce que la source affirme ou qui s'y vérifie directement ; I pour la forme mathématique de champs de la source ; E pour les propositions et les hypothèses. Les numéros sont ceux de l'audit.
+!kepletek
+# Annexe G : glossaire en trois langues
+!szotar
+# Annexe H : formulaires
+À photocopier. Chacun tient sur une page, et aucun ne demande ce que la doctrine interdit.
+!urlap1
+!urlap2
+!urlap3
+!urlap4
+# Annexe I : bibliographie
+À côté de chaque titre, nous disons comment nous l'avons utilisé. *Ouvert* : lu pendant la préparation de ce livre, à l'adresse indiquée ou en copie archivée. *Copie locale* : d'après une édition présente sur l'ordinateur de l'auteur. *De mémoire* : non ouvert, cité comme ouvrage généralement connu. Vérifiez ces derniers avant de les citer.
+!irodalom
+# Annexe J : comment ce livre a été fait
+Ce livre repose sur le fichier 289X, que nous avons seulement lu, sans le modifier. Nous avons aussi utilisé les versions antérieures des archives de l'auteur et l'audit mathématique d'octobre 2026.
+Les sources en ligne ont été ouvertes dans le navigateur LibreWolf au moyen d'un outil de débogage nommé lwdbg. Cela compte, car l'outil consigne ce qui est arrivé et quand. Trois sites n'étaient pas accessibles directement ; nous en avons lu des copies archivées.
+Les illustrations et la couverture ont été dessinées par un programme Python, sans bibliothèque externe, à partir des nombres du fichier source. Là où les données sont inventées, la figure le dit elle-même. Les programmes se trouvent dans le dossier du livre, et chacun peut les relancer.
+Le texte a été écrit par Claude, le modèle de langage d'Anthropic, à la demande de l'auteur et d'après ses sources, en hongrois, en anglais et en français. Aucun correcteur de langue maternelle ni aucun spécialiste ne l'a encore relu. Selon notre propre règle, donc : confiance moyenne, incertitude large, et les articles marqués E restent fragiles tant que personne ne les a essayés.
+Nous n'avons pas ouvert le dossier du paquet qui contient les clés privées.

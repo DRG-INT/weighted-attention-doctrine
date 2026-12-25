@@ -1,0 +1,82 @@
+@ A gyakorlat|Hogyan néz ki mindez kedden délelőtt?
+# Tizenkét lépés
+Egy vizsgálat menete, az elejétől a lezárásig. Papíron is végig lehet csinálni.
+
+!munkamenet|A tizenkét lépés és a négy pont, ahol a munka megállhat.
+
+K: **1. A kérdés.** Írd le egy mondatban, kérdőjellel. Ha két mondat kell, két vizsgálat.
+K: **2. A boríték.** Nevezd meg, melyikben dolgozol. Ha nem tudod, a NATO_SANDBOX.
+K: **3. A területek.** Válassz hármat-hetet a harminckilencből, és írd mellé, miért. Legalább egy legyen olyan, amelyre a megrendelő nem gondolt.
+K: **4. K és M.** Rögzítsd, dátummal.
+K: **5. A magyarázatok.** Kettő-négy, mindegyiknek gazdája van.
+K: **6. A bizonyítékok.** Mindegyikhez négy érték és négy mondat.
+K: **7. A sávok.** Számold ki a tartományokat, K felével és kétszeresével is.
+K: **8. Az ellentmondások.** Írd be a könyvbe, típussal és felelőssel.
+K: **9. A próba.** Hagyd el a legerősebb bizonyítékot, és számolj újra.
+K: **10. A mondat.** Megállapítás, három jelző, és hogy mi változtatná meg.
+K: **11. Az ellenvélemény.** A megnevezett ellenző leírja a legerősebb cáfolatát, és ez a jelentéssel együtt megy.
+K: **12. A zárás.** Pillanatkép, lenyomat, és egy dátum, amikor újra megnézitek.
+
+Az első vizsgálat ezzel a menettel lassabb lesz, mint nélküle. A gyorsulás a negyedik lépésnél és a nyolcadiknál jön: nem kell újra meg újra megvitatni, mit is számoltunk, és nem kell emlékezni arra, mi nem stimmelt.
+
+# Lorn, tizenkét lépésben
+Térjünk vissza a kikötőbe, és csináljuk végig. Az ország, az adatok és a szereplők kitaláltak.
+
+**A kérdés.** Miért torlódnak három hete a konténerek Lorn kikötőjében? **A boríték:** NATO_SANDBOX. **A területek:** a kikötő vezetése kibertámadást gyanított, a minisztérium szabotázst. Az elemző hozzávette a kereskedelmet, az éghajlatot és az ellátási láncot. Az ellátási lánc az a terület, amelyre a megrendelő nem gondolt. **K és M:** öt bizonyítékra számítanak, ezért K 20, M 4.
+
+**A magyarázatok.** Az első: a daruk szoftverhibája. A második: a vihar. A harmadik: szándékos szabotázs. A negyedik: a hajók átirányítása miatt már korábban felborult a rend. Mindegyiknek jutott gazda; a szabotázsé az az elemző lett, aki a legkevésbé hitt benne.
+
+**A bizonyítékok és a sávok** már ismerősek (lásd: [[lorn]]. fejezet). A hibrid hadviselés 17,6 és 19,8 közé esett, az ellátási lánc 17,8 és 18,4 közé emelkedett, az éghajlat 22,1 és 24,2 között áll.
+
+**Az ellentmondás.** Itt fordul meg a történet. Az éghajlat sávja a legmagasabb, mert a viharról kitűnő adatok vannak. A vámstatisztika szerint viszont a torlódás kilenc nappal korábban kezdődött. A vihar tehát jól bizonyított, és mégsem lehet az első ok. Ez elbeszélés a szerkezettel szemben: C-01-es bejegyzés, állapota feloldatlan.
+
+Érdemes itt megállni egy percre. A sávok a figyelmet osztják el, nem az igazságot. A legmagasabb sáv azt jelenti, hogy erről tudunk a legtöbbet. Azt, hogy ez az oka, nem jelenti. Aki a sávot válasznak olvassa, Lornban a viharra fogta volna.
+
+**A próba.** Ha elhagyjuk a vámstatisztikát, az időbeli ellentmondás is eltűnik, és a vihar marad a legkézenfekvőbb magyarázat. A megállapítás tehát törékeny.
+
+**A mondat.** „A torlódás feltehetően a vihar előtt kezdődött, és a vihar súlyosbította. Közepes bizalom, széles bizonytalanság, törékeny értelmezés. Megváltoztatná, ha a vámstatisztika a rögzítés napját mutatná a kirakodásé helyett. Szabotázsra egyetlen, gyenge minőségű forrás utal; nem zárjuk ki, és figyeljük.”
+
+**Az ellenvélemény.** A megnevezett ellenző szerint a daruk hibája is kezdődhetett kilenc nappal a vihar előtt, csak senki sem jelentette. Kéri a karbantartási naplót. Jó kérés, mert két magyarázatot választ el egymástól: ha a napló tiszta, a szoftverhiba gyengül, ha nem, a vihar elveszti a főszerepet.
+
+**A zárás.** Pillanatkép, lenyomat, és újranézés tizennégy nap múlva. Hogy mi okozta végül a torlódást, azt nem áruljuk el. A valóságban sem árulja el senki a jelentés napján.
+
+# Hol törik el a forrás {tores}
+Egy tisztességes doktrína elmondja, hol gyenge. A könyv készítésekor tizenhat helyet találtunk, ahol a 289X önmagának vagy a kísérőiratainak ellentmond. A teljes lista a D mellékletben van. Itt a négy legfontosabb.
+
+**A felügyelő önmagát felügyeli.** A szabály szerint tilos az önfelügyelet, és kell egy gyökér. A legfelső boríték, a LEADERSHIP_INTEL_META, a felügyeletét önmagára ruházza át. Ezt a gépben nem lehet megoldani, mert mindig lesz egy legfelső szint.
+
+K: A legfelső boríték felügyelője a rendszeren kívül áll: névvel megnevezett ember vagy testület, aki a rendszertől nem kap sem utasítást, sem fizetést, és akinek joga van a fagyasztáshoz.
+
+**A futó réteg a legtágabb jogot kéri.** Erről külön fejezet szól ([[god]].).
+
+**A terv nagyobb, mint a ház.** A forrás legalább 40 kategóriát, 350 területet és 2500 levelet tűz ki célul. A bővített névjegyzékben 17 kategória és 25 terület van, súly nélkül; a súlyozott táblában 6 és 39, valamint 10 levél. A különbség nem szégyen, de aki a célszámot kész tényként idézi, hibát követ el.
+
+I: A bővített névjegyzéknek nincs súlya, ezért priorja sincs. Amíg nincs, e területek neve használható címkének, de figyelmet nem kaphatnak.
+
+**Nincs leírva, honnan jöttek a súlyok.** Ez a legnagyobb hiány. A naplóból tudjuk, mit változtattak, de azt nem, miért 6200 az egyik és 3800 a másik. A priorok így egy szerkesztő tapasztalatát hordozzák, név és módszer nélkül.
+
+K: A következő változathoz mellékelni kell a súlyok eredetét: kik adták, milyen kérdésre, egymástól függetlenül vagy együtt, és mekkora volt köztük az eltérés. Amíg ez hiányzik, a súlyokat kiinduló javaslatnak kell nevezni.
+
+# Hogyan lehet mindezzel visszaélni
+Minden eszköz leírja a visszaélés módját is, ha elég figyelmesen olvassák. Jobb, ha mi írjuk le.
+
+**A céllista.** Valaki sorba rakja a területeket, majd a területekhez csoportokat, a csoportokhoz neveket rendel. Az első lépés tilos rangsor, a második tilos műveleti hozzárendelés, a harmadik emberek sérelme. *Mit tegyél: fagyaszd be.*
+
+**A páncél.** A jelentés tele van számokkal és sávokkal, és ettől senki sem mer kérdezni. *Mit tegyél: kérd el a legerősebb bizonyítékot, papíron, egy mondatban.*
+
+**A kényelmes boríték.** A munka félúton átkerül egy tágabb borítékba, mert „csak most kell”. *Mit tegyél: a vizsgálatot zárd le, és kezdd újra, új fejléccel.*
+
+**Az örök bizonytalanság.** Ez a doktrína saját betegsége. Mivel feloldatlan ellentmondás maradhat, és százalékot mondani tilos, egy gyáva elemző évekig rejtőzhet a „széles bizonytalanság” mögött. *Mit tegyél: kérd a mondat végét: mi változtatná meg? Ha nincs rá válasz, nincs elemzés.*
+
+**A gép mint tanú.** „A rendszer szerint.” A rendszernek nincs véleménye. *Mit tegyél: kérd annak a nevét, aki a bizonyítékot értékelte.*
+
+K: Aki visszaélést jelez, azt a jelzése miatt hátrány nem érheti. A jelzés a felügyelőhöz megy, nem a jelzett ember főnökéhez.
+
+# Mit ígér ez a könyv
+Az elején egy irodát képzeltünk el, ahol száz óra figyelmet kell szétosztani. Mostanra tudjuk, hogy az elosztásnak van egy javaslata, és hogy a javaslat nem jóslat. Tudjuk, hogy a bizonyítéknak négy arca van, és egyiket sem szabad a másik mögé rejteni. Tudjuk, hogy két igaz állítás megférhet egymás mellett, ha van könyv, amelybe beírjuk őket. Tudjuk, ki dönthet és ki nem.
+
+Ez a rendszer nem akadályozza meg a következő meglepetést. Ilyet egyik sem tud, és amelyik ígéri, attól óvakodj. Annyit tehet, hogy a meglepetés másnapján vissza lehessen lapozni, és meg lehessen nézni, merre néztünk, mit láttunk, mit nem hittünk el, és ki volt az, aki szólt.
+
+K: E doktrína első kötelessége a saját felülvizsgálata. Két évvel az első használat után, vagy tíz lezárt vizsgálat után, amelyik előbb jön el, minden K jelű cikket újra meg kell szavazni. Amelyik mellett senki sem tud érvet mondani a gyakorlatból, az törlendő.
+
+> Aki azt kérdezi, mennyi a biztos, annak a helyes válasz egy kérdés: mire kell?

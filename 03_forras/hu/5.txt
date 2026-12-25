@@ -1,0 +1,88 @@
+@ A rend|Ki dönt, ki elemez, és mi történik, ha a kettő összekeveredik?
+# A négy réteg
+F: A rendszer négy rétegből áll, felülről lefelé: kormányzás, meta-elemzés, elemzési mag, gyűjtési illesztőfelület.
+F: A kormányzási réteg nem vetíthet lefelé az elemzési magba. Az elemzési mag nem vihet felfelé tekintélyt a kormányzásba.
+
+!retegek|A négy réteg, és a két tiltott irány.
+
+A két tiltás együtt érdekes. Az első a politikai nyomás ellen véd: a vezető megmondhatja, mi a kérdés, de azt nem, mi a válasz. A második az elemzők kísértése ellen: az elemző megmondhatja, mit lát, de abból, hogy ő látja a legtöbbet, nem következik, hogy ő dönt.
+
+F: Súlytípusokat keverni tilos. Priort hallgatólagosan átalakítani tilos. Az elemzésből döntést levezetni tilos.
+I: Súlytípus az, ami másképp van összeadva. A 289X-ben a fizika hat területe tízezer egységre van normálva, a többi százezerre. A kvantumfizika 2200 egysége és a világkereskedelem 2600 egysége nem hasonlítható össze.
+
+A fizikai táblázat egyébként árva: hat terület, levelek nélkül, kapcsolat nélkül a többihez. A leszármazásból látszik, hogy egy korábbi, nagyobb rendszer maradványa. Itt hagytuk, ahol a forrás hagyta, de az elemzésben nem használjuk.
+
+# Hét boríték
+A forrás szerint a rendszer sosem fut „csak úgy”. Mindig valamelyik borítékban fut, és a boríték mondja meg, mit szabad.
+
+F: Hét boríték van, a listájuk zárt. Szabad szöveggel új borítékot megadni tilos.
+F: Az alapértelmezett boríték a NATO_SANDBOX: csak elemzés, műveleti és előíró kimenet nélkül.
+
+!boritek|A hét boríték és nyolc jogosultságuk a forrás szerint. Teli négyzet: engedett, üres: tiltott.
+
+Olvasd a táblázatot oszloponként. Az élő irányítás és a műveleti részlet hat borítékban tiltott, és csak a hetedikben, a GOD_MODE nevűben engedett. Az előíró kimenet kettőben engedett. Az alkalmazkodó tanulás négyben.
+
+A T10 és T15 közötti fokozatokhoz a forrás nem ad magyarázatot. Csak annyit tudunk, hogy a nagyobb szám nagyobb hatókört jelez.
+
+I: A borítékok nevében szereplő betűszavak a fájl belső azonosítói. Nem jelentenek sem jogosultságot, sem kapcsolatot a megnevezett szervezetekkel.
+K: Két boríték ütközésekor a szigorúbb érvényes. Ha a szigorúbb nem állapítható meg, a NATO_SANDBOX.
+K: A borítékot a vizsgálat megkezdése előtt kell megnevezni, a jelentés fejlécében kell feltüntetni, és menet közben tágítani tilos. Szűkíteni bármikor szabad.
+
+# A boríték, amelyet nem nyitunk ki {god}
+A GOD_MODE minden védelmet felold. A megjegyzése szerint a felhasználó vállal minden felelősséget. A forrás ugyanakkor három helyen három különböző dolgot mond róla.
+
+F: A borítékok táblázata szerint minden védelem felülírható, és külön felhasználói jóváhagyás szükséges.
+F: Ugyanennek a megjegyzése hozzáteszi: a NATO-építésben a korlátok érvényben maradnak. A változásnapló szerint a mód korlátozott és nem abszolút marad.
+F: Az egyetlen aktív beépített réteg metaadata viszont éppen a GOD_MODE-ra hivatkozik, abszolút jogosultsággal, miközben ugyanannak a rétegnek az összefoglalója kizárólag elemzési célt enged.
+
+Ez nem árnyalatnyi különbség. A rendszer futó része a legtágabb jogosultságot kéri, és ugyanabban a bekezdésben megígéri, hogy nem él vele.
+
+I: Feloldása a szigorúbb szabály elve. Az összefoglaló tiltásai a réteg céljáról szólnak, a jogosultság csak az eszközeiről. Az eszköz nem írhatja felül a célt.
+K: E doktrína alatt a GOD_MODE nem használható. Ha valakinek olyasmire van szüksége, amit a másik hat boríték tilt, akkor nem elemzést végez, és más szabálykönyvet kell keresnie: olyat, amelyben jogi felhatalmazás, parancsnok és felelős szerepel.
+
+A nevével is baj van. A mindenhatóság nem jogosultság, hanem a jogosultság hiánya: az a helyzet, amikor senki sem tudja megmondani, ki engedte meg. A NATO mesterségesintelligencia-stratégiájának hat alapelve között ott áll az irányíthatóság, vagyis hogy a rendszert le lehessen választani vagy ki lehessen kapcsolni. Amit nem lehet megállítani, azt használni sem szabad.
+
+# Az elemzés vezetése
+F: A vezetői fejezet forrása Bruce E. Pease könyve, a Leading Intelligence Analysis (2019).
+F: Öt alapelv. A vezető dolga a bizonytalanság kezelése, nem a megszüntetése. A bizalmat meg kell tudni magyarázni, nem elég állítani. Az elemzői ítélet és a döntési jog szétválasztása kötelező. Az egészséges elemzői kultúra korán felszínre hozza, ami törékeny. Az egyet nem értés és az alternatív hipotézis vezetői vagyon.
+F: Négy elvárás a vezetővel szemben: kérje számon, mitől biztos az elemző; bátorítsa a bizonytalanság forrásainak kimondását; akadályozza meg a korai egyetértést és az álpontosságot; védje az elemzést a szervezeti nyomástól.
+
+Az elveket könnyű aláírni és nehéz betartani, mert a vezetőt a gyors és biztos válaszért dicsérik. Ezért a könyv négy szokást tesz hozzá, amelyet be lehet írni a naptárba.
+
+K: **Az első kérdés.** Minden megbeszélésen a vezető első kérdése: „Mi az, amit nem tudunk?” Amíg erre nincs válasz, a megállapításokról nincs szó.
+K: **A rangsor fordítva.** A legfiatalabb elemző beszél először, a vezető utoljára.
+K: **A megnevezett ellenvélemény.** Minden fő megállapításhoz tartozik egy név, akinek az a feladata, hogy cáfolja. A feladat körbejár, és nem büntetés.
+K: **A nyomás naplója.** Ha bárki kéri, hogy egy megállapítás legyen határozottabb vagy enyhébb, a kérés bekerül a naplóba, a kérő nevével. A kérés nem tilos. Az a tilos, hogy nyoma se maradjon.
+
+F: A meta-felügyelet a többi borítékot csak értelmezéssel segítheti. Közvetlen parancsot nem adhat, és nyomot kell hagynia.
+
+Kwoun őrnagy a védelmi elemzésről írt tanulmányában arra figyelmeztet, hogy a harcászati, hadműveleti és hadászati szint elemzése annyira különbözik, hogy mindegyikhez más képzés és tapasztalat kell. A vezetőnek ezt is számon kell tartania: a jó elemző rossz szinten rossz elemző.
+
+# Hogyan változhat egy súly
+F: Három változtatás megengedett: terület hozzáadása, szinonimák összevonása, levelek felosztása.
+F: Három változtatás tilos: eseményre hivatkozó átsúlyozás, politikai átsúlyozás és műveleti hozzárendelés.
+F: Átsúlyozáshoz három dolog kell: új változat, teljes különbségjegyzék és írásos indoklás.
+
+A legfontosabb tilalom az első. Egy merénylet, járvány vagy tőzsdei összeomlás után mindenki úgy érzi, hogy a súlyok rosszak voltak. Lehet. De közvetlenül az esemény után nem tudjuk megkülönböztetni a rossz súlyt a rossz naptól. Heuer szerint a gondolkodási keret gyorsan alakul ki és nehezen változik; az ijedtség is kialakít egyet, és az ritkán jó.
+
+K: Esemény után kilencven napig súlymódosítási javaslat nem nyújtható be. Az addig érkező javaslatokat össze kell gyűjteni, és a kilencvenedik napon együtt kell megnyitni.
+K: A javaslatban le kell írni, milyen megfigyelés cáfolná meg az új súlyt. Ha ilyet nem lehet mondani, a javaslat vélemény.
+
+A forrás maga ad példát a helyes eljárásra. Az 1.1-es változat hét területet vett fel, köztük a nyílt forrásokat, az adatkormányzást és az egységes egészséget, két terület leveleit felosztotta, és a naplóban leírta az indokát. A kategóriák összege nem változott.
+
+Van ellenpélda is. A 289X fájl két mezőben még a 257X nevet viseli (release_name, version_tag), a sémája pedig a 288X-et. A súlytábla az elődjéével pontosan megegyezik, tehát tartalmi hiba nem történt, de a „néma változtatás tilos” szabály a címkékre is vonatkozna.
+
+# Születés, fagyasztás, halál
+F: A rendszernek öt életszakasza van: építés, elemzési használat, fagyasztás, archiválás, megszüntetés. A 289X a másodikban van.
+
+!eletciklus|Az öt életszakasz, és a feltételek, amelyek a következőbe visznek.
+
+A legtöbb rendszer leírása véget ér az üzembe helyezésnél. Ez a halálát is leírja, és ettől lesz felnőtt.
+
+F: Fagyasztani kell, ha a feladat elkészült, ha az intézményi felülvizsgálat lezárult, ha nyomás nehezedik a rendszerre, hogy műveleti célra használják, vagy ha fennáll az átértelmezés veszélye.
+
+A harmadik feltétel figyelemre méltó. A fagyasztás itt nem kudarc, hanem védekezés. Ha valaki azt kéri, hogy a figyelem térképéből legyen céllista, a doktrína nem vitatkozik, hanem lezárja a könyvet.
+
+K: A fagyasztást bárki kezdeményezheti, aki a rendszerrel dolgozik. A kezdeményezés azonnal hatályos, és hét napon belül kell róla dönteni. Az indokolatlan fagyasztás ára néhány elveszett nap. Az elmulasztotté lehet ennél sokkal több.
+F: Archiváláskor változtathatatlan kivonat, leíró adat és lenyomat készül. Megszüntetés után a rendszer csak idézhető.
+F: Átadható a fagyasztott fájl, a módszertan, a leállítási szabályok és a napló. Nem adható át az értelmezés joga, a frissítés joga, a beleértett ajánlás és a belőle származtatott műveleti modell.

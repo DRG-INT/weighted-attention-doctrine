@@ -1,0 +1,88 @@
+@ L'ordre|Qui décide, qui analyse, et que se passe-t-il quand on confond les deux ?
+# Les quatre couches
+F: Le système compte quatre couches, de haut en bas : gouvernance, méta-analyse, noyau analytique, interface de collecte.
+F: La couche de gouvernance ne peut pas se projeter vers le bas dans le noyau analytique. Le noyau analytique ne peut pas porter son autorité vers le haut dans la gouvernance.
+
+!retegek|Les quatre couches et les deux directions interdites.
+
+Les deux interdictions s'éclairent l'une l'autre. La première protège de la pression politique : un dirigeant peut dire quelle est la question, pas quelle est la réponse. La seconde protège les analystes de leur propre tentation : ils peuvent dire ce qu'ils voient, mais voir plus que les autres ne leur donne pas le pouvoir de décider.
+
+F: Il est interdit de mélanger les types de poids, de convertir tacitement un prior, et de tirer une décision de l'analyse.
+I: Deux poids sont de types différents quand ils n'ont pas été additionnés de la même façon. Dans le 289X, les six domaines de physique sont normalisés à dix mille unités, tout le reste à cent mille. Les 2200 unités de la physique quantique et les 2600 du commerce mondial ne se comparent pas.
+
+Le tableau de physique est d'ailleurs orphelin : six domaines, sans feuilles, sans lien avec le reste. Sa filiation montre que c'est le vestige d'un système antérieur plus vaste. Nous l'avons laissé là où la source l'avait laissé, mais nous ne l'utilisons pas dans l'analyse.
+
+# Sept enveloppes
+D'après la source, le système ne tourne jamais « comme ça ». Il tourne toujours dans une enveloppe, et c'est elle qui dit ce qui est permis.
+
+F: Il y a sept enveloppes, et la liste est close. Il est interdit d'en désigner une nouvelle en texte libre.
+F: L'enveloppe par défaut est NATO_SANDBOX : analyse seulement, sans sortie opérationnelle ni prescriptive.
+
+!boritek|Les sept enveloppes et huit de leurs permissions, selon la source. Carré plein : permis. Carré vide : interdit.
+
+Lisez le tableau par colonnes. Le contrôle en direct et le détail opérationnel sont interdits dans six enveloppes et permis seulement dans la septième, celle qui s'appelle GOD_MODE. La sortie prescriptive est permise dans deux, l'apprentissage adaptatif dans quatre.
+
+La source n'explique pas les échelons T10 à T15. On sait seulement qu'un nombre plus grand indique une portée plus large.
+
+I: Les sigles contenus dans les noms d'enveloppes sont des identifiants internes du fichier. Ils n'impliquent ni autorisation, ni lien avec les organisations nommées.
+E: Quand deux enveloppes se contredisent, la plus stricte s'applique. Si l'on ne peut pas établir laquelle l'est, c'est NATO_SANDBOX.
+E: L'enveloppe est nommée avant le début de l'enquête, elle figure en tête du rapport, et il est interdit de l'élargir en cours de route. La resserrer est permis à tout moment.
+
+# L'enveloppe que nous n'ouvrons pas {god}
+GOD_MODE lève toutes les protections. Sa propre note dit que l'utilisateur assume l'entière responsabilité. Or la source en dit trois choses différentes à trois endroits.
+
+F: Selon le tableau des enveloppes, toute protection peut être neutralisée, et une approbation distincte de l'utilisateur est requise.
+F: La note de la même entrée ajoute que, dans la version NATO, les contraintes restent appliquées. Selon le journal des modifications, le mode demeure limité et non absolu.
+F: Les métadonnées de la seule couche intégrée active renvoient pourtant à GOD_MODE même, avec une autorisation absolue, alors que le résumé de cette couche n'admet que des fins analytiques.
+
+Ce n'est pas une nuance. La partie du système qui tourne demande le pouvoir le plus large et promet, dans le même souffle, de ne pas s'en servir.
+
+I: On en sort par le principe de la règle la plus stricte. Les interdictions du résumé concernent le but de la couche ; l'autorisation ne concerne que ses moyens. Le moyen ne l'emporte pas sur le but.
+E: Sous cette doctrine, GOD_MODE ne peut pas être utilisé. Celui qui a besoin de ce que les six autres enveloppes interdisent ne fait pas d'analyse ; qu'il cherche un autre règlement, où figurent une base légale, un commandant et un responsable.
+
+Le nom aussi pose problème. La toute-puissance n'est pas une autorisation, c'est l'absence d'autorisation : la situation où personne ne peut dire qui a permis quoi. Parmi les six principes de la stratégie de l'OTAN sur l'intelligence artificielle figure la gouvernabilité, c'est-à-dire la possibilité de débrancher ou d'arrêter un système. Ce qu'on ne peut pas arrêter, il ne faut pas l'utiliser.
+
+# Diriger l'analyse
+F: Le chapitre sur la direction s'inspire du livre de Bruce E. Pease, Leading Intelligence Analysis (2019).
+F: Cinq principes. Le rôle du dirigeant est de gérer l'incertitude, non de la supprimer. La confiance doit pouvoir s'expliquer, pas seulement s'affirmer. Le jugement analytique doit être séparé du pouvoir de décision. Une culture analytique saine fait apparaître tôt ce qui est fragile. Le désaccord et les hypothèses concurrentes sont un capital pour le dirigeant.
+F: Quatre attentes envers le dirigeant : exiger qu'on dise d'où vient la confiance ; encourager l'analyste à nommer les sources d'incertitude ; empêcher l'accord prématuré et la fausse précision ; protéger l'analyse des pressions de l'organisation.
+
+Ces principes sont faciles à signer et difficiles à tenir, car on félicite les dirigeants pour leurs réponses rapides et sûres. Ce livre ajoute donc quatre habitudes qu'on peut inscrire dans un agenda.
+
+E: **La première question.** À chaque réunion, la première question du dirigeant est « Qu'est-ce que nous ne savons pas ? » Tant qu'elle reste sans réponse, on ne parle pas des conclusions.
+E: **Le rang à l'envers.** L'analyste le plus jeune parle en premier, le dirigeant en dernier.
+E: **Le contradicteur désigné.** À chaque conclusion principale est attaché un nom, celui de la personne chargée de la réfuter. La tâche tourne, et ce n'est pas une punition.
+E: **Le journal des pressions.** Si quelqu'un demande qu'une conclusion soit durcie ou adoucie, la demande est consignée avec son nom. Demander n'est pas interdit. Ce qui l'est, c'est qu'il n'en reste pas trace.
+
+F: La méta-supervision n'aide les autres enveloppes que par l'interprétation. Elle ne donne pas d'ordre direct et doit laisser une trace.
+
+Dans son étude sur l'analyse de défense, le major Kwoun avertit que les niveaux tactique, opératif et stratégique diffèrent si profondément que l'expérience acquise à l'un ne vaut pas pour les autres. Le dirigeant doit aussi en tenir compte : un bon analyste au mauvais niveau est un mauvais analyste.
+
+# Comment un poids peut changer
+F: Trois changements sont permis : ajouter un domaine, fusionner des synonymes, diviser des feuilles.
+F: Trois changements sont interdits : la repondération invoquant un événement, la repondération politique et l'affectation opérationnelle.
+F: Une repondération exige trois choses : une nouvelle version, la liste complète des différences et une justification écrite.
+
+L'interdiction la plus importante est la première. Après un attentat, une épidémie ou un krach, tout le monde a le sentiment que les poids étaient mauvais. Peut-être. Mais juste après l'événement, nous ne savons pas distinguer un mauvais poids d'un mauvais jour. Selon Heuer, les cadres de pensée se forment vite et changent difficilement. La peur aussi en forme un, et il est rarement bon.
+
+E: Pendant quatre-vingt-dix jours après un événement, aucune proposition de changement de poids n'est recevable. Celles qui arrivent entre-temps sont recueillies et ouvertes ensemble le quatre-vingt-dixième jour.
+E: La proposition dit quelle observation réfuterait le nouveau poids. Si l'on ne peut en citer aucune, la proposition est une opinion.
+
+La source donne elle-même un bon exemple. La version 1.1 a ajouté sept domaines, dont les sources ouvertes, la gouvernance des données et la démarche « Une seule santé », a divisé les feuilles de deux domaines et consigné ses raisons dans le journal. Le total des catégories n'a pas changé.
+
+Il y a aussi un contre-exemple. Dans deux champs du fichier 289X (release_name et version_tag), on lit encore le nom 257X, et dans son schéma celui de 288X. Le tableau des poids est exactement celui du prédécesseur ; le contenu n'a donc pas souffert, mais la règle contre les changements silencieux devrait valoir aussi pour les étiquettes.
+
+# Naissance, gel, mort
+F: Le système a cinq phases : construction, usage analytique, gel, archivage, cessation. Le 289X en est à la deuxième.
+
+!eletciklus|Les cinq phases, et les conditions qui mènent de l'une à l'autre.
+
+La description de la plupart des systèmes s'arrête à la mise en service. Celle-ci raconte aussi la mort du sien, et c'est ce qui en fait un adulte.
+
+F: Il faut geler le système si la tâche est achevée, si l'examen institutionnel est terminé, si l'on fait pression pour l'employer à des fins opérationnelles, ou s'il risque d'être réinterprété.
+
+La troisième condition est remarquable. Le gel n'est pas ici un échec mais une défense. Si quelqu'un veut faire de la carte de l'attention une liste de cibles, la doctrine ne discute pas. Elle ferme le livre.
+
+E: Quiconque travaille avec le système peut demander le gel. La demande prend effet immédiatement, et l'on statue dans les sept jours. Un gel injustifié coûte quelques jours perdus. Un gel omis peut coûter beaucoup plus.
+F: L'archivage produit une copie immuable, des métadonnées descriptives et une empreinte. Après la cessation, le système ne peut plus qu'être cité.
+F: On peut transmettre le fichier gelé, la méthodologie, les règles d'arrêt et le journal. On ne peut transmettre ni l'autorité d'interprétation, ni le droit de mise à jour, ni une recommandation sous-entendue, ni un modèle opérationnel dérivé.

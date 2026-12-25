@@ -1,0 +1,19 @@
+# Comment lire ce livre
+La source de ce livre est un fichier de 49 738 octets. Il s'appelle UNICAGD_289X.json, date du 12 mars 2026 et ne contient presque rien d'autre que des nombres et des règles : les poids de trente-neuf domaines d'analyse, une valeur de départ pour chacun, quatre dimensions de qualité, sept enveloppes de fonctionnement et quelques dizaines d'interdictions. Le fichier dit combien. Il ne dit pas pourquoi, ni ce que doit en faire celui qui s'assied à son bureau le matin.
+
+Ce livre comble ce vide. C'est une doctrine au sens ancien du mot : un enseignement sur la manière de penser à plusieurs pour que les erreurs finissent par se voir.
+
+## Trois signes
+Dans une doctrine, la phrase la plus dangereuse est celle dont personne ne sait d'où elle vient. Chaque article numéroté commence donc par une lettre.
+
+- **S comme source.** L'article dit ce que dit le fichier 289X. Si vous n'êtes pas d'accord, c'est avec le fichier que vous discutez.
+- **I comme interprétation.** La source se comprend de plusieurs façons, ou se contredit. L'article indique quelle lecture suit ce livre, et pourquoi.
+- **E comme extension.** La source se tait. C'est ce livre qui ajoute l'article, et chacun peut le rejeter sans que le système s'écroule.
+
+Les paragraphes sans numéro expliquent. Ils n'obligent personne.
+
+## Ce que ce livre n'est pas
+Ce n'est une publication ni de l'OTAN, ni d'un service national, ni de l'Union européenne, et aucun d'eux ne l'a approuvé. Plusieurs noms d'enveloppes du fichier contiennent les sigles NATO ou DIANA ; ce sont des identifiants internes, et ici rien de plus. Le livre ne contient ni information classifiée, ni procédure opérationnelle, ni analyse portant sur des personnes réelles. Les exemples sont inventés, et c'est indiqué partout où ils apparaissent.
+
+## Par où commencer
+Si vous avez dix minutes, lisez le premier chapitre et l'annexe B. Si vous êtes analyste, les parties trois et quatre sont pour vous. Si vous dirigez des analystes, commencez par la cinquième. Si vous construisez des systèmes, par la sixième, mais lisez aussi le chapitre sur les endroits où la source se brise (chapitre [[tores]]). L'annexe F réunit les formules, chacune avec son statut.

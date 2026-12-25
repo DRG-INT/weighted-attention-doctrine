@@ -1,0 +1,78 @@
+@ Annexes|Tables, forms and everything that can be checked.
+# Annex A: the full table of weights
+In the order of the source. The prior is the weight divided by one hundred thousand; we recalculated all thirty-nine rows.
+!tab_sulyok
+Of the ten leaves, six belong to cyber threat intelligence and four to graph analytics. They have weights but no priors.
+!tab_levelek
+The physics table is a separate system, normalised to ten thousand units, and cannot be compared with the one above.
+!tab_fizika
+# Annex B: register of rules
+The rules of the source in one place, with the name of the field. If you photocopy only one page of this book, make it this one.
+T: Field in the source|What it says
+T: explicit_exclusions|No threat ranking, no prioritisation, no recommendations, no system integration, no forecasting.
+T: evidence_quality_model|Quality is a vector. It may not be collapsed or used for ranking.
+T: allowed_effects|Evidence may reshape uncertainty, narrow or widen interpretive confidence, and move the tension of a contradiction.
+T: forbidden_effects|It may not trigger an action, a threshold, an optimisation or a time-bound prediction.
+T: contradiction_handling|Unresolved contradiction is allowed. Forcing its resolution is prohibited.
+T: confidence_expression|Allowed: low, medium, high; wide, narrow; stable, fragile.
+T: forbidden_forms|Forbidden: event probability as a percentage, risk score, time-bound forecast, actionability ranking.
+T: stability_rules|Allowed: adding a field, merging synonyms, splitting leaves. Forbidden: event-driven or political reweighting, operational mapping.
+T: reweighting_requires|A new version, a full list of differences, a written justification.
+T: cross_layer_rules|No mixing of weight types, no projection downwards, no authority upwards, no derived decision, no silent conversion of priors.
+T: compactibility_invariants|No self-supervision, a single root, no envelope named in free text.
+T: meta_supervision_extension|Supervision interprets, gives no direct orders and leaves a trail.
+T: freeze|Freeze on completion of the task, end of the review, pressure to operationalise, or risk of reinterpretation.
+T: handoff_rules|Transferable: frozen file, methodology, stop rules, log. Not transferable: interpretive authority and update rights, implied recommendations, operational derivatives.
+T: auditability|Every change is logged. Silent changes are forbidden.
+# Annex C: the envelopes
+!tab_boritek
+Supervision of all seven envelopes runs to LEADERSHIP_INTEL_META, including the supervision of LEADERSHIP_INTEL_META. The source does not explain the tiers.
+# Annex D: contradictions in the source
+There are sixteen entries. For each we give the two statements and how this book deals with them. In the source their status is unresolved.
+D: Running layer and prohibitions ~ The built-in layer refers to GOD_MODE, with absolute authorisation. ~ The summary of the same layer permits analysis only. ~ The stricter applies. GOD_MODE may not be used.
+D: Forecasting ~ Forecasting is excluded. ~ There is a module that calculates predictive trajectories, with early warning. ~ The trajectory is that of our own state. It may not be extended into the future.
+D: Optimisation ~ Evidence may not start an optimisation. ~ Tasking maximises the ratio of information gain to cost. ~ Questions may be ranked, the world may not.
+D: Recommendation ~ Recommendations are excluded. ~ Two envelopes allow prescriptive output. ~ Under this doctrine recommendations are forbidden there as well.
+D: Operational character ~ The system is analytical only. ~ In the identity field, non_operational is set to false. ~ Treated as a labelling error and marked for correction.
+D: Self-supervision ~ Self-supervision is forbidden. ~ LEADERSHIP_INTEL_META supervises itself. ~ A named supervisor outside the system.
+D: A scalar in the schema ~ Quality is four numbers. ~ The evidence record in the schema has a single reliability number. ~ It can only be read as SR; the others go on the feature plane.
+D: Confidence bin ~ A combined score is forbidden. ~ The store has a single confidence axis. ~ The bin holds a word, not a number.
+D: Time axis ~ Lifting time yields two axes, scale and bucket. ~ The seven-dimensional store has only a time bucket. ~ The scale goes into the identifier of the bucket.
+D: Number of dimensions ~ The accompanying paper mentions 9D and HFT. ~ The file is 7D, without HFT. ~ The file is authentic.
+D: Name ~ The file is called 289X. ~ The release name is 257X and the package name in the schema is 288X. ~ Marked for correction. The weights agree.
+D: Targets ~ At least 40 categories, 350 fields, 2,500 leaves. ~ The extended register has 17 and 25, the weighted table 6, 39 and 10. ~ The target is a plan, not a fact.
+D: Signature ~ The package promises an Ed25519 signature. ~ The field is 32 bytes long and is the hash of the manifest's hash. ~ It does not prove origin. Another channel is needed.
+D: Unbreakable ~ The accompanying sheet speaks of unbreakable keys. ~ According to the standard they are believed to be secure. ~ The word may not be used.
+D: The projection ~ The file refers to a description called evidence_projection_P_v1. ~ It contains no such description. ~ A handwritten justification for every item of evidence.
+D: Number format ~ The store uses float16. ~ The total of 100,000 overflows in that format. ~ Add up in whole numbers.
+# Annex E: lineage and hashes
+The 289X did not come from nowhere. In examining the volumes we found six earlier versions; their weights are set side by side here.
+!leszarmazas|The versions and the denominator of attention. The weights of 257X are identical to those of 289X.
+T: Version|What we found
+T: CAGD 3.3|156 weights. Because of trailing commas the file cannot be read as valid JSON.
+T: UWICAGD2 2.1.2|28 categories, 321,100 units, 190 priors.
+T: 250X HU, 256X, 266X|29 categories, 333,100 units. Two separate tables of priors, with 190 and 39 rows, each summing to 1. In 266X the first still uses the old denominator of 321,100.
+T: 257X|39 fields. All 39 weights are identical to those of the 289X.
+T: 289X|6 categories, 39 fields, 10 leaves, 100,000 units.
+SHA-256 hashes of the 289X files, recalculated while this book was being made:
+!lenyomatok
+# Annex F: the formulas
+The formulas of the mathematical audit. The letter shows their standing in the terms of this book: S for what the source states or what can be checked directly from it; I for the mathematical form of fields in the source; E for proposals and assumptions. The numbers are those of the audit.
+!kepletek
+# Annex G: glossary in three languages
+!szotar
+# Annex H: forms
+For photocopying. Each fits on one page, and none asks for anything the doctrine forbids.
+!urlap1
+!urlap2
+!urlap3
+!urlap4
+# Annex I: bibliography
+Beside each item stands how we used it. *Opened*: read while this book was being made, at the address given or in an archived copy. *Local copy*: from an edition on the author's computer. *From knowledge*: not opened, and cited as a generally known work. Check the last kind before quoting them.
+!irodalom
+# Annex J: how it was made
+This book is based on the 289X file, which we only read and did not change. Alongside it we used earlier versions from the author's archive and the mathematical audit of October 2026.
+Internet sources were opened in the LibreWolf browser with a debugging tool called lwdbg. That matters because the tool records what arrived and when. Three sites could not be reached directly, and we read archived copies of their pages.
+The illustrations and the cover were drawn by a Python program, without external libraries, from the numbers in the source file. Where data are invented, the figure itself says so. The programs are in the book's folder, and anyone can run them again.
+The text was written by Claude, Anthropic's language model, on the author's commission and from the author's sources, in Hungarian, English and French. No native-speaking editor and no specialist reviewer has seen it yet. By our own rule, then: medium confidence, wide uncertainty, and the articles marked E are fragile until somebody tries them out.
+We did not open the folder of the package that contains the private keys.

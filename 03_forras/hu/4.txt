@@ -1,0 +1,78 @@
+@ Ellentmondás és beszéd|Mit tegyünk két igaz állítással, amelyek nem férnek meg egymás mellett? És hogyan mondjuk el?
+# Az ellentmondás négy fajtája
+A legtöbb szervezet az ellentmondást hibának tekinti, és igyekszik eltüntetni, mielőtt a főnök meglátja. A 289X vagyontárgynak tekinti.
+
+F: Négyféle ellentmondást különböztetünk meg: adat az adattal, értelmezés az értelmezéssel, terület a területtel, elbeszélés a szerkezettel.
+F: Az ellentmondás maradhat feloldatlan. Kényszeríteni a feloldását tilos.
+
+!ellentmondas|Az ellentmondás négy fajtája, és az a kérdés, amellyel mindegyiket érdemes kezdeni.
+
+**Adat az adattal.** Két mérés mást mutat. Lornban a kikötő szerint a daruk tegnap álltak le, a hajózási társaság szerint három napja. Itt a legtöbbször óra, időzóna vagy meghatározás a gond. Kezdd azzal, hogy ugyanazt mérték-e.
+
+**Értelmezés az értelmezéssel.** Az adat közös, a magyarázat kettő. Ez az elemzés természetes állapota, és itt segít a diagnosztikus kérdés: melyik adat volna meglepő az egyik magyarázat szerint, és melyik a másik szerint?
+
+**Terület a területtel.** Két szakma ugyanarra a dologra más szót használ, vagy ugyanarra a szóra más dolgot ért. A járványügy számára a mozgásadat életet ment, az adatvédelem számára kockázat. Egyikük sem téved.
+
+**Elbeszélés a szerkezettel.** A történet kerek, csak a számok nem engedik. Mindenki tudja, hogy a vihar okozta a torlódást, de a torlódás a vihar előtt kezdődött. Ez a legértékesebb fajta, mert a kerek történetet mindenki szereti, és senki sem ellenőrzi.
+
+K: Az elbeszélés és a szerkezet ellentmondását a jelentés elején kell közölni, a mellékletben elrejteni tilos.
+
+# Az ellentmondások könyve
+F: Minden ellentmondás bejegyzést kap: azonosító, típus, az érintett területek, állapot és teendő. Az alapértelmezett állapot: feloldatlan. Az alapértelmezett teendő: párhuzamos hipotézisek fenntartása.
+
+A forrás öt mezőt ad. A gyakorlatban kell még három, különben a könyvből temető lesz.
+
+K: A bejegyzéshez hozzá kell írni, mi oldaná fel az ellentmondást, ki figyeli, és mikor nézik meg újra.
+K: Bejegyzést törölni nem lehet. Lezárni lehet, a feloldás okával és a feloldó nevével.
+
+!tab_konyv|Egy kitöltött oldal az ellentmondások könyvéből. Kitalált példa.
+
+A párhuzamos hipotézisek fenntartása drága. Két történetet kell karbantartani egy helyett, és mindenki az egyiket szereti jobban. A módszer attól működik, hogy a kisebbségi magyarázatnak is van gazdája, akinek az a dolga, hogy a legerősebb formájában tartsa életben.
+
+K: Egy vizsgálatban legfeljebb négy hipotézis futhat párhuzamosan. Az ötödikhez egyet le kell zárni, vagy kettőt össze kell vonni.
+
+A négyes határ emberi, nem matematikai. Ötnél már senki sem emlékszik mindegyikre, és aki nem emlékszik rá, az nem is vitatkozik vele.
+
+# Hogyan mondjuk ki, mennyire vagyunk biztosak
+F: A bizalom háromféleképpen fejezhető ki: alacsony, közepes vagy magas bizalom; széles vagy szűk bizonytalanság; szilárd vagy törékeny értelmezés.
+F: Tilos az esemény valószínűségét százalékban megadni, tilos a kockázati pontszám, az időhöz kötött előrejelzés és a cselekvési rangsor.
+
+A három pár három külön kérdésre felel, ezért érdemes mindhármat használni.
+
+- **Bizalom:** mennyire jó az alap, amin állunk?
+- **Bizonytalanság:** mennyi minden fér még bele abba, amit tudunk?
+- **Szilárdság:** mi történik, ha egyetlen bizonyítékot kihúzunk?
+
+Lehet valami magas bizalmú és mégis törékeny: kitűnő a forrás, de csak egy van belőle. Lehet alacsony bizalmú és szilárd: sok gyenge jel mutat egy irányba, és bármelyiket el lehet hagyni. Aki csak annyit mond, hogy „közepes bizalom”, az mindkettőről hallgat.
+
+K: Minden fő megállapításhoz három jelző tartozik, ebben a sorrendben, és egy mondat arról, mi változtatná meg.
+K: A szilárdságot ki kell próbálni: a legerősebb bizonyítékot el kell hagyni, és újra kell számolni a sávokat. Ha a kép megváltozik, a megállapítás törékeny.
+
+Lorn esetében így hangzik: „A torlódás oka feltehetően már a vihar előtt megvolt. Közepes bizalom, széles bizonytalanság, törékeny értelmezés, mert egyetlen statisztikára épül. Megváltoztatná, ha a vám módosítaná az adatközlés napját.”
+
+# Szavak, százalékok és az ára
+A doktrína itt szigorúbb, mint a szakma nagy része, és ezt nem szabad elhallgatni.
+
+Sherman Kent 1964-ben azt javasolta, hogy az elemzők szavaihoz rendeljenek számokat, mert a „komoly esély” az egyik olvasónak húsz százalékot jelentett, a másiknak nyolcvanat. Az amerikai hírszerzés mai előírása, az ICD 203, hét fokozatot ad, mindegyikhez százaléksávval. A brit mérce ugyancsak hét fokozatú, és a fokozatok között szándékosan hézag van, hogy ne keltse a pontosság látszatát.
+
+!mertek|Az amerikai (ICD 203) és a brit valószínűségi mérce, alatta a 289X kifejezései, amelyek nem valószínűséget jelölnek.
+
+A 289X az esemény valószínűségét semmilyen százalékban nem engedi. Ennek ára van. Aki nem mond számot, azt később nem lehet számon kérni, és nem tudja megtanulni, mennyire szokott tévedni. Az ICD 203 készítői ezért vállalták a számokat.
+
+I: A tiltás a kimenetre vonatkozik. Azt, hogy az elemző a saját füzetében számokkal gondolkodjon, a forrás nem tiltja.
+K: Az elemző zárt becslési naplót vezet: a megállapítás mellé leírja, mekkora valószínűséget ad neki, és mikor derül ki. A napló nem kerül a jelentésbe, és senkit sem értékelnek belőle. Egyetlen célja, hogy a szerzője megtudja, mennyire jól ítél.
+
+Az ICD 203 egyik szabályát viszont szó szerint érdemes átvenni.
+
+K: A bizalom fokát és az esemény valószínűségét kifejező szó nem állhat ugyanabban a mondatban. A „nagy bizalommal valószínűtlen” kifejezésből az olvasó egyiket sem érti meg.
+
+# Mit ér a módszer
+Az elemző szakma szereti a strukturált módszereket. A leghíresebb a versengő hipotézisek elemzése, Heuer táblázata: oszlopokban a magyarázatok, sorokban a bizonyítékok, és az nyer, amelyik ellen a legkevesebb szól.
+
+A módszert kipróbálták. 2019-ben Dhami, Belton és Mandel ötven elemzővel végzett kísérletet, véletlen beosztással. A módszerre kiképzett elemzők nem tartották be minden lépését, a megerősítési torzítás csökkenésére vegyes bizonyíték volt, és a módszer növelhette az ítéletek következetlenségét. 2020-ban Karvetski és Mandel 227 résztvevővel, bizonytalan bizonyítékokkal ismételte meg a kérdést. A módszert használó csoport semmiben sem volt jobb.
+
+I: Ebből nem következik, hogy a táblázat haszontalan. Az következik, hogy a táblázat kitöltése nem bizonyít semmit.
+K: Módszerre hivatkozni a következtetés igazolásaként tilos. A „strukturált elemzéssel jutottunk erre” mondat helyett azt kell megmutatni, melyik bizonyíték döntött.
+K: Ez a doktrína sem kivétel. A négysávos frissítést ez a könyv javasolja, kísérletben senki sem mérte. Aki bevezeti, mérje meg: ugyanazt az ügyet adja oda két csoportnak, módszerrel és módszer nélkül, és hasonlítsa össze az eredményt.
+
+Egy doktrína, amely mindenkitől bizonyítékot kér, csak magától nem, nem doktrína. Jelmez.

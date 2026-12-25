@@ -1,0 +1,78 @@
+@ Contradiction et parole|Que faire de deux énoncés vrais qui ne tiennent pas ensemble ? Et comment le dire ?
+# Les quatre sortes de contradiction
+La plupart des organisations tiennent la contradiction pour une erreur et s'efforcent de la faire disparaître avant que le chef ne la voie. Le 289X la tient pour un bien.
+
+F: On distingue quatre sortes de contradiction : donnée contre donnée, interprétation contre interprétation, domaine contre domaine, récit contre structure.
+F: Une contradiction peut rester non résolue. Il est interdit d'en forcer la résolution.
+
+!ellentmondas|Les quatre sortes de contradiction, et la question par laquelle il convient d'aborder chacune.
+
+**Donnée contre donnée.** Deux mesures divergent. À Lorn, selon le port, les grues se sont arrêtées hier ; selon la compagnie maritime, il y a trois jours. Le plus souvent, le problème tient à une horloge, à un fuseau horaire ou à une définition. Commencez par demander si l'on a mesuré la même chose.
+
+**Interprétation contre interprétation.** Les données sont communes, les explications sont deux. C'est l'état naturel de l'analyse, et la question diagnostique y aide : quelle donnée surprendrait la première explication, et laquelle la seconde ?
+
+**Domaine contre domaine.** Deux métiers emploient des mots différents pour la même chose, ou le même mot pour des choses différentes. Pour l'épidémiologie, les données de déplacement sauvent des vies. Pour la protection des données, elles sont un risque. Aucune des deux ne se trompe.
+
+**Récit contre structure.** L'histoire est ronde, seuls les nombres s'y opposent. Tout le monde sait que la tempête a causé l'engorgement, mais l'engorgement a commencé avant la tempête. C'est la sorte la plus précieuse, parce que tout le monde aime une histoire ronde et que personne ne la vérifie.
+
+E: Une contradiction entre récit et structure figure au début du rapport. Il est interdit de la cacher en annexe.
+
+# Le livre des contradictions
+F: Chaque contradiction reçoit une entrée : identifiant, type, domaines concernés, état et suite à donner. L'état par défaut est « non résolue ». La suite par défaut est de maintenir des hypothèses parallèles.
+
+La source prévoit cinq champs. Dans la pratique, il en faut trois de plus, sans quoi le livre devient un cimetière.
+
+E: L'entrée indique aussi ce qui résoudrait la contradiction, qui la suit, et quand on la réexaminera.
+E: On n'efface pas une entrée. On peut la clore, en donnant la raison et le nom de celui qui l'a close.
+
+!tab_konyv|Une page remplie du livre des contradictions. Exemple inventé.
+
+Maintenir des hypothèses parallèles coûte cher. Il faut entretenir deux histoires au lieu d'une, et chacun a sa préférée. La méthode fonctionne si l'explication minoritaire a elle aussi un responsable, chargé de la garder en vie sous sa forme la plus forte.
+
+E: Quatre hypothèses au plus courent en parallèle dans une enquête. Pour en admettre une cinquième, il faut en clore une ou en fusionner deux.
+
+La limite de quatre est humaine, pas mathématique. À cinq, personne ne se les rappelle toutes, et l'on ne discute pas une hypothèse qu'on a oubliée.
+
+# Dire à quel point nous sommes sûrs
+F: La confiance s'exprime de trois manières : confiance faible, moyenne ou élevée ; incertitude large ou étroite ; interprétation stable ou fragile.
+F: Il est interdit de donner en pourcentage la probabilité d'un événement ; sont interdits aussi le score de risque, la prévision datée et le classement en vue de l'action.
+
+Les trois couples répondent à trois questions distinctes ; mieux vaut donc les employer tous.
+
+- **Confiance :** que vaut le sol sur lequel nous nous tenons ?
+- **Incertitude :** combien de choses différentes restent compatibles avec ce que nous savons ?
+- **Stabilité :** que se passe-t-il si l'on retire une seule preuve ?
+
+Une conclusion peut inspirer une confiance élevée et rester fragile : la source est excellente, mais il n'y en a qu'une. Elle peut inspirer une confiance faible et être stable : beaucoup de signaux ténus vont dans le même sens, et l'on peut se passer de n'importe lequel. Qui dit seulement « confiance moyenne » se tait sur les deux.
+
+E: Toute conclusion principale porte trois qualificatifs, dans cet ordre, et une phrase sur ce qui la changerait.
+E: La stabilité se met à l'épreuve : on retire la preuve la plus forte et l'on recalcule les pistes. Si le tableau change, la conclusion est fragile.
+
+Pour Lorn, cela donne : « La cause de l'engorgement existait sans doute déjà avant la tempête. Confiance moyenne, incertitude large, interprétation fragile, car elle repose sur une seule statistique. Elle changerait si la douane corrigeait la date de publication. »
+
+# Les mots, les pourcentages et leur prix
+Sur ce point, la doctrine est plus stricte que la majeure partie de la profession, et il ne faut pas le taire.
+
+En 1964, Sherman Kent proposa d'attacher des nombres aux mots des analystes, parce qu'une « possibilité sérieuse » valait vingt pour cent pour un lecteur et quatre-vingts pour un autre. La directive américaine actuelle, l'ICD 203, compte sept degrés, chacun avec sa fourchette de pourcentages. L'échelle britannique en compte sept également, séparés à dessein par des intervalles, pour ne pas donner une illusion de précision.
+
+!mertek|Les échelles de probabilité américaine (ICD 203) et britannique, et au-dessous les expressions du 289X, qui ne désignent pas une probabilité.
+
+Le 289X n'admet aucun pourcentage pour la probabilité d'un événement. Cela a un prix. À celui qui ne donne jamais de nombre, on ne peut jamais demander de comptes, et il n'apprend pas combien de fois il se trompe. C'est pour cette raison que les auteurs de l'ICD 203 ont accepté les nombres.
+
+I: L'interdiction porte sur ce qui sort. La source n'interdit pas à l'analyste de penser en nombres dans son propre carnet.
+E: L'analyste tient un journal privé d'estimations : à côté de chaque conclusion, il note la probabilité qu'il lui donne et la date à laquelle on saura. Ce journal n'entre pas dans le rapport et ne sert à noter personne. Il n'a qu'un but, montrer à son auteur ce que vaut son jugement.
+
+Il y a en revanche une règle de l'ICD 203 qui mérite d'être reprise mot pour mot.
+
+E: Le mot qui exprime la confiance et celui qui exprime la probabilité ne se trouvent pas dans la même phrase. De « improbable, avec une confiance élevée », le lecteur ne comprend ni l'un ni l'autre.
+
+# Ce que vaut une méthode
+La profession aime les méthodes structurées. La plus célèbre est l'analyse des hypothèses concurrentes, le tableau de Heuer : les explications en colonnes, les preuves en lignes, et l'emporte celle contre laquelle il y a le moins à dire.
+
+La méthode a été mise à l'essai. En 2019, Dhami, Belton et Mandel ont mené une expérience avec cinquante analystes, répartis au hasard. Ceux qu'on avait formés à la méthode n'en suivaient pas toutes les étapes, les indices d'une baisse du biais de confirmation étaient mitigés, et la méthode a pu rendre les jugements moins cohérents. En 2020, Karvetski et Mandel ont repris la question avec 227 participants et des preuves incertaines. Le groupe qui employait la méthode n'a fait mieux en rien.
+
+I: Il ne s'ensuit pas que le tableau soit inutile. Il s'ensuit que le remplir ne prouve rien.
+E: Il est interdit d'invoquer une méthode pour justifier une conclusion. Au lieu de « nous y sommes arrivés par une analyse structurée », on montre quelle preuve a été décisive.
+E: Cette doctrine ne fait pas exception. La mise à jour sur quatre pistes est une proposition de ce livre, et personne ne l'a mesurée dans une expérience. Que celui qui l'adopte la mesure : qu'il confie la même affaire à deux groupes, avec et sans la méthode, et compare les résultats.
+
+Une doctrine qui exige des preuves de tout le monde sauf d'elle-même n'est pas une doctrine. C'est un déguisement.

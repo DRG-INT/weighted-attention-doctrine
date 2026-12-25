@@ -1,0 +1,98 @@
+@ The number|How much attention does a thing deserve before we know anything about it?
+# Six point two
+Picture an office of a hundred people who must share out a hundred hours of attention across the world every day. They cannot know what will happen. They have to decide all the same, because people who don't decide are still sharing out their attention. They are just letting the loudest headline do it.
+
+The 289X describes one way of sharing it out. The craft of analysis itself gets 6.2 per cent, the most of any of the thirty-nine fields. The security of large language models gets 1.2 per cent, and so do energy markets. Not one of these numbers claims that anything is going to happen.
+
+F: A weight measures analytical attention. The source calls the starting value derived from it an analytical relevance prior (analytical_relevance_prior) and states that it is explicitly non-predictive.
+F: The system as a whole is analytical. It does not rank threats, set priorities, make recommendations, plug into other systems or forecast.
+I: A weight answers the question of how much attention a field is due before we know anything about the case in hand. It does not answer the question of how bad things are.
+
+That may sound like hair-splitting until somebody confuses the two. If hybrid warfare gets 3.6 per cent and public health 2.2, a hurried reader concludes that hybrid warfare is half as dangerous again as an epidemic. The file says nothing of the kind. It says that if we know nothing at all, this is the proportion in which we open our eyes. The first real piece of data may change that proportion, and should.
+
+E: Anyone who quotes a weight quotes its meaning too. "Hybrid warfare: 0.036" is, on its own, a faulty statement. The correct form is "starting share of attention 0.036, before evidence".
+
+> The number is not about the world. It is about us, and where we look when we don't yet know where to look.
+
+# A hundred thousand units
+Attention has been cut into a hundred thousand equal pieces. Why so many? The file does not say, but the effects are easy to see. With a hundred thousand units every field can have a round whole number, the smallest weight is still 1,200, and nobody needs a decimal point. Anyone can add up whole numbers, on paper if need be, and the total either comes out or it doesn't.
+
+F: The six categories add up to 100,000 units. The weight of each category equals the sum of the weights of the fields inside it.
+F: Two fields have leaves below them: cyber threat intelligence (CTI) has six and graph analytics has four. In both places the leaves add up to the weight of the parent.
+
+We recalculated these totals for this book. All six categories and both sets of leaves come out exactly. This is the strongest part of the file: what it says about its own addition is true.
+
+!ezer|A thousand dots, a hundred units of attention each. The dots are grouped by category in rings, in the order of the source, from the centre outwards.
+
+I: The constant total is the heart of the system. Attention cannot be created, only moved. Whoever asks for more in one field has to say which field will get less.
+E: A change of weight may only be proposed as a pair: an increase and a decrease together, of equal size, with reasons given for both.
+
+The rule is inconvenient, and that is its use. In any organisation it is easy to vote for cyber security to matter more. It is harder to say out loud that from now on we will therefore look less closely at epidemics. If the second sentence is never spoken, the first was not a decision.
+
+# The six categories
+The thirty-nine fields fall into six categories. We keep the order of the source and have deliberately not sorted them by size, because a ranking would suggest something the system forbids.
+
+!tab_kat|Weight, number of fields and average field weight in the six categories.
+
+Three things stand out. The first is that the largest category is not the one for threats but the one for the foundations and oversight of analysis, with 22,000 units. The system spends more attention on how we think than on whom we are up against. Oversight and ethics together come to 7,200 units, more than the two cyber fields combined.
+
+The second is that the category about the human being who does the perceiving is the third heaviest. It covers the reduction of bias, mental health and resilience to disinformation. Whoever compiled the list treated people as a target and also as an instrument, one that can go wrong.
+
+The third is that the categories are not cut to the same resolution. Security consists of five large fields averaging 3,200 units, economics of seven averaging 2,000. Comparing field weights across categories is therefore misleading. Hybrid warfare is large partly because it was left in one piece.
+
+!terkep|The map of attention. The area of each rectangle is proportional to its weight; colours mark the six categories.
+
+F: Category totals are fixed. Weights may be moved between fields inside a category; according to the change log, version 1.1 did not touch the balance between categories either.
+I: Field weights can be compared across categories only at equal resolution. Where the resolution differs, compare the category weights.
+
+# From weight to prior
+A prior is what we think before the data arrive. We have known since Thomas Bayes that nothing can be inferred from data without one; we can only decline to admit that we have it. The 289X admits it, which is to its credit.
+
+F: The prior of each field is its weight divided by one hundred thousand. The priors sum to 1.
+F: The only permitted ground for updating a prior is the quality of the evidence (evidence_quality_only).
+
+We checked all thirty-nine values, and the formula holds without exception. The prior therefore carries no information that the weight did not already have. It says the same thing in another unit.
+
+!priorok|The starting share of attention of the thirty-nine fields, in source order. Bar length shows the prior in thousandths.
+
+There is a lesson here, though, that only shows when the older versions are opened as well. In the 266X file the field of analysis appears twice, with the same weight of 6,200 but with two different priors: 0.0193 in one table and 0.062 in the other. In the first the denominator is 321,100, because twenty-eight categories, from chemistry to cyber security, were sharing the attention. In the second it is 100,000. But the 266X already has twenty-nine categories, with 333,100 units in all. The table of priors was taken over from an earlier version, and its denominator stayed as it had been. The table still adds up to exactly 1, so adding it up does not reveal the mistake.
+
+!nevezo|The same 6,200 units over two denominators. A prior also depends on what else is on the list.
+
+I: A prior is always the prior of a list. Changing the list changes every prior on it, even if no weight has been touched.
+E: A prior may only be quoted together with its denominator: which table, which version, how many fields. In a new version the denominator is recalculated from the weights.
+E: If one file gives the same field two priors, whoever quotes one must say which. The average of the two means nothing.
+
+It is good news, then, that the 289X has a single table left. The price of that economy is that mathematics, databases and simulation have dropped out of view. Whoever uses this version should know that they are looking at a narrower world.
+
+# What the prior does not say
+There are four usual ways of getting it wrong, and each has a name.
+
+## The event error
+Somebody reads the counterterrorism prior of 0.034 as a 3.4 per cent chance of an attack. The prior is about attention, not about an event. It contains no period, no place and no perpetrator, and without those the probability of an event cannot even be stated.
+
+## The ranking error
+Somebody sorts the fields and reports the top five to the boss. The source forbids ranking in so many words, and with good reason: there is no difference between 0.026 and 0.024 on which a decision could rest.
+
+## The precision error
+0.031 looks like a measurement. In fact it is an editor's decision to give cognitive warfare a hundred units more than cognitive security. The decision may be a good one, but it was taken, not measured.
+
+## The base-rate error
+This is the sly one. Heuer gave a whole section to the way analysts neglect prior frequencies once they have been told a vivid individual story. The priors of the 289X cannot cure that, because they are not base rates. Anyone estimating an event has to get the base rate from the world, not from this file.
+
+F: Among the effects forbidden to the evidence model are triggering an action, applying a threshold, optimising, and making a time-bound prediction.
+E: If a date, a place or an actor stands beside a prior in a text, the text goes back to its author.
+
+# How even is the attention
+One number can say something about a whole distribution, namely how even it is. Since Shannon it has been called entropy. If all thirty-nine fields received the same, the entropy would be 5.29 bits. If one field took everything, it would be zero.
+
+E: The entropy of the 289X distribution is 5.21 bits. That is as if attention were divided among 36.9 equal fields.
+
+!entropia|The entropy of the 289X between its two extremes.
+
+In other words, the system hardly favours anything. The largest weight is only five times the smallest. You could call this timid: whoever watches everything watches nothing. You could also call it modest: the editor did not know in advance where trouble would come from, and made no secret of it.
+
+I: An even prior is a deliberate commitment. It means that most of the work must be done by the evidence and not by the opinion we started with.
+E: Every new version must publish its entropy beside the old one. If it falls by more than half a bit, the editor must explain separately why they have suddenly become so sure of themselves.
+
+Half a bit is a chosen limit, not a law of nature. Some limit is needed because a narrowing of attention can never be seen from the inside. The people it happens to notice only that everyone is finally working on what matters.

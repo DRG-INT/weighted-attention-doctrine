@@ -1,0 +1,138 @@
+@ La machine|Comment un système se souvient-il de ce qu'il savait, et du moment où il l'a su ?
+# Le cube à sept dimensions
+Jusqu'ici, il a été question de gens. Voici maintenant l'entrepôt où logent leurs conclusions.
+
+F: L'entrepôt a sept dimensions. Ses axes sont le domaine, le signal, la tranche de temps, la case de confiance, la couche, le plan de caractéristiques et le bloc.
+F: Les matrices mesurent de 441 à 9261 par côté. Les tuiles font 128 × 128, le stockage est creux par blocs, la compression est zstd, et chaque charge utile porte une somme de contrôle.
+
+Sept axes, cela impressionne plus que nécessaire. Chaque conclusion est une cote de bibliothèque : de quoi elle parle, de quel signal elle vient, de quand elle date, à quel point on s'y fie, quelle couche l'a écrite, de quelle mesure il s'agit, et où elle se trouve sur le disque. Qui connaît la cote trouve le livre ; les autres resserrent la recherche axe par axe.
+
+!kocka|La cote à sept dimensions et le cube de collecte à quatre dimensions. Le petit cube est une tranche du grand.
+
+Les deux dimensions ne doivent rien au hasard. 441 est le carré de 21, 9261 en est le cube. Pourquoi 21 ? La source n'en dit rien, et nous ne jouerons pas aux devinettes.
+
+F: Les instantanés sont copiés à l'écriture : ce qui est entré dans un instantané ne change plus.
+I: C'est la conscience de la doctrine, en version mécanique. À la question de savoir ce que nous savions le 3 mars, on ne peut répondre que si le 3 mars a été conservé.
+I: La case de confiance est un seul axe, alors que la qualité des preuves tient en quatre nombres. Les deux ne s'accordent que si la case contient un mot (faible, moyenne, élevée) et non un score agrégé.
+E: Les quatre valeurs de qualité vont sur le plan de caractéristiques, côte à côte et séparément. L'unique nombre de fiabilité du schéma (PbEvidence.reliability) ne peut désigner que la dimension SR.
+
+# Le temps, de la nanoseconde au mois
+F: Le temps de base est le temps Unix en nanosecondes. Huit échelles reposent dessus : nanoseconde, milliseconde, seconde, minute, heure, jour, semaine, mois.
+F: Le système choisit l'échelle qui porte le plus d'information. S'il ne peut pas choisir, il compte en heures. Les signaux rapides reçoivent les plus petites échelles, les campagnes les minutes et les heures, les questions stratégiques les jours, les semaines et les mois.
+
+!ido|Les huit échelles sur un axe logarithmique, et les questions qui leur conviennent.
+
+Choisir l'échelle, c'est la moitié de l'analyse. Qui regarde le climat minute par minute voit du bruit. Qui regarde une attaque informatique mois par mois voit des ruines.
+
+E: Chaque rapport indique son échelle, avec une phrase sur ce qu'on verrait un cran plus gros et un cran plus fin. Si le tableau se renverse avec l'échelle, cela fait partie de la conclusion.
+E: Trois dates se conservent séparément : celle du fait, celle de l'observation, celle où nous l'avons reçu. Les confondre fait naître beaucoup de fausses régularités.
+
+À Lorn aussi, tout tient à cela. On situait le début de l'engorgement au jour de la tempête, jusqu'à ce que quelqu'un demande si la statistique donnait la date du déchargement ou celle de l'enregistrement.
+
+# Les douze mesures de la collecte
+F: L'interface de collecte a quatre dimensions : domaine, signal, temps, confiance. À chacune de ses cellules sont attachées douze mesures logarithmiques.
+
+!tab_metrika|Les douze mesures, et la question à laquelle chacune répond.
+
+Pourquoi logarithmiques ? Parce qu'en matière de collecte, c'est le rapport qui compte. Passer d'une source à deux est un grand pas, passer de cent à cent une n'est rien. Le logarithme remet ces deux pas à leur place.
+
+I: Les douze mesures ne vont pas toutes dans le même sens. Plus de couverture est un bien, plus de retard un mal, et plus d'entropie signifie tantôt richesse, tantôt bruit. Il est donc interdit de les additionner, même si toutes sont des logarithmes.
+F: La preuve est une projection du signal : E = P(S). La source nomme cette opération, mais ne la définit pas.
+E: Tant que la projection n'est pas écrite, chaque conversion se justifie à la main. Une porte dont personne ne sait comment elle s'ouvre n'est pas une porte, c'est un trou.
+
+La collecte est une interface et non le noyau, parce que son appétit est sans fin. Placez-la au centre, et les questions servent de prétexte pour collecter encore. Placez-la au bord, et c'est la question qui décide de ce qu'on recueille, et aussi de ce qu'on laisse.
+
+# Quelle question poser d'abord
+F: Le but de l'attribution des tâches est de maximiser le rapport entre le gain d'information attendu et le coût.
+
+C'est le seul endroit où la source optimise, et elle contredit aussitôt sa propre règle, selon laquelle une preuve ne peut pas lancer d'optimisation.
+
+I: Les deux règles s'accordent si l'on classe les questions, et non le monde. On peut calculer quelle question nous apprendra le plus. On ne peut pas calculer de quelle personne, de quel groupe ou de quel pays s'occuper.
+
+L'idée du gain d'information attendu vient d'un article de Dennis Lindley paru en 1956 : une expérience vaut ce dont on s'attend qu'elle réduise notre incertitude. Prenons un petit exemple, avec trois explications auxquelles nous donnons, dans notre carnet, 50, 30 et 20 pour cent. L'incertitude est de 1,49 bit. Trois questions s'offrent à nous.
+
+!eig|Le gain attendu de trois questions, et ce gain par unité de coût. Exemple synthétique.
+
+La question A isole nettement la première explication et rapporte 0,40 bit, mais elle coûte trois. B rapporte 0,12 bit et coûte un. C est presque gratuite, seulement toutes les explications lui prédisent la même réponse : elle rapporte zéro bit. En rapport, A donne 0,132, B 0,118 et C zéro. Des trois, C est la plus tentante : elle est rapide, elle ne coûte rien, et elle donne l'impression de travailler.
+
+E: Toute demande de données indique entre quelles explications elle permettrait de trancher. Celui qui ne peut pas le dire pose une question C.
+E: Le rapport n'est qu'une suggestion. C'est un être humain qui décide de la demande, et il doit compter parmi les coûts ce que paient ceux qu'on observe.
+
+# Trajectoires, contrefactuels et limites de la prophétie
+F: Le système tient un vecteur d'état, calcule la différence entre deux états et guette les courbures soudaines. Il déroule aussi des contrefactuels : que se serait-il passé si.
+F: La même source exclut expressément la prévision.
+
+Il n'y a qu'une façon de tenir ces deux énoncés pour vrais en même temps.
+
+I: La trajectoire est celle de notre propre état, pas celle du monde. Elle montre comment bougent notre attention, notre confiance et le nombre de nos contradictions. La courbure signale que quelque chose nous a brusquement fait changer d'avis, et qu'il faut aller voir.
+I: Le contrefactuel concerne le passé et éprouve le poids des preuves : jugerions-nous autrement si celle-ci manquait ?
+E: Il est interdit de prolonger une trajectoire dans l'avenir. Qui veut une prévision en fait une, ouvertement, avec une probabilité, une date et le registre de ses erreurs. C'est un métier honnête. Ce n'est simplement pas celui-ci.
+
+# L'aiguilleur
+F: Les demandes de trois secteurs peuvent suivre des voies distinctes : celles de l'environnement et de l'économie sont scindées en deux, celles de la sécurité suivent deux chemins parallèles. Les niveaux de confiance pour l'acceptation anticipée sont 0,92, 0,95 et 0,97 ; en sécurité, l'acceptation anticipée est désactivée.
+
+!utvonal|Les trois secteurs de l'aiguilleur : seuil inférieur, seuil supérieur et niveau d'acceptation anticipée.
+
+I: C'est une règle d'ingénieur. Elle dit quand le système peut cesser de calculer, non ce qui est vrai. Elle ne viole pas l'interdiction des seuils tant qu'un être humain lit le résultat.
+
+Le plus beau détail est un interrupteur en position arrêt. En sécurité, la machine a beau être sûre à 97 pour cent, elle ne peut pas décider plus tôt. Quelqu'un a compris là exactement où la hâte coûte cher.
+
+F: Trois règles générales valent toujours : le délai de service peut être outrepassé, l'exécution spéculative peut être arrêtée, le journal est obligatoire.
+E: L'interrupteur d'arrêt est essayé chaque trimestre, sur le système réel, après annonce. Un interrupteur sur lequel personne n'a jamais appuyé n'est qu'un espoir.
+
+# Ce qui se calcule, et ce qui ne se calcule pas {szamol}
+Le 289X a fait l'objet d'un audit mathématique en octobre 2026. Il a réuni trente-quatre formules et noté à côté de chacune d'où elle vient : énoncée par la source, déduite de la source, ou simplement proposée. En douze points, il a déclaré que la source n'en dit pas assez, et n'a rien inventé pour combler le vide. C'est la même discipline que les lettres S, I et E de ce livre. Les formules se trouvent dans l'annexe F.
+
+!statusz|Le statut des trente-quatre formules. Seul le groupe de gauche correspond à ce que la source affirme elle-même.
+
+F: Quatre choses se calculent entièrement à partir du fichier : les sommes des poids, les priors, la forme de l'entrepôt et les axes du cube de collecte.
+I: Les formules des trajectoires, de la courbure, des contrefactuels et du gain d'information sont des propositions. Il est interdit d'en citer les résultats au nom de la source.
+
+Sur les douze points ouverts, nous en avons mené trois à leur terme pour ce livre, et un en partie. Les huit autres ne se règlent pas par le calcul : il faut que quelqu'un décide.
+
+## Le graphe des renvois
+L'audit laissait ouverte la question de savoir si les renvois internes du fichier forment une boucle. Nous les avons relevés. Le fichier se compose de 254 objets, avec 253 emboîtements et 17 renvois. Qu'il y ait ou non une boucle dépend du sens de lecture.
+
+!graf|Les flèches de supervision des sept enveloppes. Six mènent à la racine, la septième à elle-même.
+
+Si on lit l'emboîtement vers le haut, de l'enfant au parent, il n'y a pas de boucle, et le préordre de l'audit est un véritable ordre partiel. Si on le lit vers le bas, il y en a exactement une : LEADERSHIP_INTEL_META est placée sous sa propre supervision. Le défaut que nous avions trouvé en lisant les règles apparaît ici, sur le dessin, sous la forme d'une boucle.
+
+I: Dans le graphe réuni de l'audit, aucun chemin ne mène d'une autre enveloppe à LEADERSHIP_INTEL_META, car le renvoi ne part pas de l'enveloppe mais d'un champ qu'elle contient. Dire qu'elle est le plus grand élément n'est donc vrai que si l'on définit entre les enveloppes un ordre de supervision distinct.
+E: Nous définissons cet ordre ainsi : une enveloppe est placée sous une autre si elle lui délègue sa supervision. Dans cet ordre, LEADERSHIP_INTEL_META est le plus grand élément, et il n'y a pas de plus petit : les six autres ne sont pas comparables entre elles. NATO_SANDBOX est donc l'enveloppe par défaut, mais pas la plus « basse ».
+
+## Le renvoi qui ne mène nulle part
+Sur les dix-sept renvois, seize désignent une enveloppe existante. Le dix-septième se trouve à la place de la projection, sous le nom evidence_projection_P_v1, et le fichier ne contient aucune description de ce nom. L'opération la plus importante du système, ce P qui transforme le signal en preuve, est une étiquette collée sur une étagère vide.
+
+Voilà pourquoi la troisième partie exige une justification écrite à la main à côté de chaque preuve. Ce n'est pas un excès de prudence. Il n'y a tout simplement rien à automatiser.
+
+## Ce qui ne tient pas dans seize bits
+F: Le format numérique de l'entrepôt est float16.
+
+Ce format est petit et rapide, et il a une limite supérieure : 65 504. Le nombre le plus important du système est cent mille. Il n'y tient pas.
+
+!f16|Les poids des six catégories tiennent dans la plage du float16. Leur somme n'y tient pas.
+
+Nous avons essayé tout le tableau. Les trente-neuf poids de domaines et les six poids de catégories se représentent exactement, car ils sont divisibles par deux, quatre, huit ou seize là où il le faut. Leur somme déborde. Pour les priors, c'est l'inverse : aucun ne se représente exactement, mais l'écart ne dépasse nulle part 0,000013 et, additionnés dans l'ordre de la source, ils donnent exactement 1.
+
+E: Il est interdit de calculer une somme de contrôle des poids en float16. Les poids s'additionnent en nombres entiers de 32 bits, et le prior ne s'arrondit qu'à la fin.
+E: Une égalité parfaite peut aussi être due à la chance. La somme se vérifie donc également dans un autre ordre, ou en nombres entiers.
+
+## Ce qui reste
+La somme du tableau de physique et sa normalisation déclarée concordent : 10 000 dans les deux cas. Les empreintes du paquet sont en ordre, la signature n'est pas ce qu'elle prétend être ; le chapitre suivant en parle. Restent ouverts l'unité des mesures, le sens des seize composantes du vecteur d'état, le seuil de courbure, les limites des tranches de temps, la fonction de coût, l'estimation causale, la description des matrices à l'octet près, et P lui-même.
+
+E: Clore les points ouverts exige une nouvelle version. En attendant, les modules qui en dépendent portent dans les rapports la mention « non défini », et il est interdit d'utiliser leurs résultats.
+
+# Empreinte, signature, confiance
+F: Le fichier est la source authentique, le schéma fait autorité sur la structure, le binaire est la version qui tourne. Aucun changement silencieux n'est permis.
+F: Le manifeste donne deux empreintes pour chaque fichier : SHA-256 et SHA3-512.
+
+Nous avons recalculé les empreintes des trois fichiers, et celle du manifeste. Toutes concordent : les fichiers sont bien ceux que le manifeste décrit.
+
+Pour la signature, c'est autre chose. Le fichier l'appelle signature Ed25519. Selon la RFC 8032, une telle signature compte 64 octets. Celle-ci en compte 32. Nous avons cherché ce que c'était, et trouvé : c'est l'empreinte SHA-256 de l'empreinte du manifeste. N'importe qui peut la produire, sans aucune clé.
+
+I: Le paquet est protégé contre les dommages accidentels. Il ne l'est pas contre un remplacement délibéré, car celui qui remplace le fichier peut aussi recalculer les empreintes et cette « signature ».
+E: Tant qu'une vraie signature n'existe pas, l'origine du paquet se vérifie par un autre canal, et le mot « signé » du manifeste se lit entre guillemets.
+
+La notice du paquet qualifie d'incassables ses clés ML-DSA-87. La norme FIPS 204 est plus prudente : on les *croit* sûres, même face à un grand ordinateur quantique. Une doctrine qui exige de l'analyste qu'il explique sa confiance ne peut pas en dire plus sur la cryptographie que la norme elle-même.
+
+E: Le mot « incassable » ne figure dans aucun document relevant de cette doctrine. La forme correcte nomme la norme, la version et les conditions connues.

@@ -1,0 +1,82 @@
+@ Practice|What does all this look like on a Tuesday morning?
+# Twelve steps
+This is the course of an inquiry from beginning to end. It can be done on paper.
+
+!munkamenet|The twelve steps, and the four points where the work may stop.
+
+E: **1. The question.** Write it in one sentence, with a question mark. If it takes two sentences, it is two inquiries.
+E: **2. The envelope.** Name the one you are working in. If you don't know, it is NATO_SANDBOX.
+E: **3. The fields.** Choose three to seven of the thirty-nine and say why. At least one should be a field the client did not think of.
+E: **4. K and M.** Fix them, with a date.
+E: **5. The explanations.** Two to four, each with an owner.
+E: **6. The evidence.** Four values and four sentences for each item.
+E: **7. The tracks.** Calculate the ranges, at half K and double K as well.
+E: **8. The contradictions.** Enter them in the ledger, with type and owner.
+E: **9. The test.** Leave out the strongest item of evidence and calculate again.
+E: **10. The sentence.** The finding, three qualifiers, and what would change it.
+E: **11. The dissent.** The named dissenter writes the strongest refutation they can, and it goes out with the report.
+E: **12. The close.** A snapshot, a hash, and a date on which you will look again.
+
+The first inquiry done this way will be slower than one done without it. The gain comes at the fourth step and the eighth: you no longer have to argue again and again about what was being calculated, or remember what didn't add up.
+
+# Lorn in twelve steps
+Let's go back to the port and do the whole thing. The country, the data and the people are invented.
+
+**The question.** Why have containers been piling up in the port of Lorn for three weeks? **The envelope:** NATO_SANDBOX. **The fields:** the port's management suspected a cyber attack and the ministry sabotage. The analyst added trade, climate and supply chains. Supply chains are the field the client did not think of. **K and M:** five items of evidence are expected, so K is 20 and M is 4.
+
+**The explanations.** The first is a software fault in the cranes. The second is the storm. The third is deliberate sabotage. The fourth is that the diversion of ships had already upset the schedule earlier on. Each was given an owner; sabotage went to the analyst who believed in it least.
+
+**The evidence and the tracks** are familiar (see chapter [[lorn]]). Hybrid warfare fell to between 17.6 and 19.8, supply chains rose to between 17.8 and 18.4, and climate stands between 22.1 and 24.2.
+
+**The contradiction.** Here the story turns. The track for climate is the highest, because the data on the storm are excellent. According to the customs statistics, though, the congestion began nine days earlier. The storm is well attested and still cannot be the first cause. That is narrative against structure: entry C-01, status unresolved.
+
+It is worth stopping here for a minute. The tracks share out attention, not truth. The highest track means that this is what we know most about. It does not mean that this is the cause. Anyone in Lorn who read the tracks as an answer would have blamed the storm.
+
+**The test.** If we leave out the customs statistics, the contradiction in the dates goes with them, and the storm is left as the obvious explanation. The finding is therefore fragile.
+
+**The sentence.** "The congestion probably began before the storm, and the storm made it worse. Medium confidence, wide uncertainty, fragile interpretation. It would change if the customs statistics showed the date of entry and not the date of unloading. A single source of poor quality points to sabotage; we do not rule it out, and we are watching it."
+
+**The dissent.** The named dissenter argues that the fault in the cranes could also have started nine days before the storm without anyone reporting it. They ask for the maintenance log. It is a good request, because it separates two explanations: if the log is clean the software fault is weakened, and if it isn't the storm loses its leading role.
+
+**The close.** A snapshot, a hash, and another look in fourteen days. What caused the congestion in the end, we won't say. In real life nobody tells you on the day of the report either.
+
+# Where the source breaks {tores}
+An honest doctrine says where it is weak. While making this book we found sixteen places where the 289X contradicts itself or its accompanying papers. The full list is in Annex D. Here are the four that matter most.
+
+**The supervisor supervises itself.** The rules forbid self-supervision and require a single root. The topmost envelope, LEADERSHIP_INTEL_META, delegates its supervision to itself. This cannot be solved inside the machine, because there will always be a top level.
+
+E: The supervisor of the topmost envelope stands outside the system: a named person or body that receives neither instructions nor pay from it, and that has the right to order a freeze.
+
+**The running layer asks for the widest authority.** This has a chapter to itself ([[god]]).
+
+**The plan is bigger than the house.** The source aims at no fewer than 40 categories, 350 fields and 2,500 leaves. The extended register has 17 categories and 25 fields, without weights; the weighted table has 6 and 39, plus 10 leaves. There is no shame in the difference, but anyone who quotes the target as an accomplished fact is making a mistake.
+
+I: The extended register has no weights and therefore no priors. Until it does, the names of its fields may be used as labels, but they cannot be given attention.
+
+**Nothing says where the weights came from.** This is the greatest gap. The log tells us what was changed, but not why one weight is 6,200 and another 3,800. The priors thus carry one editor's experience, with no name and no method attached.
+
+E: The next version must include the origin of the weights: who gave them, in answer to what question, independently or together, and how far apart they were. Until then the weights must be called a starting proposal.
+
+# How all this can be abused
+Every tool also describes its own abuse, if it is read closely enough. Better that we write it down ourselves.
+
+**The target list.** Someone sorts the fields, then assigns groups to the fields and names to the groups. The first step is a forbidden ranking, the second a forbidden operational mapping, and the third does harm to people. *What to do: freeze it.*
+
+**The armour.** The report is so full of numbers and tracks that nobody dares to ask a question. *What to do: ask for the strongest item of evidence, on paper, in one sentence.*
+
+**The comfortable envelope.** Halfway through, the work moves to a wider envelope, because "it's just this once". *What to do: close the inquiry and start again under a new header.*
+
+**Perpetual uncertainty.** This is the doctrine's own disease. Since contradictions may stay unresolved and percentages are forbidden, a timid analyst can hide behind "wide uncertainty" for years. *What to do: ask for the end of the sentence. What would change it? If there is no answer, there is no analysis.*
+
+**The machine as witness.** "According to the system." The system has no opinions. *What to do: ask for the name of whoever graded the evidence.*
+
+E: Nobody may suffer any disadvantage for reporting abuse. The report goes to the supervisor, not to the boss of the person reported.
+
+# What this book promises
+At the beginning we pictured an office with a hundred hours of attention to share out. By now we know that there is a proposal for sharing it, and that the proposal is not a prophecy. We know that evidence has four faces and that none may be hidden behind another. We know that two true statements can live side by side if there is a ledger to write them in. We know who may decide and who may not.
+
+This system will not prevent the next surprise. None can, and you should be wary of any that says so. What it can do is let you turn back the pages on the morning after, and see where we were looking, what we saw, what we did not believe, and who it was that spoke up.
+
+E: The first duty of this doctrine is to review itself. Two years after its first use or after ten closed inquiries, whichever comes sooner, every article marked E must be voted on again. Any article for which nobody can offer an argument from practice is to be struck out.
+
+> When someone asks how much is certain, the right answer is a question: what do you need it for?

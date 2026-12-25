@@ -1,0 +1,138 @@
+@ The machine|How does a system remember what it knew, and when it knew it?
+# The seven-dimensional cube
+So far this has been about people. Now comes the store where their findings live.
+
+F: The store has seven dimensions. Its axes are field, signal, time bucket, confidence bin, layer, feature plane and block.
+F: Matrices may measure between 441 and 9,261 along each side. Tiles are 128 × 128, storage is block-sparse, compression is zstd, and every payload carries a checksum.
+
+Seven axes sound more alarming than they are. Every finding is a shelf mark: what it is about, which signal it came from, when, how far we trust it, which layer wrote it, which metric it is, and where it sits on the disk. If you know the mark you can find it, and if you don't you can narrow the search one axis at a time.
+
+!kocka|The seven-dimensional shelf mark and the four-dimensional collection cube. The smaller cube is a slice of the larger.
+
+The two sizes are no accident. 441 is twenty-one squared and 9,261 is twenty-one cubed. Why twenty-one, the source does not say, and we won't guess.
+
+F: Snapshots are copy-on-write: once something is in a snapshot, it does not change.
+I: This is the doctrine's conscience in mechanical form. The question of what we knew on the third of March can only be answered if the third of March has been kept.
+I: The confidence bin is a single axis, while the quality of evidence is four numbers. The two are compatible only if the bin holds a word (low, medium, high) and not a combined score.
+E: The four quality values go on the feature plane, side by side and separately. The single reliability number in the schema (PbEvidence.reliability) may only stand for the SR dimension.
+
+# Time, from the nanosecond to the month
+F: The base time is Unix time in nanoseconds. Eight scales are built on it: nanosecond, millisecond, second, minute, hour, day, week, month.
+F: The system chooses the scale that carries the most information. If it cannot choose, it uses hours. Fast signals get the smallest scales, campaigns get minutes and hours, strategic questions get days, weeks and months.
+
+!ido|The eight scales on a logarithmic axis, and the questions that suit them.
+
+Choosing the scale is half the analysis. Watch the climate by the minute and you see noise. Look at a network attack by the month and you see ruins.
+
+E: Every report states its scale, with one sentence on what would show at one step coarser and one step finer. If the picture turns over with the scale, that is part of the finding.
+E: Three times are stored separately: when it happened, when it was observed and when it reached us. Confusing them is the source of many false patterns.
+
+In Lorn everything hangs on this too. The start of the congestion was put on the day of the storm until somebody asked whether the statistics showed the date of unloading or the date of entry.
+
+# The twelve measures of collection
+F: The collection interface has four dimensions: field, signal, time and confidence. Twelve logarithmic metrics belong to each of its cells.
+
+!tab_metrika|The twelve metrics, and the question each one answers.
+
+Why logarithmic? Because in collection it is the ratio that counts. Going from one source to two is a big step, and from a hundred to a hundred and one is nothing. A logarithm puts both steps in their place.
+
+I: The twelve metrics do not all point the same way. More coverage is good, more delay is bad, and more entropy sometimes means richness and sometimes noise. They may therefore not be added together, even though all of them are logarithms.
+F: Evidence is a projection of the signal: E = P(S). The source names the operation of projection but does not define it.
+E: Until the projection has been written down, every conversion must be justified by hand. A gate that opens in a way nobody can explain is not a gate but a hole.
+
+Collection is an interface and not the core because its appetite is endless. Put it in the middle and questions become a pretext for collecting more. Put it at the edge and the question decides what we collect, and also what we leave alone.
+
+# Which question first
+F: The aim of tasking is to maximise the ratio of expected information gain to cost.
+
+This is the only place where the source optimises, and it promptly contradicts its own rule that evidence may not start an optimisation.
+
+I: The two rules are compatible if what we rank is questions and not the world. We may work out which question would teach us more. We may not work out which person, group or country to go after.
+
+The idea of expected information gain comes from a paper by Dennis Lindley of 1956: an experiment is worth as much as it can be expected to reduce our uncertainty. Here is a small example, with three explanations to which we give 50, 30 and 20 per cent in our own notebook. The uncertainty is 1.49 bits. We can ask one of three questions.
+
+!eig|The expected gain of three questions, and the gain per unit of cost. Synthetic example.
+
+Question A separates the first explanation sharply from the others and brings 0.40 bits, but costs three. B brings 0.12 bits and costs one. C is almost free, only every explanation predicts the same answer to it, so it brings nothing. As ratios, A gives 0.132, B 0.118 and C zero. Of the three, C is the most tempting: it is quick, it is cheap, and it feels like work.
+
+E: Every request for data must say which two explanations it would tell apart. Anyone who cannot say so is asking a C question.
+E: The ratio is a suggestion. A human decides on the request, and what the people under observation pay must be counted among the costs.
+
+# Trajectories, counterfactuals and the edge of prophecy
+F: The system keeps a state vector, calculates the difference between two states and watches for sudden curvature. It also runs counterfactuals: what would have happened if.
+F: The same source explicitly rules out forecasting.
+
+There is only one way for both statements to be true.
+
+I: The trajectory is that of our own state, not of the world. It shows how our attention, our confidence and the number of our contradictions are moving. Curvature shows that something has suddenly changed our minds, and that this needs looking into.
+I: The counterfactual concerns the past and tests the weight of evidence: would we judge otherwise if this one item were missing?
+E: A trajectory may not be extended into the future. Anyone who wants a forecast should make one openly, with a probability, a date and a record of past errors. It is an honest trade. It just isn't this one.
+
+# The router
+F: Requests from three areas may take separate routes: environmental and economic requests are split in two, security requests run on two parallel paths. The confidence levels for early acceptance are 0.92, 0.95 and 0.97, and for security early acceptance is switched off.
+
+!utvonal|The router's three areas: lower and upper threshold and the level for early acceptance.
+
+I: This is an engineering rule. It concerns when the system may stop calculating, not what is true. It does not breach the ban on thresholds as long as a human reads the output.
+
+The finest detail here is a switch that is turned off. In security the machine may not decide early, however sure it is, not even at 97 per cent. Somebody understood exactly where haste is expensive.
+
+F: Three general rules always apply: service times may be overridden, speculative runs may be stopped, and logging is mandatory.
+E: The stop switch must be tried every quarter, on the live system, after notice has been given. A switch that has never been pressed is only a hope.
+
+# What can be calculated, and what cannot {szamol}
+A mathematical audit of the 289X was made in October 2026. It collected thirty-four formulas and noted beside each where it comes from: stated by the source, derivable from it, or merely proposed. At twelve points it declared that the source gives too little to go on, and it invented nothing to fill the gap. That is the same discipline as the letters S, I and E in this book. The formulas are in Annex F.
+
+!statusz|The standing of the thirty-four formulas. Only the group on the left is what the source itself asserts.
+
+F: Four things can be calculated from the file alone: the sums of the weights, the priors, the shape of the store and the axes of the collection cube.
+I: The formulas for trajectories, curvature, counterfactuals and information gain are proposals. Their results may not be cited in the name of the source.
+
+Of the twelve open points we worked three through to the end for this book, and one in part. The remaining eight cannot be settled by calculation. Somebody has to decide them.
+
+## The graph of references
+The audit left open whether the file's internal references contain a loop. We extracted them. The file consists of 254 objects, with 253 nestings and 17 references. Whether there is a loop depends on the direction.
+
+!graf|The supervision arrows of the seven envelopes. Six lead to the root and the seventh to itself.
+
+Read the nesting upwards, from child to parent, and there is no loop, so the audit's preorder is a true partial order. Read it downwards and there is exactly one: LEADERSHIP_INTEL_META is under its own supervision. The fault we had already found by reading the rules shows up here in the drawing as a loop.
+
+I: In the audit's combined graph no path leads from any other envelope to LEADERSHIP_INTEL_META, because the reference starts not from the envelope but from a field inside it. The claim that it is the greatest element therefore holds only if a separate order of supervision is defined among the envelopes.
+E: We define that order as follows: one envelope stands below another if it delegates its supervision to it. In this order LEADERSHIP_INTEL_META is the greatest element, and there is no least: the other six cannot be compared with one another. NATO_SANDBOX is thus the default but not the "bottom".
+
+## The one reference that leads nowhere
+Of the seventeen references sixteen point to an envelope that exists. The seventeenth stands where the projection should be, under the name evidence_projection_P_v1, and the file contains no description of that name. The most important operation in the system, the P that makes evidence out of signal, is a label pointing to an empty shelf.
+
+That is why Part Three demands a handwritten justification beside every item of evidence. We are not being fussy. There is simply nothing to automate.
+
+## What does not fit in sixteen bits
+F: The number format of the store is float16.
+
+The format is small and fast, and it has an upper limit: 65,504. The most important number in the system is a hundred thousand. It does not fit.
+
+!f16|The weights of the six categories fit within the range of float16. Their total does not.
+
+We tried the whole table. All thirty-nine field weights and all six category weights can be represented exactly, because they are divisible by two, four, eight or sixteen wherever they need to be. Their total overflows. The priors behave the other way round. None of them can be represented exactly, but the error is nowhere greater than 0.000013, and added up in the order of the source they come to exactly 1.
+
+E: A checksum of weights may not be calculated in float16. The weights must be added as 32-bit whole numbers, and the prior rounded only at the end.
+E: An exact match can also be luck. The sum must therefore be checked in a different order as well, or done in whole numbers.
+
+## What is left
+The total of the physics table and its stated normalisation agree: both are 10,000. The hashes of the package are in order, and the signature is not what it says it is; the next chapter deals with that. Still open are the units of the metrics, the meaning of the sixteen components of the state vector, the threshold for curvature, the boundaries of the time buckets, the cost function, the causal estimate, the byte-level description of the matrices, and P itself.
+
+E: Closing the open points requires a new version. Until there is one, modules that depend on them must be marked "not defined" in reports, and their results may not be used.
+
+# Hash, signature, trust
+F: The file is the authentic source, the schema is the authority on structure, and the binary is what runs. Silent changes are forbidden.
+F: The manifest gives two hashes for every file: SHA-256 and SHA3-512.
+
+We recalculated the hashes of all three files, and that of the manifest. They all match, so the files are the ones the manifest describes.
+
+The signature is another matter. The file calls it an Ed25519 signature. According to RFC 8032 such a signature is 64 bytes long. This one is 32. We looked into what it might be, and found out: it is the SHA-256 hash of the manifest's own hash. Anyone can produce that, without any key.
+
+I: The package is protected against accidental damage. It is not protected against deliberate substitution, because whoever replaces the file can recalculate the hashes and this "signature" too.
+E: Until a real signature exists, the origin of the package must be confirmed through another channel, and the manifest's word "signed" must be read in quotation marks.
+
+The accompanying sheet calls the package's ML-DSA-87 keys unbreakable. The standard, FIPS 204, is more careful: they are *believed* to be secure, even against a large quantum computer. A doctrine that requires analysts to explain their confidence cannot say more about cryptography than the standard does.
+
+E: The word "unbreakable" may not appear in any document under this doctrine. The correct form names the standard, the version and the known conditions.

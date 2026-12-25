@@ -1,0 +1,61 @@
+{
+ "objektumok": 254,
+ "beagyazas": 253,
+ "ref": 17,
+ "hibas_ref": [
+  [
+   "cube_system.global_cube_7d.feature_plane_catalog.planes[0].projection",
+   "evidence_projection_P_v1"
+  ]
+ ],
+ "kor_gyermek_szulo": 0,
+ "kor_szulo_gyermek": [
+  [
+   "COMPACTIBILITY_ENVELOPES.LEADERSHIP_INTEL_META",
+   "COMPACTIBILITY_ENVELOPES.LEADERSHIP_INTEL_META.spec",
+   "COMPACTIBILITY_ENVELOPES.LEADERSHIP_INTEL_META.spec.governance_awareness",
+   "COMPACTIBILITY_ENVELOPES.LEADERSHIP_INTEL_META.spec.governance_awareness.delegation",
+   "COMPACTIBILITY_ENVELOPES.LEADERSHIP_INTEL_META"
+  ]
+ ],
+ "meta_elerheto_R_szerint": {
+  "LEADERSHIP_INTEL_META": true,
+  "NATO_SANDBOX": false,
+  "NATO_NO_SANDBOX": false,
+  "DIANA_RESEARCH": false,
+  "MULTI_AGENCY_RESEARCH": false,
+  "GOD_MODE": false,
+  "LEADERSHIP_INTEL_SANDBOX": false
+ },
+ "delegacio": {
+  "LEADERSHIP_INTEL_META": "COMPACTIBILITY_ENVELOPES.LEADERSHIP_INTEL_META",
+  "NATO_SANDBOX": "COMPACTIBILITY_ENVELOPES.LEADERSHIP_INTEL_META",
+  "NATO_NO_SANDBOX": "COMPACTIBILITY_ENVELOPES.LEADERSHIP_INTEL_META",
+  "DIANA_RESEARCH": "COMPACTIBILITY_ENVELOPES.LEADERSHIP_INTEL_META",
+  "MULTI_AGENCY_RESEARCH": "COMPACTIBILITY_ENVELOPES.LEADERSHIP_INTEL_META",
+  "GOD_MODE": "COMPACTIBILITY_ENVELOPES.LEADERSHIP_INTEL_META",
+  "LEADERSHIP_INTEL_SANDBOX": "COMPACTIBILITY_ENVELOPES.LEADERSHIP_INTEL_META"
+ },
+ "f16_osszsuly_tulcsordul": true,
+ "f16_max": 65504,
+ "f16_pontos_sulyok": 39,
+ "f16_kategoria": true,
+ "f16_pontos_priorok": 0,
+ "f16_priorosszeg": 1.0,
+ "f16_max_elteres": 1.2939453124999334e-05,
+ "fizika": [
+  10000,
+  10000
+ ],
+ "meret_csempe": [
+  [
+   441,
+   3.4453125
+  ],
+  [
+   9261,
+   72.3515625
+  ]
+ ],
+ "f16_MB": 171.532242
+}

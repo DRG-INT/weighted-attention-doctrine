@@ -1,0 +1,88 @@
+@ Order|Who decides, who analyses, and what happens when the two are confused?
+# The four layers
+F: The system has four layers, from the top down: governance, meta-analytics, analytical core, collection interface.
+F: The governance layer may not project downwards into the analytical core. The analytical core may not carry authority upwards into governance.
+
+!retegek|The four layers and the two forbidden directions.
+
+The two prohibitions are interesting as a pair. The first guards against political pressure: a leader may say what the question is, but not what the answer is. The second guards against the analysts' own temptation. They may say what they see, but the fact that they see the most does not put them in charge.
+
+F: Types of weight may not be mixed. A prior may not be converted silently. No decision may be derived from the analysis.
+I: Two weights are of different types if they were added up differently. In the 289X the six fields of physics are normalised to ten thousand units and everything else to a hundred thousand. The 2,200 units of quantum physics and the 2,600 of global trade cannot be compared.
+
+The physics table is an orphan, as it happens: six fields with no leaves and no link to the rest. Its lineage shows it to be a remnant of an earlier and larger system. We have left it where the source left it, but we do not use it in analysis.
+
+# Seven envelopes
+According to the source the system never "just runs". It always runs inside an envelope, and the envelope says what is allowed.
+
+F: There are seven envelopes, and the list is closed. A new envelope may not be named in free text.
+F: The default envelope is NATO_SANDBOX: analysis only, with no operational or prescriptive output.
+
+!boritek|The seven envelopes and eight of their permissions, according to the source. Filled square: allowed. Empty square: forbidden.
+
+Read the table by columns. Live control and operational detail are forbidden in six envelopes and allowed only in the seventh, the one called GOD_MODE. Prescriptive output is allowed in two, adaptive learning in four.
+
+The source does not explain the tiers T10 to T15. All we know is that a higher number means a wider scope.
+
+I: The abbreviations in the envelope names are internal identifiers of the file. They imply neither an authorisation nor any connection with the organisations named.
+E: When two envelopes conflict, the stricter applies. If it cannot be established which is stricter, NATO_SANDBOX applies.
+E: The envelope is named before the inquiry begins and stated in the header of the report, and it may not be widened along the way. It may be narrowed at any time.
+
+# The envelope we do not open {god}
+GOD_MODE lifts every guard. Its own note says that the user assumes full responsibility. Yet the source says three different things about it in three places.
+
+F: According to the table of envelopes, every guard may be overridden and separate acknowledgement by the user is required.
+F: The note to the same entry adds that in the NATO build the constraints remain enforced. According to the change log the mode remains constrained and non-absolute.
+F: The metadata of the only active built-in layer, however, refer to GOD_MODE itself, with absolute authorisation, while the summary of that same layer permits analytical purposes only.
+
+This is more than a nuance. The running part of the system asks for the widest authority there is and promises, in the same breath, not to use it.
+
+I: The way out is the principle of the stricter rule. The prohibitions in the summary concern the layer's purpose; the authorisation concerns only its means. Means may not overrule purpose.
+E: Under this doctrine GOD_MODE may not be used. If someone needs a thing that the other six envelopes forbid, they are not doing analysis and must look for another rulebook, one that has a legal mandate, a commander and a responsible person in it.
+
+The name is a problem too. Omnipotence is not an authorisation but the absence of one: the situation in which nobody can say who gave permission. Among the six principles of NATO's strategy on artificial intelligence is governability, meaning that a system can be disengaged or switched off. What cannot be stopped should not be used.
+
+# Leading analysis
+F: The chapter on leadership draws on Bruce E. Pease's book Leading Intelligence Analysis (2019).
+F: Five principles. The leader's job is to manage uncertainty, not to abolish it. Confidence must be explainable, not merely asserted. Analytic judgement must be separated from decision authority. A healthy analytic culture surfaces what is fragile early. Disagreement and alternative hypotheses are assets to a leader.
+F: Four things are expected of the leader: to require analysts to say what makes them confident, to encourage them to name their sources of uncertainty, to prevent premature agreement and false precision, and to protect the analysis from pressure within the organisation.
+
+The principles are easy to sign and hard to keep, because leaders are praised for quick and certain answers. So this book adds four habits that can be put in a diary.
+
+E: **The first question.** The leader's first question at every meeting is "What don't we know?" Until that has an answer, findings are not discussed.
+E: **Rank in reverse.** The most junior analyst speaks first and the leader last.
+E: **The named dissenter.** Every main finding has a named person whose task is to refute it. The task rotates and is not a punishment.
+E: **The pressure log.** If anyone asks for a finding to be made firmer or softer, the request is logged with the name of whoever made it. The request is not forbidden. Leaving no trace of it is.
+
+F: Meta-supervision may help the other envelopes by interpretation only. It may not give direct orders, and it must leave a trail.
+
+In his study of defence analysis Major Kwoun warns that analysis at the tactical, operational and strategic levels differs so fundamentally that expertise in one does not carry over to the others. Leaders need to bear that in mind as well: a good analyst at the wrong level is a poor analyst.
+
+# How a weight may change
+F: Three changes are allowed: adding a field, merging synonyms and splitting leaves.
+F: Three changes are forbidden: reweighting by appeal to an event, political reweighting and operational mapping.
+F: Reweighting requires three things: a new version, a full list of differences and a written justification.
+
+The most important ban is the first. After an attack, an epidemic or a market crash, everybody feels that the weights were wrong. Perhaps they were. But straight after the event we cannot tell a bad weight from a bad day. Heuer says that mindsets form quickly and resist change. Fright forms one too, and it is seldom a good one.
+
+E: For ninety days after an event no proposal to change a weight may be submitted. Proposals arriving in the meantime are collected and opened together on the ninetieth day.
+E: The proposal must state what observation would refute the new weight. If none can be named, the proposal is an opinion.
+
+The source itself offers an example of how to do it. Version 1.1 took in seven new fields, among them open sources, data governance and One Health, split the leaves of two fields and recorded its reasons in the log. The category totals did not change.
+
+There is a counter-example too. Two fields in the 289X file still carry the name 257X (release_name and version_tag), and its schema still says 288X. The table of weights matches its predecessor exactly, so the content has not suffered, but the rule against silent changes ought to cover labels as well.
+
+# Birth, freeze, death
+F: The system has five phases: construction, analytical use, freeze, archive, termination. The 289X is in the second.
+
+!eletciklus|The five phases, and the conditions that lead from one to the next.
+
+Most descriptions of a system end when it goes into service. This one describes its death as well, and that makes it a grown-up.
+
+F: The system must be frozen if its task is complete, if the institutional review has ended, if it comes under pressure to be used operationally, or if there is a risk of reinterpretation.
+
+The third condition is remarkable. A freeze here is not a failure but a defence. If someone wants the map of attention turned into a target list, the doctrine does not argue. It closes the book.
+
+E: Anyone who works with the system may call for a freeze. The call takes effect at once and must be ruled on within seven days. An unjustified freeze costs a few lost days. A missed one can cost a great deal more.
+F: Archiving produces an immutable export, descriptive metadata and a hash. After termination the system may only be cited.
+F: What may be handed over is the frozen file, the methodology, the stop rules and the log. What may not be handed over is interpretive authority, the right to update, any implied recommendation and any operational model derived from it.

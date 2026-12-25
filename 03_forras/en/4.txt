@@ -1,0 +1,78 @@
+@ Contradiction and speech|What should we do with two true statements that cannot stand side by side? And how do we say so?
+# The four kinds of contradiction
+Most organisations treat a contradiction as an error and try to make it disappear before the boss sees it. The 289X treats it as an asset.
+
+F: Four kinds of contradiction are distinguished: data against data, interpretation against interpretation, field against field, and narrative against structure.
+F: A contradiction may stay unresolved. Forcing its resolution is prohibited.
+
+!ellentmondas|The four kinds of contradiction, and the question each one is best opened with.
+
+**Data against data.** Two measurements disagree. In Lorn the port says the cranes stopped yesterday, the shipping company says three days ago. The trouble is usually a clock, a time zone or a definition. Begin by asking whether both were measuring the same thing.
+
+**Interpretation against interpretation.** There is one set of data and there are two explanations. This is the natural state of analysis, and the diagnostic question helps: which data would surprise the first explanation, and which the second?
+
+**Field against field.** Two professions use different words for the same thing, or the same word for different things. To epidemiology, movement data save lives. To data protection, they are a risk. Neither is mistaken.
+
+**Narrative against structure.** The story is neat, only the numbers won't have it. Everybody knows that the storm caused the congestion, but the congestion began before the storm. This is the most valuable kind, because everyone likes a neat story and nobody checks it.
+
+E: A contradiction between narrative and structure is reported at the front of the report. It may not be buried in an annex.
+
+# The ledger of contradictions
+F: Every contradiction gets an entry: identifier, type, fields concerned, status and action. The default status is unresolved. The default action is to maintain parallel hypotheses.
+
+The source provides five fields. In practice three more are needed, or the ledger turns into a graveyard.
+
+E: Each entry must also say what would resolve the contradiction, who is watching it, and when it will be looked at again.
+E: An entry may not be deleted. It may be closed, with the reason and the name of whoever closed it.
+
+!tab_konyv|A completed page from the ledger of contradictions. Invented example.
+
+Maintaining parallel hypotheses is expensive. You have to keep up two stories instead of one, and everybody has a favourite. What makes the method work is that the minority explanation has an owner too, whose job is to keep it alive in its strongest form.
+
+E: No more than four hypotheses may run in parallel in one inquiry. To admit a fifth, one must be closed or two merged.
+
+The limit of four is human, not mathematical. With five, nobody remembers them all, and nobody argues with a hypothesis they have forgotten.
+
+# How to say how sure we are
+F: Confidence may be expressed in three ways: low, medium or high confidence; wide or narrow uncertainty; stable or fragile interpretation.
+F: It is forbidden to give the probability of an event as a percentage, and equally to give risk scores, time-bound forecasts or a ranking of what to act on.
+
+The three pairs answer three separate questions, so it pays to use all of them.
+
+- **Confidence:** how good is the ground we are standing on?
+- **Uncertainty:** how many different things still fit what we know?
+- **Stability:** what happens if a single item of evidence is pulled out?
+
+A finding can be high in confidence and still fragile: the source is excellent, but there is only one. It can be low in confidence and stable: many weak signals point one way, and any of them could go. Someone who says only "medium confidence" is keeping quiet about both.
+
+E: Every main finding carries three qualifiers, in this order, and one sentence on what would change it.
+E: Stability has to be tested: leave out the strongest item of evidence and recalculate the tracks. If the picture changes, the finding is fragile.
+
+For Lorn it goes like this: "The cause of the congestion was probably present before the storm. Medium confidence, wide uncertainty, fragile interpretation, because it rests on a single set of statistics. It would change if customs corrected the reporting date."
+
+# Words, percentages and what they cost
+Here the doctrine is stricter than most of the profession, and that should not be passed over in silence.
+
+In 1964 Sherman Kent proposed attaching numbers to analysts' words, because "a serious possibility" meant twenty per cent to one reader and eighty to another. The standard now in force in American intelligence, ICD 203, has seven steps, each with a band of percentages. The British yardstick also has seven, with deliberate gaps between them so as not to give an impression of precision.
+
+!mertek|The American (ICD 203) and British probability scales, and below them the expressions of the 289X, which do not denote probability.
+
+The 289X does not allow the probability of an event to be given as a percentage at all. That has a price. Someone who never gives a number can never be held to it, and never learns how often they are wrong. That is why the authors of ICD 203 accepted numbers.
+
+I: The ban applies to output. The source does not forbid analysts to think in numbers in their own notebooks.
+E: The analyst keeps a private log of estimates, noting beside each finding how probable they think it is and when the answer will be known. The log does not go into the report and nobody is appraised on it. Its only purpose is to show its author how well they judge.
+
+One rule of ICD 203, on the other hand, is worth taking over word for word.
+
+E: An expression of confidence and an expression of likelihood may not stand in the same sentence. From "unlikely, with high confidence" the reader understands neither.
+
+# What a method is worth
+The profession is fond of structured methods. The most famous is the analysis of competing hypotheses, Heuer's table: explanations across the top, evidence down the side, and the winner is the one with least against it.
+
+The method has been tested. In 2019 Dhami, Belton and Mandel ran an experiment with fifty analysts, assigned at random. Those trained in the method did not follow all its steps, the evidence that it reduced confirmation bias was mixed, and it may have made judgements less consistent. In 2020 Karvetski and Mandel returned to the question with 227 participants and uncertain evidence. The group using the method did no better in any respect.
+
+I: It does not follow that the table is useless. It does follow that filling in the table proves nothing.
+E: No method may be cited as justification for a conclusion. Instead of "we reached this by structured analysis", show which item of evidence was decisive.
+E: This doctrine is no exception. The four-track update is this book's proposal, and nobody has measured it in an experiment. Whoever adopts it should measure it: give the same case to two groups, one with the method and one without, and compare the results.
+
+A doctrine that demands evidence of everyone except itself isn't a doctrine. It is a costume.

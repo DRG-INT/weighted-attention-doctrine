@@ -1,0 +1,8 @@
+pease|https://www.cia.gov/resources/csi/studies-in-intelligence/volume-63-no-4/leading-intelligence-analysis-lessons-from-the-cias-analytic-frontlines
+natoai|https://www.nato.int/en/about-us/official-texts-and-resources/official-texts/2021/10/22/summary-of-the-nato-artificial-intelligence-strategy
+dhami|https://strathprints.strath.ac.uk/69049/
+mandel|https://www.cambridge.org/core/product/9ED40E4658EE77914D2C7A265154B59A/core-reader
+lindley|https://projecteuclid.org/euclid.aoms/1177728069
+sat24|https://link.springer.com/article/10.1186/s41235-024-00560-y
+berkeley|https://www.ohchr.org/en/publications/policy-and-methodological-publications/berkeley-protocol-digital-open-source
+hybrid|https://www.hybridcoe.fi/hybrid-threats-as-a-phenomenon/

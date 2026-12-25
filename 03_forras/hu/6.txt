@@ -1,0 +1,138 @@
+@ A gép|Hogyan emlékszik egy rendszer arra, amit tudott, és arra is, mikor tudta?
+# A hétdimenziós kocka
+Az elemzők eddig emberekről olvastak. Most a raktár következik, ahol a megállapítások laknak.
+
+F: A tár hétdimenziós. A tengelyei: terület, jel, idővödör, bizalmi rekesz, réteg, jellemzősík és blokk.
+F: A mátrixok mérete tengelyenként 441 és 9261 között lehet. A csempék mérete 128 × 128, a tárolás blokkosan ritka, a tömörítés zstd, és minden adatcsomaghoz ellenőrző összeg tartozik.
+
+A hét tengely ijesztőbb, mint amilyen. Minden megállapítás egy polccím: miről szól, melyik jelből, mikorról, mennyire bízunk benne, melyik réteg írta, melyik mérőszám, és hol van a lemezen. Aki tudja a címet, megtalálja, aki nem, az tengelyenként szűkíthet.
+
+!kocka|A hétdimenziós cím és a négydimenziós gyűjtési kocka viszonya. A négydimenziós kocka a nagy szelete.
+
+A két méret nem véletlen. A 441 a 21 négyzete, a 9261 a 21 köbe. Hogy miért 21, arról a forrás hallgat, és mi sem találgatunk.
+
+F: A pillanatképek íráskor másolnak: ami egyszer bekerült egy pillanatképbe, az nem változik meg.
+I: Ez a doktrína gépi lelkiismerete. A kérdésre, hogy mit tudtunk március harmadikán, csak akkor lehet felelni, ha március harmadika megmaradt.
+I: A bizalmi rekesz egyetlen tengely, a bizonyíték minősége viszont négy szám. A kettő csak úgy fér össze, ha a rekesz szót tárol (alacsony, közepes, magas), nem pedig összevont pontszámot.
+K: A négy minőségi érték a jellemzősíkra kerül, egymás mellé, külön-külön. A sémában szereplő egyetlen megbízhatósági szám (PbEvidence.reliability) csak az SR dimenziót jelentheti.
+
+# Idő, a nanoszekundumtól a hónapig
+F: Az alapidő a Unix-idő nanoszekundumban. Nyolc lépték épül rá: nanoszekundum, ezredmásodperc, másodperc, perc, óra, nap, hét, hónap.
+F: A rendszer azt a léptéket választja, amelyik a legtöbb információt hordozza. Ha nem tud választani, órával számol. A gyors jelek a legkisebb, a hadjáratok a percek és órák, a stratégiai kérdések a napok, hetek és hónapok léptékét kapják.
+
+!ido|A nyolc lépték logaritmikus tengelyen, és a kérdések, amelyek hozzájuk illenek.
+
+A lépték megválasztása fél elemzés. Aki percenként nézi a klímát, zajt lát. Aki havonta nézi a hálózati támadást, romokat lát.
+
+K: Minden jelentésben szerepel a lépték, és egy mondat arról, mi látszana egy fokkal durvább és egy fokkal finomabb felbontásnál. Ha a kép a léptékkel együtt fordul meg, az a megállapítás része.
+K: Három időpontot külön kell tárolni: mikor történt, mikor figyelték meg, és mikor került hozzánk. Ezek összekeverése sok hamis minta forrása.
+
+Lornban is ezen múlt minden. A torlódás kezdetét addig a vihar napjára tették, amíg valaki meg nem kérdezte, hogy a statisztika a kirakodás vagy a rögzítés napját mutatja-e.
+
+# A gyűjtés tizenkét mércéje
+F: A gyűjtési illesztőfelület négydimenziós: terület, jel, idő, bizalom. Minden cellájához tizenkét logaritmikus mérőszám tartozik.
+
+!tab_metrika|A tizenkét mérőszám, és a kérdés, amelyre felelnek.
+
+Miért logaritmikusak? Mert a gyűjtésben az arány számít. Egy forrásról kettőre lépni nagy dolog, százról százegyre semmi. A logaritmus ezt a két lépést a helyén kezeli.
+
+I: A tizenkét mérőszám nem mind mutat egy irányba. A nagyobb lefedettség jó, a nagyobb késedelem rossz, a nagyobb entrópia pedig hol gazdagságot, hol zajt jelent. Ezért összeadni őket tilos, még akkor is, ha mind logaritmus.
+F: A bizonyíték a jel vetülete: E = P(S). A vetítés műveletét a forrás megnevezi, de nem adja meg.
+K: Amíg a vetítés nincs leírva, minden átalakítást kézzel kell indokolni. Az a kapu, amelyről senki sem tudja, hogyan nyílik, nem kapu, hanem lyuk.
+
+A gyűjtés azért illesztőfelület és nem mag, mert a gyűjtés étvágya végtelen. Ha a rendszer közepén áll, a kérdésekből ürügy lesz a további gyűjtésre. Ha a szélén, akkor a kérdés dönt arról, mit gyűjtünk, és arról is, mit nem.
+
+# Melyik kérdést tegyük fel előbb
+F: A feladatkiosztás célja a várható információnyereség és a költség hányadosának legnagyobbra növelése.
+
+Ez az egyetlen hely, ahol a forrás optimalizál, és rögtön ellentmond a saját tiltásának, amely szerint a bizonyíték nem indíthat optimalizálást.
+
+I: A két szabály összefér, ha a kérdést rangsoroljuk, nem a világot. Szabad kiszámolni, melyik kérdésből tanulunk többet. Tilos kiszámolni, melyik emberrel, csoporttal vagy országgal foglalkozzunk.
+
+A várható információnyereség ötlete Dennis Lindley 1956-os cikkéből való: egy kísérlet annyit ér, amennyivel várhatóan csökkenti a bizonytalanságunkat. Nézzünk egy kis példát, három magyarázattal, amelyekre 50, 30 és 20 százalékot adunk a saját füzetünkben. A bizonytalanság 1,49 bit. Három kérdést tehetünk fel.
+
+!eig|Három kérdés várható haszna és haszna egységnyi költségre. Szintetikus példa.
+
+Az A kérdés élesen elkülöníti az első magyarázatot, és 0,40 bitet hoz, de háromba kerül. A B 0,12 bitet hoz, és egybe kerül. A C szinte ingyen van, csak éppen minden magyarázat ugyanazt jósolja rá: nulla bitet hoz. Hányadosban A 0,132, B 0,118, C nulla. A három közül C a legcsábítóbb, mert gyors, olcsó, és úgy érezzük tőle, hogy dolgozunk.
+
+K: Minden adatkérés mellé oda kell írni, melyik két magyarázat között tenne különbséget. Aki ezt nem tudja megmondani, C kérdést tesz fel.
+K: A hányados javaslat. Az adatkérésről ember dönt, és a döntésnél a költségek között szerepelnie kell annak is, amit a megfigyeltek fizetnek.
+
+# Pályák, ellentények és a jóslás határa
+F: A rendszer állapotvektort vezet, kiszámítja két állapot különbségét, és figyeli a hirtelen görbületet. Ellentényeket is futtat: mi lett volna, ha.
+F: Ugyanaz a forrás az előrejelzést kifejezetten kizárja.
+
+Ezt a két mondatot egyszerre csak egy módon lehet igaznak venni.
+
+I: A pálya a mi állapotunk pályája, nem a világé. Azt mutatja, hogyan mozdul a figyelmünk, a bizalmunk és az ellentmondásaink száma. A görbület azt jelzi, hogy valami hirtelen megváltoztatta a véleményünket, és ennek utána kell nézni.
+I: Az ellentény a múltról szól, és a bizonyítékok súlyát vizsgálja: másként ítélnénk-e, ha ez az egy hiányozna?
+K: Pályát a jövőbe meghosszabbítani tilos. Aki előrejelzést akar, készítsen előrejelzést, nyíltan, valószínűséggel, dátummal és a tévedései naplójával. Ez tisztességes mesterség, csak nem ez.
+
+# Az útválasztó
+F: Három terület kérései külön útvonalon futhatnak: a környezeti és a gazdasági kérések két részre osztva, a biztonságiak két párhuzamos úton. A korai elfogadás bizalmi szintje 0,92, 0,95 és 0,97; a biztonsági területen a korai elfogadás ki van kapcsolva.
+
+!utvonal|Az útválasztó három területe: alsó és felső küszöb, valamint a korai elfogadás szintje.
+
+I: Ez gépészeti szabály: arról szól, hogy a rendszer mikor állhat meg a számolással, nem arról, hogy mi igaz. A küszöbtilalmat ezért nem sérti, amíg a kimenetet ember olvassa.
+
+A legszebb részlet egy kikapcsolt kapcsoló. A biztonsági területen hiába volna a gép 97 százalékig biztos, nem dönthet korábban. Valaki itt pontosan értette, hol drága a gyorsaság.
+
+F: Három általános szabály mindig él: a kiszolgálási idő felülírható, a spekulatív futás leállítható, a napló kötelező.
+K: A leállító kapcsolót negyedévente ki kell próbálni, éles rendszeren, bejelentés után. Az a kapcsoló, amelyet sosem nyomtak meg, csak remény.
+
+# Mi számolható ki, és mi nem {szamol}
+A 289X-hez 2026 októberében matematikai audit készült. Harmincnégy képletet gyűjtött össze, és mindegyik mellé odaírta, honnan való: a forrás mondja, a forrásból levezethető, vagy csak javaslat. Tizenkét ponton pedig kimondta, hogy a forrás nem ad elég támpontot, és nem talált ki semmit a hiány helyére. Ez a fegyelem ugyanaz, mint a könyv F, É és K jele. A képletek az F mellékletben állnak.
+
+!statusz|A harmincnégy képlet jogállása. Csak a bal oldali csoport az, amit a forrás maga állít.
+
+F: Négy dolog számolható végig a fájlból magából: a súlyok összege, a priorok, a tár alakja és a gyűjtési kocka tengelyei.
+I: A pályák, a görbület, az ellentények és az információnyereség képlete javaslat. Eredményükre a forrás nevében hivatkozni tilos.
+
+A tizenkét nyitott pontból hármat ehhez a könyvhöz végigszámoltunk, egyet részben. A maradék nyolc számolással nem dönthető el: ott valakinek döntenie kell.
+
+## A hivatkozások gráfja
+Az audit nyitva hagyta, van-e kör a fájl belső hivatkozásai között. Kigyűjtöttük őket. A fájl 254 objektumból áll, 253 beágyazással és 17 hivatkozással. Hogy van-e kör, az irányon múlik.
+
+!graf|A hét boríték felügyeleti nyilai. Hat nyíl a gyökérhez vezet, a hetedik önmagába.
+
+Ha a beágyazást felfelé olvassuk, a gyermektől a szülőhöz, nincs benne kör, és az audit előrendezése valódi részbenrendezés. Ha lefelé, akkor pontosan egy kör van: a LEADERSHIP_INTEL_META a saját felügyelete alatt áll. Ugyanaz a hiba, amelyet a szabályok olvasásakor is megtaláltunk, itt hurokként látszik a rajzon.
+
+I: Az audit egyesített gráfjában egyik másik borítékból sem vezet út a LEADERSHIP_INTEL_META-hoz, mert a hivatkozás nem a borítékból, hanem annak egy belső mezőjéből indul. A „legnagyobb elem” állítás ezért csak akkor igaz, ha a borítékok közé külön felügyeleti rendezést vezetünk be.
+K: Ezt a rendezést így határozzuk meg: egy boríték akkor áll egy másik alatt, ha a felügyeletét arra ruházza át. Ebben a rendben a LEADERSHIP_INTEL_META a legnagyobb elem, legkisebb pedig nincs: a másik hat egymással nem összemérhető. A NATO_SANDBOX tehát alapértelmezett, de nem „legalsó”.
+
+## Az az egy hivatkozás, amely sehová sem mutat
+A tizenhétből tizenhat hivatkozás létező borítékra mutat. A tizenhetedik a vetítés helyén áll, evidence_projection_P_v1 néven, és ilyen nevű leírás nincs a fájlban. A rendszer legfontosabb művelete, a jelből bizonyítékot készítő P, egy üres polcra mutató cédula.
+
+Ez magyarázza, miért kell a harmadik részben minden bizonyíték mellé kézzel írt indoklás. Nem óvatoskodunk. Egyszerűen nincs mit automatizálni.
+
+## Ami nem fér el tizenhat biten
+F: A tár számformátuma float16.
+
+Ez a formátum kicsi és gyors, és van egy felső határa: 65 504. A rendszer legfontosabb száma százezer. Nem fér bele.
+
+!f16|A hat kategória súlya elfér a float16 tartományában, az összegük nem.
+
+Kipróbáltuk az egész táblázatot. Mind a harminckilenc területsúly és mind a hat kategóriasúly pontosan ábrázolható, mert páros vagy néggyel, nyolccal, tizenhattal osztható ott, ahol kell. Az összegük túlcsordul. A priorok fordítva viselkednek: egyik sem ábrázolható pontosan, de az eltérés sehol sem nagyobb 0,000013-nál, és ha a forrás sorrendjében adjuk össze őket, az eredmény éppen 1.
+
+K: Ellenőrző összeget float16 formátumban számolni tilos. A súlyokat egész számként, 32 biten kell összeadni, és a priort csak a végén szabad kerekíteni.
+K: A pontos egyezést a szerencse is adhatja. Az összeg ellenőrzését ezért más sorrendben is le kell futtatni, vagy egészekkel kell végezni.
+
+## Ami még hátravan
+A fizikai táblázat összege és a megadott normálás egyezik: 10 000 mindkettő. A csomag lenyomatai rendben vannak, az aláírás nem az, aminek mondja magát; erről szól a következő fejezet. Nyitva marad a mérőszámok mértékegysége, az állapotvektor tizenhat komponensének jelentése, a görbület küszöbe, az idővödrök határa, a költségfüggvény, az oksági becslés, a mátrixok bájtszintű leírása és maga a P.
+
+K: A nyitott pontok lezárása új változatot igényel. Amíg nem készül el, a rájuk épülő modulokat a jelentésekben „nem definiált” megjegyzéssel kell feltüntetni, az eredményüket pedig tilos felhasználni.
+
+# Lenyomat, aláírás, bizalom
+F: A fájl a hiteles forrás, a séma a szerkezet tekintélye, a bináris a futó változat. Néma változtatás tilos.
+F: A jegyzék két lenyomatot közöl minden fájlról: SHA-256 és SHA3-512.
+
+Mindhárom fájl lenyomatát újraszámoltuk, és a jegyzékét is. Mind egyezik: a fájlok azok, amelyeket a jegyzék leír.
+
+Az aláírással más a helyzet. A fájl Ed25519 aláírásnak nevezi. Az RFC 8032 szerint egy ilyen aláírás 64 bájt. Ez 32. Megnéztük, mi lehet, és kiderült: a jegyzék lenyomatának az SHA-256 lenyomata. Ilyet bárki elő tud állítani, kulcs nélkül is.
+
+I: A csomag a véletlen sérülés ellen véd. A szándékos csere ellen nem, mert aki a fájlt kicseréli, a lenyomatokat és ezt az „aláírást” is újraszámolhatja.
+K: Amíg valódi aláírás nem készül, a csomag eredetét más csatornán kell igazolni, és a jegyzék „aláírt” szavát idézőjelben kell olvasni.
+
+A csomag kísérőlapja feltörhetetlennek nevezi az ML-DSA-87 kulcsokat. A szabvány, a FIPS 204 óvatosabb: biztonságosnak *tartják*, nagy kvantumszámítógéppel szemben is. Egy doktrína, amely az elemzőtől megköveteli, hogy a bizalmát megmagyarázza, a kriptográfiáról sem mondhat többet, mint amennyit a szabvány.
+
+K: A „feltörhetetlen” szó e doktrína alá tartozó iratban nem szerepelhet. A helyes alak megnevezi a szabványt, a változatot és az ismert feltételeket.

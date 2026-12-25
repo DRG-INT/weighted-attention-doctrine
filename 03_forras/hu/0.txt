@@ -1,0 +1,19 @@
+# Hogyan olvasd ezt a könyvet
+Ennek a könyvnek a forrása egy 49 738 bájtos fájl. A neve UNICAGD_289X.json, 2026. március 12-én készült, és szinte csak számok meg szabályok vannak benne: harminckilenc elemzési terület súlya, ugyanennyi kezdő valószínűség, négy minőségi dimenzió, hét működési boríték és néhány tucat tiltás. A fájl megmondja, mennyi. Azt nem mondja meg, miért, és azt sem, mit kezdjen vele az, aki reggel leül az íróasztalához.
+
+Ez a könyv ezt a hiányt tölti ki. Doktrína a szó régi értelmében: tanítás arról, hogyan gondolkodjon együtt több ember úgy, hogy a tévedéseik kiderüljenek.
+
+## Három jel
+Doktrínában a legveszélyesebb mondat az, amelyikről nem tudni, honnan való. Ezért minden számozott cikk előtt egy betű áll.
+
+- **F, mint forrás.** A cikk azt mondja, amit a 289X fájl. Ha vitatod, a fájllal vitatkozol.
+- **É, mint értelmezés.** A forrás szövege többféleképpen érthető, vagy ellentmond önmagának. A cikk megmondja, melyik olvasatot követi a könyv, és miért.
+- **K, mint kiegészítés.** A forrás hallgat. A cikket ez a könyv teszi hozzá, és bárki elvetheti anélkül, hogy a rendszer összedőlne.
+
+A számozatlan bekezdések magyaráznak, és senkit sem köteleznek.
+
+## Mi nem ez a könyv
+Nem a NATO, nem valamelyik nemzeti szolgálat és nem az Európai Unió kiadványa, és egyikük sem hagyta jóvá. A forrásfájl több borítékneve tartalmazza a NATO vagy a DIANA betűszót; ezek a fájl belső azonosítói, és itt is csak azok. A könyv nem tartalmaz minősített adatot, műveleti eljárást vagy valódi személyekről szóló elemzést. A példák kitaláltak, és mindenütt jelezzük, hogy azok.
+
+## Merre indulj
+Ha tíz perced van, olvasd el az első fejezetet és a B mellékletet. Ha elemző vagy, a harmadik és a negyedik rész a tiéd. Ha elemzőket vezetsz, kezdd az ötödikkel. Ha rendszert építesz, a hatodikkal, de olvasd el a forrás töréseiről szóló fejezetet is (lásd: [[tores]]. fejezet). A képleteket az F melléklet gyűjti össze, mindegyik mellett a jogállásával.

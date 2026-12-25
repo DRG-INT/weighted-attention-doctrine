@@ -1,0 +1,82 @@
+@ La pratique|À quoi tout cela ressemble-t-il un mardi matin ?
+# Douze étapes
+Voici le déroulement d'une enquête, du début à la clôture. On peut la mener sur papier.
+
+!munkamenet|Les douze étapes, et les quatre points où le travail peut s'arrêter.
+
+E: **1. La question.** Écrivez-la en une phrase, avec un point d'interrogation. S'il en faut deux, ce sont deux enquêtes.
+E: **2. L'enveloppe.** Nommez celle dans laquelle vous travaillez. Si vous ne savez pas, c'est NATO_SANDBOX.
+E: **3. Les domaines.** Choisissez-en de trois à sept parmi les trente-neuf, et dites pourquoi. Qu'il y en ait au moins un auquel le commanditaire n'avait pas pensé.
+E: **4. K et M.** Fixez-les, avec la date.
+E: **5. Les explications.** De deux à quatre, chacune avec son responsable.
+E: **6. Les preuves.** Pour chacune, quatre valeurs et quatre phrases.
+E: **7. Les pistes.** Calculez les plages, y compris avec la moitié et le double de K.
+E: **8. Les contradictions.** Inscrivez-les dans le livre, avec leur type et leur responsable.
+E: **9. L'épreuve.** Retirez la preuve la plus forte et recalculez.
+E: **10. La phrase.** La conclusion, trois qualificatifs, et ce qui la changerait.
+E: **11. L'avis contraire.** Le contradicteur désigné écrit sa réfutation la plus forte, et elle part avec le rapport.
+E: **12. La clôture.** Un instantané, une empreinte, et une date à laquelle vous regarderez de nouveau.
+
+La première enquête menée ainsi sera plus lente que sans méthode. Le gain vient à la quatrième étape et à la huitième : on n'a plus à rediscuter sans cesse de ce qu'on calculait, ni à se rappeler ce qui clochait.
+
+# Lorn en douze étapes
+Retournons au port, et faisons tout le parcours. Le pays, les données et les personnages sont inventés.
+
+**La question.** Pourquoi les conteneurs s'entassent-ils depuis trois semaines dans le port de Lorn ? **L'enveloppe :** NATO_SANDBOX. **Les domaines :** la direction du port soupçonnait une cyberattaque, le ministère un sabotage. L'analyste a ajouté le commerce, le climat et les chaînes d'approvisionnement. Ces dernières sont le domaine auquel le commanditaire n'avait pas pensé. **K et M :** on attend cinq preuves, donc K vaut 20 et M vaut 4.
+
+**Les explications.** La première : une panne du logiciel des grues. La deuxième : la tempête. La troisième : un sabotage délibéré. La quatrième : le déroutement des navires avait déjà bouleversé le calendrier. Chacune a reçu un responsable ; le sabotage est allé à l'analyste qui y croyait le moins.
+
+**Les preuves et les pistes** sont déjà connues (voir le chapitre [[lorn]]). La guerre hybride est descendue entre 17,6 et 19,8, les chaînes d'approvisionnement sont montées entre 17,8 et 18,4, le climat se situe entre 22,1 et 24,2.
+
+**La contradiction.** C'est ici que l'histoire bascule. La piste du climat est la plus haute, parce que les données sur la tempête sont excellentes. Or, selon les statistiques douanières, l'engorgement a commencé neuf jours plus tôt. La tempête est donc bien prouvée, et ne peut pourtant pas être la cause première. C'est un récit contre une structure : entrée C-01, état non résolu.
+
+Cela vaut la peine de s'arrêter une minute. Les pistes répartissent l'attention, pas la vérité. La piste la plus haute signifie que c'est de cela que nous savons le plus. Elle ne signifie pas que c'en est la cause. À Lorn, celui qui aurait lu les pistes comme une réponse aurait accusé la tempête.
+
+**L'épreuve.** Si l'on retire les statistiques douanières, la contradiction de dates disparaît avec elles, et la tempête reste l'explication évidente. La conclusion est donc fragile.
+
+**La phrase.** « L'engorgement a sans doute commencé avant la tempête, et la tempête l'a aggravé. Confiance moyenne, incertitude large, interprétation fragile. Elle changerait si la statistique douanière donnait la date d'enregistrement et non celle du déchargement. Une seule source, de faible qualité, évoque un sabotage ; nous ne l'excluons pas et nous y veillons. »
+
+**L'avis contraire.** Selon le contradicteur désigné, la panne des grues a pu elle aussi commencer neuf jours avant la tempête sans que personne la signale. Il demande le journal de maintenance. C'est une bonne demande, car elle départage deux explications : si le journal est vierge, la panne perd du crédit ; sinon, la tempête perd le premier rôle.
+
+**La clôture.** Un instantané, une empreinte, et un nouvel examen dans quatorze jours. Ce qui a finalement causé l'engorgement, nous ne le dirons pas. Dans la réalité non plus, personne ne vous le dit le jour du rapport.
+
+# Où la source se brise {tores}
+Une doctrine honnête dit où elle est faible. En préparant ce livre, nous avons trouvé seize endroits où le 289X se contredit ou contredit les documents qui l'accompagnent. La liste complète est dans l'annexe D. Voici les quatre principaux.
+
+**Le superviseur se supervise lui-même.** La règle interdit l'autosupervision et veut une racine unique. L'enveloppe la plus haute, LEADERSHIP_INTEL_META, se délègue à elle-même sa supervision. Cela ne peut pas se résoudre dans la machine, car il y aura toujours un niveau suprême.
+
+E: Le superviseur de l'enveloppe la plus haute se trouve hors du système : une personne ou une instance nommément désignée, qui n'en reçoit ni instructions ni salaire, et qui a le droit d'ordonner le gel.
+
+**La couche active demande le pouvoir le plus large.** Un chapitre entier y est consacré ([[god]]).
+
+**Le plan est plus grand que la maison.** La source vise au moins 40 catégories, 350 domaines et 2500 feuilles. Le registre étendu compte 17 catégories et 25 domaines, sans poids ; le tableau pondéré, 6 et 39, plus 10 feuilles. L'écart n'a rien de honteux, mais citer l'objectif comme un fait accompli est une faute.
+
+I: Le registre étendu n'a pas de poids, donc pas de priors. Tant que c'est le cas, les noms de ces domaines peuvent servir d'étiquettes, mais aucune attention ne peut leur être attribuée.
+
+**Rien ne dit d'où viennent les poids.** C'est la plus grande lacune. Le journal nous apprend ce qui a changé, mais non pourquoi l'un vaut 6200 et l'autre 3800. Les priors portent donc l'expérience d'un rédacteur, sans nom et sans méthode.
+
+E: La prochaine version indique l'origine des poids : qui les a donnés, en réponse à quelle question, séparément ou ensemble, et avec quel écart entre eux. D'ici là, les poids sont à désigner comme une proposition de départ.
+
+# Comment on peut en abuser
+Tout outil décrit aussi son propre abus, si on le lit avec assez d'attention. Autant l'écrire nous-mêmes.
+
+**La liste de cibles.** Quelqu'un trie les domaines, puis attribue des groupes aux domaines et des noms aux groupes. Le premier pas est un classement interdit, le deuxième une affectation opérationnelle interdite, le troisième fait du mal à des gens. *Que faire : geler.*
+
+**L'armure.** Le rapport est si plein de nombres et de pistes que personne n'ose poser de question. *Que faire : demander la preuve la plus forte, sur papier, en une phrase.*
+
+**L'enveloppe confortable.** À mi-chemin, le travail passe dans une enveloppe plus large, parce que « c'est juste pour cette fois ». *Que faire : clore l'enquête et recommencer sous un nouvel en-tête.*
+
+**L'incertitude perpétuelle.** C'est la maladie propre à cette doctrine. Comme une contradiction peut rester non résolue et que les pourcentages sont interdits, un analyste timoré peut se cacher des années derrière « incertitude large ». *Que faire : demander la fin de la phrase. Qu'est-ce qui la changerait ? S'il n'y a pas de réponse, il n'y a pas d'analyse.*
+
+**La machine comme témoin.** « D'après le système. » Le système n'a pas d'avis. *Que faire : demander le nom de celui qui a évalué la preuve.*
+
+E: Nul ne subit de préjudice pour avoir signalé un abus. Le signalement va au superviseur, pas au chef de la personne signalée.
+
+# Ce que promet ce livre
+Au début, nous avons imaginé un bureau où il fallait répartir cent heures d'attention. Nous savons maintenant qu'il existe une proposition de répartition, et que cette proposition n'est pas une prophétie. Nous savons que la preuve a quatre visages et qu'aucun ne doit en cacher un autre. Nous savons que deux énoncés vrais peuvent vivre côte à côte, s'il y a un livre où les inscrire. Nous savons qui peut décider et qui ne le peut pas.
+
+Ce système n'empêchera pas la prochaine surprise. Aucun n'en est capable, et il faut se méfier de celui qui le promet. Il permet, au lendemain de la surprise, de tourner les pages en arrière et de voir où nous regardions, ce que nous avons vu, ce que nous n'avons pas cru, et qui avait parlé.
+
+E: Le premier devoir de cette doctrine est de se réexaminer. Deux ans après son premier usage, ou après dix enquêtes closes, selon ce qui arrive en premier, on vote de nouveau sur chaque article marqué E. Celui pour lequel personne ne peut avancer un argument tiré de la pratique est à supprimer.
+
+> À qui demande combien il y a de certain, la bonne réponse est une question : pour quoi faire ?

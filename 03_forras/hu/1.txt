@@ -1,0 +1,98 @@
+@ A szám|Mennyi figyelem jár valaminek, mielőtt bármit tudnánk róla?
+# Hat egész két tized
+Képzelj el egy irodát, ahol száz ember dolgozik, és mindennap száz óra figyelmet kell szétosztaniuk a világ között. Nem tudják előre, mi fog történni. Mégis dönteniük kell, mert aki nem dönt, az is szétosztja a figyelmét, csak éppen a leghangosabb hír szerint.
+
+A 289X ezt az elosztást írja le. Az elemzési mesterség maga 6,2 százalékot kap, a legtöbbet a harminckilenc terület közül. A nagy nyelvi modellek biztonsága 1,2 százalékot, az energiapiacok ugyanennyit. Ezek közül a számok közül egyik sem azt állítja, hogy valami be fog következni.
+
+F: A súly az elemzési figyelem mértéke. A forrás így nevezi a belőle képzett kezdő értéket: elemzési relevanciaprior (analytical_relevance_prior), és kimondja róla, hogy kifejezetten nem előrejelző.
+F: A rendszer egésze elemzési célú. Nem rangsorol fenyegetéseket, nem állít fel fontossági sorrendet, nem ad ajánlást, nem épül be más rendszerbe, és nem jósol.
+I: A súly arra a kérdésre felel, hogy mennyi figyelem jár egy területnek, mielőtt az adott ügyről bármit tudnánk. Arra nem felel, hogy mekkora a baj.
+
+A különbség szőrszálhasogatásnak hangzik, amíg valaki össze nem téveszti a kettőt. Ha a hibrid hadviselés 3,6, a közegészségügy pedig 2,2 százalékot kap, a sietős olvasó azt olvassa ki belőle, hogy a hibrid hadviselés másfélszer veszélyesebb a járványnál. A fájl ilyet nem mond. Annyit mond, hogy ha semmit sem tudunk, ebben az arányban nyitjuk ki a szemünket. Az első valódi adat után ez az arány megváltozhat, és meg is kell változnia.
+
+K: Aki a súlyt idézi, idézi a jelentését is. A „hibrid hadviselés: 0,036” önmagában hibás közlés; a helyes alak: „kezdő figyelmi arány 0,036, adat előtt”.
+
+> A szám nem a világról szól. Rólunk szól: arról, merre nézünk, amikor még nem tudjuk, merre kellene.
+
+# Százezer egység
+A figyelmet százezer egyenlő darabra vágták. Miért ennyire? A fájl nem indokolja meg, de a következményei jól láthatók. Százezer egységgel minden területnek kerek egész számot lehet adni, a legkisebb súly is 1200, és nincs szükség tizedesvesszőre. Egész számokat összeadni bárki tud, papíron is, és az összeg vagy kijön, vagy nem.
+
+F: A hat kategória összege 100 000 egység. Minden kategória súlya megegyezik a benne lévő területek súlyának összegével.
+F: Két területnek vannak alsóbb szintű levelei: a fenyegetéselemzésnek (CTI) hat, a gráfelemzésnek négy. A levelek összege mindkét helyen kiadja a szülő súlyát.
+
+A könyvhöz ezeket az összegeket újraszámoltuk. Mind a hat kategória, mind a két levélcsoport pontosan kijön. Ez a fájl legerősebb része: amit az összeadásról állít, az igaz.
+
+!ezer|Ezer pont, pontonként száz egység figyelem. A pontok kategóriák szerint gyűrűkbe rendezve, a forrás sorrendjében, belülről kifelé.
+
+I: Az összeg állandósága a rendszer lényege. Figyelmet létrehozni nem lehet, csak átcsoportosítani. Aki egy területnek többet kér, annak meg kell mondania, melyiktől veszi el.
+K: Súlymódosítási javaslat csak párban nyújtható be: növelés és csökkentés együtt, azonos összeggel, indoklással mindkét oldalon.
+
+Ez a szabály kényelmetlen, és éppen ezért hasznos. Minden szervezetben könnyű megszavazni, hogy a kiberbiztonság fontosabb legyen. Nehezebb kimondani, hogy ezért mostantól kevesebbet nézünk a járványokra. Ha a második mondat nem hangzik el, az első sem volt döntés.
+
+# A hat kategória
+A harminckilenc terület hat kategóriába rendeződik. A forrás sorrendjét követjük, és szándékosan nem raktuk őket nagyság szerint sorba, mert a rangsor olyasmit sugallna, amit a rendszer tilt.
+
+!tab_kat|A hat kategória súlya, területeinek száma és átlagos területsúlya.
+
+Három dolog tűnik fel. Az első: a legnagyobb kategória nem a fenyegetéseké, hanem az elemzés alapjaié és felügyeletéé, 22 000 egységgel. A rendszer több figyelmet szán arra, hogyan gondolkodunk, mint arra, ki ellen. A felügyelet és az etika együtt 7200 egység, több, mint a két kiberterület külön-külön vagy együtt.
+
+A második: a megismerő emberről szóló kategória a harmadik legnagyobb súlyú. Ide tartozik a torzítások csökkentése, a lelki egészség és a dezinformációval szembeni ellenállás. A szerkesztő itt az embert egyszerre tekintette célpontnak és eszköznek, amely el tud romlani.
+
+A harmadik: a kategóriák nem egyforma felbontásúak. A biztonsági kategória öt nagy területből áll, átlagosan 3200 egységgel, a gazdasági hétből, 2000-rel. Ezért a területek súlyát kategóriák között összevetni félrevezető: a hibrid hadviselés részben azért nagy, mert egyben hagyták.
+
+!terkep|A figyelem térképe. A téglalapok területe arányos a súllyal, a színek a hat kategóriát jelölik.
+
+F: A kategóriák összege rögzített. A területek súlya a kategórián belül csoportosítható át; a kategóriák közötti arányhoz a napló szerint az 1.1-es változat sem nyúlt.
+I: Kategóriák között a területsúlyok összehasonlítása csak azonos felbontás mellett értelmes. Különböző felbontásnál a kategóriasúlyt hasonlítsd össze.
+
+# A súlytól a priorig
+Prior a neve annak, amit az adat előtt gondolunk. Thomas Bayes óta tudjuk, hogy prior nélkül nem lehet adatból következtetni; legfeljebb nem valljuk be, hogy van. A 289X bevallja, és ez az erénye.
+
+F: Minden terület priorja a súlya osztva százezerrel. A priorok összege 1.
+F: A priorok frissítésének egyetlen megengedett alapja a bizonyíték minősége (evidence_quality_only).
+
+Mind a harminckilenc értéket ellenőriztük: a képlet hiba nélkül teljesül. A prior tehát nem hordoz új információt a súlyhoz képest, csak más mértékegységben mondja ugyanazt.
+
+!priorok|A harminckilenc terület kezdő figyelmi aránya, a forrás sorrendjében. A sávok hossza a priort mutatja ezrelékben.
+
+Van azonban egy tanulság, amely csak akkor látszik, ha a régebbi változatokat is kinyitjuk. A 266X fájlban az elemzési terület kétszer szerepel, ugyanazzal a 6200-as súllyal, de két különböző priorral: az egyik táblázatban 0,0193, a másikban 0,062. Az elsőben a nevező 321 100, mert ott a kémiától a kiberbiztonságig huszonnyolc kategória osztozott a figyelmen; a másodikban 100 000. Csakhogy a 266X-ben már huszonkilenc kategória van, összesen 333 100 egységgel. A priortáblát egy korábbi változatból vették át, és a nevezője ott maradt a régi. A tábla összege így is pontosan 1, ezért a hibát az összeadás nem mutatja meg.
+
+!nevezo|Ugyanaz a 6200 egység két nevezővel. A prior attól is függ, mi mindent sorolunk még fel.
+
+I: A prior mindig egy lista priorja. A lista megváltoztatása minden priort megváltoztat, akkor is, ha egyetlen súlyhoz sem nyúltunk.
+K: Prior csak a nevezőjével együtt közölhető: melyik táblázat, melyik változat, hány terület. Új változatnál a nevezőt a súlyokból újra kell számolni.
+K: Ha egy fájlban ugyanannak a területnek két priorja van, a közlőnek meg kell neveznie, melyiket használja. A kettő átlaga értelmetlen.
+
+Ezért jó hír, hogy a 289X-ben már csak egy tábla maradt. A szűkítés ára viszont az, hogy a matematika, az adatbázisok és a szimulációk kikerültek a látómezőből. Aki ezt a változatot használja, tudja, hogy egy szűkebb világot néz.
+
+# Amit a prior nem mond
+A tévedésnek négy szokásos módja van, és mindegyiknek neve is van.
+
+## Az esemény-tévedés
+Valaki a 0,034-es terrorelhárítási priort úgy olvassa, hogy 3,4 százalék esély van merényletre. A prior a figyelemről szól, nem az eseményről. Nincs benne sem időtartam, sem hely, sem elkövető, márpedig ezek nélkül egy esemény valószínűsége nem is értelmezhető.
+
+## A rangsor-tévedés
+Valaki sorba rakja a területeket, és az első ötöt jelenti a vezetőnek. A forrás a rangsorolást külön tiltja, jó okkal: 0,026 és 0,024 között nincs olyan különbség, amelyre döntést lehet építeni.
+
+## A pontosság-tévedés
+A 0,031 úgy fest, mint egy mérés. Valójában egy szerkesztő döntése, hogy a kognitív hadviselésnek száz egységgel többet ad, mint a kognitív biztonságnak. A döntés lehet jó, de nem mérték, hanem meghozták.
+
+## Az alapgyakoriság-tévedés
+Ez a legalattomosabb. Heuer külön fejezetrészt szentelt annak, hogy az elemzők elhanyagolják a korábbi gyakoriságokat, ha színes egyedi történetet kapnak. A 289X priorjával ezt nem lehet orvosolni, mert ez nem alapgyakoriság. Aki eseményt becsül, annak a világból kell alapgyakoriságot szereznie, nem ebből a fájlból.
+
+F: A bizonyítékmodell tiltott hatásai közé tartozik a cselekvés kiváltása, a küszöbérték, az optimalizálás és az időhöz kötött előrejelzés.
+K: Ha egy szövegben a prior mellett időpont, hely vagy szereplő áll, a szöveget vissza kell adni a szerzőjének.
+
+# Mennyire egyenletes a figyelem
+Egy elosztásról egyetlen számmal is lehet valamit mondani: azzal, hogy mennyire egyenletes. Shannon óta ennek entrópia a neve. Ha mind a harminckilenc terület ugyanannyit kapna, az entrópia 5,29 bit lenne. Ha egyetlen terület vinne mindent, nulla.
+
+K: A 289X elosztásának entrópiája 5,21 bit. Ez annyi, mintha a figyelem 36,9 egyforma terület között oszlana meg.
+
+!entropia|A 289X entrópiája a két szélső eset között.
+
+Más szóval a rendszer alig részesít előnyben bármit. A legnagyobb és a legkisebb súly között csak ötszörös a különbség. Ezt lehet gyávaságnak látni: aki mindenre figyel, semmire sem figyel. Lehet szerénységnek is: a szerkesztő nem tudta előre, honnan jön a baj, és ezt nem is titkolta.
+
+I: Az egyenletes prior tudatos vállalás. Azt jelenti, hogy a munka nagy részét a bizonyítéknak kell elvégeznie, nem a kiinduló véleménynek.
+K: Új változatnál közölni kell az entrópiát a régi mellett. Ha fél bitnél többet esik, a szerkesztőnek külön meg kell indokolnia, miért lett hirtelen ennyire biztos a dolgában.
+
+A fél bit választott határ, nem természeti állandó. Azért kell valamilyen határ, mert a figyelem beszűkülése belülről sosem látszik. Aki benne él, az csak azt veszi észre, hogy végre a lényeggel foglalkoznak.
